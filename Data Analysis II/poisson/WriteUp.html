@@ -652,7 +652,7 @@ P(X = x) &amp;= f_x(x) = {}_nC_x(\frac{\lambda}{n})^x(1-\frac{\lambda}{n})^{n-x}
 &amp;= \frac{n}{n}\cdot \frac{n-1}{n}\cdots \frac{n-x+1}{n}\cdot \frac{\lambda^x}{x!}(1-\frac{\lambda}{n})^n(1-\frac{\lambda}{n})^{-x}
 \end{align*}\]</span></p>
 <p>Note that the second to last expression is an expression for <span class="math inline">\(e^{-\lambda}\)</span>.</p>
-<p>If we take the limit as our number of trials <span class="math inline">\(n\)</span> approaches infinity while keeping <span class="math inline">\(x\)</span> and <span class="math inline">\(\lambda\)</span> fixed, all the terms except the second and third to last trend approach 1:</p>
+<p>If we take the limit as our number of trials <span class="math inline">\(n\)</span> approaches infinity while keeping <span class="math inline">\(x\)</span> and <span class="math inline">\(\lambda\)</span> fixed, all the terms except the second and third to last approach 1:</p>
 <p><span class="math display">\[\begin{align*}
 \lim_{n \to \infty}P(X=x) = f_x(x) = \frac{e^{-\lambda}\lambda^x}{x!}
 \end{align*}\]</span></p>
@@ -678,7 +678,7 @@ Figure&nbsp;1: Poisson Distribution Examples
 <p>The poisson distribution is particularly well behaved because of it’s distributions properties. It’s first two moments are given <span class="citation" data-cites="soch_statproofbook">(<a href="#ref-soch_statproofbook" role="doc-biblioref">Soch and The Book of Statistical Proofs contributors 2020</a>)</span>:</p>
 <p>Expected Value / Mean:</p>
 <p><span class="math display">\[\begin{align*}
-E(x) =&amp; \sum_{x\in \mathcal{X}}^{} x \cdot f_X(x) \\
+E(X) =&amp; \sum_{x\in \mathcal{X}}^{} x \cdot f_X(x) \\
 =&amp; \sum_{x = 0}^{\infty} x \cdot \frac{\lambda^xe^{-\lambda}}{x!} \\
 =&amp; \sum_{x = 1}^{\infty} x \cdot \frac{\lambda^xe^{-\lambda}}{x!} \\
 = &amp; e^{-\lambda} \cdot \sum_{x = 1}^{\infty} \frac{x}{x!}\lambda^x \\
@@ -916,7 +916,7 @@ Figure&nbsp;4: Density Summary
 Figure&nbsp;5: Combined Summary
 </figcaption>
 <div aria-describedby="fig-sum_combined-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-sum_combined-1.png" class="img-fluid figure-img" data-fig-pos="H" width="576">
+<img src="WriteUp_files/figure-html/fig-sum_combined-1.png" class="img-fluid figure-img" data-fig-pos="H" width="960">
 </div>
 </figure>
 </div>
@@ -2170,7 +2170,7 @@ Table&nbsp;11: Contrasts of Estimated Marginal Trend of Same Species Density by 
 <blockquote class="blockquote">
 <p>“Suppression of insects also increased seedling recruitment at high conspecific adult densities (Poisson GLMM: Insecticide × conspecific adult density interaction, <span class="math inline">\(z = 2.19, P = 0.029\)</span>)…”</p>
 </blockquote>
-<p>In my model summary, the interaction between same species density and the insecticide treatment was not statistically discernible from zero, and it wasn’t particularly close (<a href="#tbl-model_sum" class="quarto-xref">Table&nbsp;4</a>).</p>
+<p>In my model summary, the interaction between same species density and the insecticide treatment was not statistically discernible from zero (<a href="#tbl-model_sum" class="quarto-xref">Table&nbsp;4</a>).</p>
 <p>If we compare their figure looking at the interaction between same species density and pesticide to mine (<a href="#fig-emt_pest_dens" class="quarto-xref">Figure&nbsp;16</a>):</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2178,7 +2178,7 @@ Table&nbsp;11: Contrasts of Estimated Marginal Trend of Same Species Density by 
 <p><img src="pest_crowding_fig.png" class="img-fluid figure-img" style="width:60.0%"></p>
 </figure>
 </div>
-<p>So while the authors use the GLMM predictions and each dot is the mean and SE of the observed values at that density level, I opted for the estimated marginal trends, as I think that does a nicer job of untangling those interactions while making the trends visually understandable. Their plot also has a much narrower range of x values compared to mine, so you’re seeing a much more truncated effect. I notice that their trends for the insecticide and fungicide groups have a logarithmic shape, whereas mine look more linear and quadratic for both groups respectively.</p>
+<p>So while the authors use the GLMM predictions and each dot is the mean and SE of the observed values at that density level, I opted for the estimated marginal trends, as I think that does a nice job of untangling those interactions while making the trends visually understandable. Their plot also has a much narrower range of x values compared to mine, so you’re seeing a much more truncated effect. I notice that their trends for the insecticide and fungicide groups have a logarithmic shape, whereas mine look more linear and quadratic for both groups respectively.</p>
 <p>I’ll try to recreate what I believe their analysis is doing:</p>
 <p></p>
 <div class="cell">
@@ -2351,7 +2351,7 @@ Table&nbsp;12: Contrasts of Estimated Marginal Means of Pesticide Type by Same S
 <blockquote class="blockquote">
 <p>“The deleterious effects of natural enemies on seedling recruitment and survival, assessed at the community scale, increase with the local density of conspecific adults.”</p>
 </blockquote>
-<p>I’d say this is only true for fungicide. Insecticide is not discernibly better than the control for seedlings at any level of same species density (<a href="#tbl-model_emm_exclosure" class="quarto-xref">Table&nbsp;7</a>). They seem to change their wording slightly later in the paragraph, so I’m not sure why they it isn’t consistent with the first sentence:</p>
+<p>My model says this is only true for fungicide. Insecticide is not discernibly better than the control for seedlings at any level of same species density (<a href="#tbl-model_emm_exclosure" class="quarto-xref">Table&nbsp;7</a>). They seem to change their wording slightly later in the paragraph:</p>
 <blockquote class="blockquote">
 <p>“Thus, our results suggest that plant-associated fungi suppress the recruitment of tree species dominating the nearby canopy, which will increase turnover of tree species and could increase diversity.”</p>
 </blockquote>
@@ -2359,7 +2359,7 @@ Table&nbsp;12: Contrasts of Estimated Marginal Means of Pesticide Type by Same S
 <blockquote class="blockquote">
 <p>“While the evidence that natural enemies reduce seedling performance at high conspecific density in our system is in line with previous pesticide application experiments…”</p>
 </blockquote>
-<p>This is only true of the fungicide group. I also tested the effect of the exclosure at different levels of same species density:</p>
+<p>My model says that this is only true of the fungicide group. I also tested the effect of the exclosure at different levels of same species density:</p>
 <p></p>
 <div class="cell">
 <div id="tbl-emm_pairs_ex_dens" class="cell quarto-float quarto-figure quarto-figure-center anchored">
@@ -2442,7 +2442,7 @@ Table&nbsp;13: Contrasts of Estimated Marginal Means of Exclosure Type by Same S
 </div>
 <p></p>
 <p>As we can see, the effect of exclosure type, ostensibly meant to correspond with natural herbivores, is not discernible from zero at any level of same species density (<a href="#tbl-emm_pairs_ex_dens" class="quarto-xref">Table&nbsp;13</a>).</p>
-<p>They repeat the same claim I think is too broad later on as well:</p>
+<p>They repeat the same claim I would personally say is too broad:</p>
 <blockquote class="blockquote">
 <p>“Instead, our results suggest that density of adult conspecifics is a better predictor of natural enemy impacts on recruitment and survival of seedlings.”</p>
 </blockquote>
@@ -2570,21 +2570,21 @@ Table&nbsp;14: Estimated Marginal Trends of Same Species Density by Pesticide an
 </div>
 </div>
 <p></p>
-<p>Contrary to their claim, the effect of same species density on the unmanipulated plots, a.k.a., the open exclosure and control pesticide group, is not discernibly different than zero (<span class="math inline">\(Z = 0.429, p = 0.668\)</span>, adjusted-<span class="math inline">\(p = 0.668\)</span>). Important to their claim however, the esimated trend is actually slightly <em>positive</em>, as we’d expect for an unmanipulated plot, for every standard deviation increase in same species density would result in 2.305% <em>more</em> seedlings (95% CI: [-7.806, 13.524]) (<a href="#tbl-emt_ex_pest_dens" class="quarto-xref">Table&nbsp;14</a>).</p>
+<p>Contrary to their claim, the effect of same species density on the unmanipulated plots, a.k.a., the open exclosure and control pesticide group, is not discernibly different than zero (<span class="math inline">\(Z = 0.429, p = 0.668\)</span>, adjusted-<span class="math inline">\(p = 0.668\)</span>). Important to their claim however, the estimated trend is actually slightly <em>positive</em>, as we’d expect for an unmanipulated plot, for every standard deviation increase in same species density would result in 2.305% <em>more</em> seedlings (95% CI: [-7.806, 13.524]) (<a href="#tbl-emt_ex_pest_dens" class="quarto-xref">Table&nbsp;14</a>).</p>
 <p>When the authors claim,</p>
 <blockquote class="blockquote">
 <p>“Our results extend the experimental evidence that seedling performance is suppressed by adult conspecifics to a community scale.”</p>
 </blockquote>
-<p>This is simply not true for seedling recruitment. None of the groups across pesticide and exclosure types had a statistically discernible negative trend of same species density on seedling recruitment(<a href="#tbl-emt_ex_pest_dens" class="quarto-xref">Table&nbsp;14</a>).</p>
+<p>I would have to disagree based on my results. None of the groups across pesticide and exclosure types had a statistically discernible negative trend of same species density on seedling recruitment(<a href="#tbl-emt_ex_pest_dens" class="quarto-xref">Table&nbsp;14</a>).</p>
 <p>Later on the authors again claim:</p>
 <blockquote class="blockquote">
 <p>“…on the basis of the evidence presented here, insects and plant-associated fungi appear to play a greater role in mediating conspecific density dependence than large herbivores.”</p>
 </blockquote>
-<p>I don’t see how they can claim this when the effect of insecticide on seedling recruitment is not discernible at any level of same species density (<a href="#tbl-emm_pairs_pest_dens" class="quarto-xref">Table&nbsp;12</a>).</p>
+<p>I would not make this claim based on my model when the effect of insecticide on seedling recruitment is not discernible at any level of same species density (<a href="#tbl-emm_pairs_pest_dens" class="quarto-xref">Table&nbsp;12</a>).</p>
 </section>
 <section id="diagnosing-the-differences" class="level3" data-number="3.2.2">
 <h3 data-number="3.2.2" class="anchored" data-anchor-id="diagnosing-the-differences"><span class="header-section-number">3.2.2</span> Diagnosing the Differences</h3>
-<p>To try and understand how these differences arose, I checked to see if their were any differences in our code, and I think I understand some of them. As for the first difference in the interaction between fungicide and same species density, the authors of the paper changed the glm() formula once they found out that the three-way interaction between pesticide, exclosure, and same species density was not significant. After changing the model to only a two-way interaction between pesticide and same species density, that interaction between fungicide and same species density was a lot stronger.</p>
+<p>To try and understand how these differences arose, I checked to see if their were any differences in our code, and I think I understand some of them. As for the first difference in the interaction between fungicide and same species density, the authors of the paper respecified the glm() formula as a result of the three-way interaction between pesticide, exclosure, and same species density being not significant. After changing the model to only a two-way interaction between pesticide and same species density, that interaction between fungicide and same species density was a lot stronger.</p>
 <p>Here’s their first model with very similar estimates to mine (<a href="#tbl-model_sum" class="quarto-xref">Table&nbsp;4</a>):</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2592,7 +2592,7 @@ Table&nbsp;14: Estimated Marginal Trends of Same Species Density by Pesticide an
 <p><img src="paper_first_mod.png" class="img-fluid figure-img" style="width:100.0%"></p>
 </figure>
 </div>
-<p>Here’s the second that now makes the interaction appear more significant. Note they have another type, where their <span class="math inline">\(Z=4.817\)</span> and in the paper they say <span class="math inline">\(Z=4.87\)</span>:</p>
+<p>Here’s the second that now makes the interaction appear more significant. Note they have another typo, where their <span class="math inline">\(Z=4.817\)</span> and in the paper they say <span class="math inline">\(Z=4.87\)</span>:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <figcaption>2nd Model Code. Source: Jia et al.</figcaption>
@@ -2606,7 +2606,7 @@ Table&nbsp;14: Estimated Marginal Trends of Same Species Density by Pesticide an
 <p><img src="paper_excluded_model.png" class="img-fluid figure-img" style="width:100.0%"></p>
 </figure>
 </div>
-<p>These kind of post-hoc statistical adjustments, I believe, are very antithetical to what statisticians are telling us about responsible research ethics. There’s a reason that high standard journals, like Nature, are starting to require pre-approved methods before running any analysis on an experiment. Picking and choosing variables like this by testing different models is certain to bias the experiment. At least with an algorithmic selection approach like Lasso, the decisions are not being made subjectively by humans. I would at least expect the researchers to provide <span class="math inline">\(p\)</span>-value adjustments to their coefficients given they’ve created several models. Not as important, but also frustrating is the fact that their code doesn’t run cleanly from start to finish, and different scripts require objects defined in the other (or not at all), indicating that nobody thought to check that they run on a new session in <em>R</em>.</p>
+<p>These kind of post-hoc statistical adjustments, I believe, are very antithetical to what statisticians are telling us about responsible research ethics. There’s a reason that high standard journals, like Nature, are starting to require pre-approved methods before running any analysis on an experiment. Picking and choosing variables like this by testing different models usually leads to a greater chance of bias in the experiment. At least with an algorithmic selection approach like Lasso, the decisions are not being made subjectively by humans, though those still have their issues. I would’ve hoped that the researchers would provide <span class="math inline">\(p\)</span>-value adjustments to their coefficients given they’ve created several models. Not as important, but also adding difficulty is the fact that their provided code doesn’t run cleanly from start to finish, and different scripts require objects defined in the other (or not at all).</p>
 </section>
 </section>
 </section>
