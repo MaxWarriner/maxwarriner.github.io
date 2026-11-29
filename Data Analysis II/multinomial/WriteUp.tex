@@ -1,0 +1,2200 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[top=0.75in,left=0.75in,bottom=0.75in,right=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[shortlabels]{enumitem}
+\usepackage{parskip}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{bm}
+\usepackage{float}
+\let\origfigure\figure
+\let\endorigfigure\endfigure
+\renewenvironment{figure}[1][2]{%
+  \expandafter\origfigure\expandafter[H]
+}{%
+  \endorigfigure
+}
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Multinomial Regression Article},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Multinomial Regression Article}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+
+\normalsize
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{Source: xkcd.com}
+
+{\centering \includegraphics[width=0.3\linewidth,height=\textheight,keepaspectratio]{machine_learning.png}
+
+}
+
+\end{figure}%
+
+\section{Background}\label{background}
+
+\subsection{Multinomial Regression}\label{multinomial-regression}
+
+Where we previously looked at \href{../logistic/WriteUp.qmd}{logistic
+regression} as a way to build a regression around a binary variable,
+i.e., a variable with \(i = 2\) categories, multinomial regression is
+able to extend that to a variable with \(2,3,..., i\) categories. To do
+this, we build \(i-1\) logistic models, comparing each category to a
+specified reference category. For a variable that can take either A, B,
+or C, we build the following models around the reference variable A:
+
+\begin{align*}
+log\left(\frac{\pi_{B,i}}{\pi_{A,i}}\right) &= \alpha_0 + \alpha_1 x_{1i} + \cdots + \alpha_{p-1} x_{(p-1)i}\\
+log\left(\frac{\pi_{C,i}}{\pi_{A,i}}\right) &= \beta_0 + \beta_1 x_{1i} + \cdots + \beta_{p-1} x_{(p-1)i}\\
+\end{align*}
+
+Where \(log\left(\frac{\pi_{B,i}}{\pi_{A,i}}\right)\) is the log of the
+ratio of the odds of the \(i\)-th observation belonging to category B
+versus category A. We can do some algebra to get us probabilistic
+predictions for each observation:
+
+\begin{align*}
+\frac{\pi_{B,i}}{\pi_{A,i}} &= e^{\alpha_0 + \alpha_1 x_{1i} + \cdots + \alpha_{p-1} x_{(p-1)i}}\\
+\frac{\pi_{C,i}}{\pi_{A,i}} &= e^{\beta_0 + \beta_1 x_{1i} + \cdots + \beta_{p-1} x_{(p-1)i}}
+\end{align*}
+
+Multiply by \(\pi_{A,i}\) to get:
+
+\begin{align*}
+\pi_{B,i} = \pi_{A,i} \cdot e^{\alpha_0 + \alpha_1 x_{1i} + \cdots + \alpha_{p-1} x_{(p-1)i}}\\
+\pi_{C,i} = \pi_{A,i} \cdot e^{\beta_0 + \beta_1 x_{1i} + \cdots + \beta_{p-1} x_{(p-1)i}}
+\end{align*}
+
+Because the probability of an observation being in A, B, or C is 1, we
+can find the probability of the \(i\)-th observation being in category
+A:
+
+\begin{align*}
+  \pi_{A,i}& + \pi_{B,i}+\pi_{C,i} = 1\\
+  \pi_{A,i}& \left(1+e^{\alpha_0 + \alpha_1 x_{1i} + \cdots + \alpha_{p-1} x_{(p-1)i}} + e^{\beta_0 + \beta_1 x_{1i} + \cdots + \beta_{p-1} x_{(p-1)i}}\right) = 1\\
+  \pi_{A,i} &= \frac{1}{1+e^{\alpha_0 + \alpha_1 x_{1i} + \cdots + \alpha_{p-1} x_{(p-1)i}} + e^{\beta_0 + \beta_1 x_{1i} + \cdots + \beta_{p-1} x_{(p-1)i}}}
+\end{align*}
+
+\textbf{Remark: This is different from ordinal regression still, because
+multinomial regresses on \emph{nominal} variables, which have no order.}
+
+\subsection{The Study}\label{the-study}
+
+\begin{figure}[H]
+
+\caption{Monty Python and the Holy Grail. Source: Blu-ray.com}
+
+{\centering \includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{monty_python.jpg}
+
+}
+
+\end{figure}%
+
+To quote my freshman year history professor: ``Basically, life in the
+middle ages sucked,'' at least if you were in Europe. While maybe not
+quite as bad as commonly assumed, the lives of Europeans during the
+middle ages often ended due to famine or plague. The earth had gone
+through a cool period in the 1300s, food was hard to come by, and
+nutritional deficiency diseases abounded. Meanwhile, depending on where
+you lived, nearly 1 in 2 people you knew died from the black plague. So
+while these common forms of mortality were heavily documented and
+studied, relatively little is known about the biological factors
+involved with either.
+
+\begin{figure}[H]
+
+\caption{Title. Source: Nature}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{title.png}
+
+}
+
+\end{figure}%
+
+For this 2025 study, Godde et al.~used biological and physical data
+collected from 5405 adults across 9 medieval cemeteries in London. They
+attempt to create a multinomial regression model to test the effects of
+several characteristics on their ability to predict whether a medieval
+person died of famine, the plague, or another way. Previous studies have
+looked at differences across sex in vulnerability to famine or the
+plague, so sex was estimated based on physiological characteristics of
+each skeleton. Other physiological characteristics included the presence
+of cribra orbitalia (CO), a porous, spongy like texture on the bones
+above the eye socket, typically linked to nutritional deficincies early
+in life, linear enamel hypoplasia (LEH), a tooth defect assumed to be
+caused by high physiological stress in adolescence, and the presence of
+a short femur, indicating stunted growth or a generally short stature.
+Chemical data collected included measurements of the isotopes
+\(δ^{13}C\) and \(δ^{15}N\) in bone collagen, which are theorized to be
+linked to dietary differences potentially caused by famine. Lastly, the
+age-at-death was also included in the model ((Godde et al. 2025)).
+
+\subsection{Goal of Statistical
+Analysis}\label{goal-of-statistical-analysis}
+
+For the article, the authors use a `log-linear neural network-based
+algorithm,' which is an adjustment to the standard multinomial
+regression used to improve performance. For the purposes of my analysis,
+I'm going to be using the standard multinomial regression. Still, our
+goals look pretty much the same. We aim to test how each of these
+factors affects the likelihood of dying of famine, the plague, or
+another way:
+
+\begin{itemize}
+\tightlist
+\item
+  Sex (male/female)
+\item
+  Age-at-death
+\item
+  cribra orbitalia (present/not present)
+\item
+  linear enamel hypoplasia (present/not present)
+\item
+  Short femur (present/not present)
+\item
+  Nitrogen isotope (Z-scored for interpretation)
+\item
+  Carbon isotope (quartile)
+\item
+  Sex \& Nitrogen isotope interaction
+\item
+  Sex \& Carbon isotope interaction
+\end{itemize}
+
+\textbf{I'm not a fan of binning the carbon isotope. The authors say
+they do this to fix non-normality in the carbon isotope levels (the
+measures can't be log-transformed since they're negative). I would've
+preferred leaving the original numbers alone or just doing a
+log-transform of the absolute value. Or, if you want to keep with the
+inverse transform, just take the percentile of each observation.}
+
+In \emph{R}, our formula call looks like this:
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\NormalTok{(formula }\OtherTok{\textless{}{-}}\NormalTok{ death\_cause }\SpecialCharTok{\textasciitilde{}}\NormalTok{ sex}\SpecialCharTok{*}\NormalTok{nitrogen }\SpecialCharTok{+}\NormalTok{ sex}\SpecialCharTok{*}\NormalTok{carbon\_quart }\SpecialCharTok{+}\NormalTok{ death\_age }\SpecialCharTok{+}\NormalTok{ CO }\SpecialCharTok{+}\NormalTok{ LEH }\SpecialCharTok{+}\NormalTok{ short\_femur)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+death_cause ~ sex * nitrogen + sex * carbon_quart + death_age + 
+    CO + LEH + short_femur
+\end{verbatim}
+
+\normalsize
+
+\section{Reproduction of the Study}\label{reproduction-of-the-study}
+
+I'd like to highlight the work of the
+\href{https://shiny.colgate.edu/index.html}{Colgate Data Science
+Collaboratory}, whose apps I've contributed to and, therefore, my
+analysis of the multinomial regression model will closely resemble the
+\href{https://shiny.colgate.edu/apps/Collaboratory-Apps/Multinomial-Regression/}{multinomial
+regression app}.
+
+\subsection{Data Cleaning}\label{data-cleaning}
+
+Most of the cleaning is decoding variables and specifying factors:
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\CommentTok{\#dat \textless{}{-} read\_csv(\textquotesingle{}Data Analysis II/multinomial/deaths.csv\textquotesingle{})}
+\NormalTok{dat }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{\textquotesingle{}deaths.csv\textquotesingle{}}\NormalTok{)}
+
+\NormalTok{dat }\OtherTok{\textless{}{-}}\NormalTok{ dat[, }\DecValTok{3}\SpecialCharTok{:}\DecValTok{10}\NormalTok{] }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{death\_cause =} \FunctionTok{case\_when}\NormalTok{(death\_cause }\SpecialCharTok{==} \DecValTok{0} \SpecialCharTok{\textasciitilde{}} \StringTok{"Other"}\NormalTok{, }
+\NormalTok{                                 death\_cause }\SpecialCharTok{==} \DecValTok{1} \SpecialCharTok{\textasciitilde{}} \StringTok{"Famine"}\NormalTok{, }
+\NormalTok{                                 death\_cause }\SpecialCharTok{==} \DecValTok{2} \SpecialCharTok{\textasciitilde{}} \StringTok{"Plague"}\NormalTok{), }
+         \AttributeTok{sex =} \FunctionTok{case\_when}\NormalTok{(sex }\SpecialCharTok{==} \StringTok{"MALE"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Male"}\NormalTok{, }
+\NormalTok{                         sex }\SpecialCharTok{==} \StringTok{"FEMALE"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Female"}\NormalTok{), }
+         \AttributeTok{CO =} \FunctionTok{ifelse}\NormalTok{(CO }\SpecialCharTok{==} \DecValTok{0}\NormalTok{, }\StringTok{"Absent"}\NormalTok{, }\StringTok{"Present"}\NormalTok{), }
+         \AttributeTok{LEH =} \FunctionTok{ifelse}\NormalTok{(LEH }\SpecialCharTok{==} \DecValTok{0}\NormalTok{, }\StringTok{"Absent"}\NormalTok{, }\StringTok{"Present"}\NormalTok{), }
+         \AttributeTok{short\_femur =} \FunctionTok{ifelse}\NormalTok{(short\_femur }\SpecialCharTok{==} \DecValTok{0}\NormalTok{, }\StringTok{"Absent"}\NormalTok{, }\StringTok{"Present"}\NormalTok{))}
+
+\NormalTok{dat}\SpecialCharTok{$}\NormalTok{carbon\_quart }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{carbon\_quart, }
+                          \AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"firstquartile"}\NormalTok{, }\StringTok{"secondquartile"}\NormalTok{, }\StringTok{"thirdquartile"}\NormalTok{, }\StringTok{"fourthquartile"}\NormalTok{), }
+                          \AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"1st"}\NormalTok{, }\StringTok{"2nd"}\NormalTok{, }\StringTok{"3rd"}\NormalTok{, }\StringTok{"4th"}\NormalTok{))}
+
+\NormalTok{dat}\SpecialCharTok{$}\NormalTok{death\_cause }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{death\_cause, }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Other"}\NormalTok{, }\StringTok{"Famine"}\NormalTok{, }\StringTok{"Plague"}\NormalTok{))}
+
+\NormalTok{dat}\SpecialCharTok{$}\NormalTok{sex }\OtherTok{\textless{}{-}} \FunctionTok{as.factor}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{sex)}
+
+\NormalTok{dat}\SpecialCharTok{$}\NormalTok{CO }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{CO, }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Absent"}\NormalTok{, }\StringTok{"Present"}\NormalTok{))}
+\NormalTok{dat}\SpecialCharTok{$}\NormalTok{LEH }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{LEH, }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Absent"}\NormalTok{, }\StringTok{"Present"}\NormalTok{))}
+\NormalTok{dat}\SpecialCharTok{$}\NormalTok{short\_femur }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{short\_femur, }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"Absent"}\NormalTok{, }\StringTok{"Present"}\NormalTok{))}
+
+\NormalTok{dat}\SpecialCharTok{$}\NormalTok{nitrogen }\OtherTok{\textless{}{-}} \FunctionTok{as.vector}\NormalTok{(}\FunctionTok{scale}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{nitrogen))}
+\end{Highlighting}
+\end{Shaded}
+
+\normalsize
+
+\subsection{Data Imputation}\label{data-imputation}
+
+I believe the authors of the paper have already imputed much of the data
+using the \emph{missForest()} package. This package uses random forest
+machine learning models to make predictions on continuous and
+categorical variables based on the other variables available in the
+dataset. The authors say that this imputation is due to many of the
+skeletons examined being too damaged or incomplete to be usable. Still,
+much of the data for nitrogen and carbon is missing in the dataset I was
+able to download. Because the class imbalance is very large, and there
+are very few samples for skeletons indicating death by plague, I decided
+to impute the data again, also using the \emph{missForest()} package, so
+I didn't have to filter off nearly half of the plague samples. It's not
+ideal, but I think the benefits of imputing those two variables outweigh
+the cons of missing information.
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\NormalTok{dat }\OtherTok{\textless{}{-}} \FunctionTok{missForest}\NormalTok{(}\FunctionTok{as.data.frame}\NormalTok{(dat))}
+\NormalTok{dat }\OtherTok{\textless{}{-}}\NormalTok{ dat}\SpecialCharTok{$}\NormalTok{ximp}
+\end{Highlighting}
+\end{Shaded}
+
+\normalsize
+
+\subsection{Data Summary}\label{data-summary}
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-sum}Pairwise Summaries}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-sum-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+The class imbalance is very noticeable here, as the `other' and `famine'
+categories tower over the `plague' category. Also of note is how tight
+(leptokurtic) the distribution for nitrogen is. Lastly, the significant
+correlation between death age and nitrogen is a great example of how
+\(p\)-values can be manipulated by sample size.
+
+\subsection{Model Assumptions}\label{model-assumptions}
+
+\subsubsection{Randomized Quantile
+Residuals}\label{randomized-quantile-residuals}
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-residuals}Randomized Quantile Residuals of Logistic
+Model}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-residuals-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+The residuals for both models look pretty good. We don't see any
+deviations from normality as they fit well with the gaussian
+distribution and qq-plot. Also there's no clear trend of dependence on
+probability for the randomized quantile residuals.
+
+\subsubsection{Multicollinearity}\label{multicollinearity}
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}lrrr@{}}
+
+\caption{\label{tbl-model_vif}Model VIF}
+
+\tabularnewline
+
+\toprule\noalign{}
+Term & VIF & Lower CI & Upper CI \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Sex & 1.137 & 1.116 & 1.157 \\
+Nitrogen & 1.052 & 1.039 & 1.063 \\
+Carbon Quartile & 1.192 & 1.167 & 1.216 \\
+Death Age & 1.114 & 1.094 & 1.131 \\
+CO & 1.035 & 1.024 & 1.044 \\
+LEG & 1.056 & 1.043 & 1.068 \\
+Short Femur & 1.035 & 1.025 & 1.045 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+Very clean VIF table here. Anything less than 3-4 is very solid and
+these all meet that bar.
+
+\subsubsection{Outliers \& Influential
+Points}\label{outliers-influential-points}
+
+To get the usual functions like \emph{DFFITs()},
+\emph{cooks.distance()}, etc. to work, I created two separated logistic
+models, predicting both famine and plague against everything else.
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-outliers}Randomized Quantile Residuals of Logistic
+Model}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-outliers-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+Both models have quite a few points with high leverage, though that
+seems to be the case with a lot of logistic/multinomial models. The
+plague model has a lot greater DFFITs values across the board, but
+nothing crazy still. Both models do well for Cook's distance.
+
+\subsection{Model Fit}\label{model-fit}
+
+We can check our model fit with McFadden's Pseudo-\(R^2\):
+
+\normalsize
+
+\normalsize
+
+\begin{itemize}
+\tightlist
+\item
+  \(R^2 = 0.211\)
+\item
+  Adjusted-\(R^2 = 0.204\)
+\end{itemize}
+
+This is a relatively strong \(R^2\).
+
+Similary we can check Tjur's \(R^2\) and other indicators from the
+\emph{performance} package(Lüdecke et al. 2021):
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}rrrrrr@{}}
+
+\caption{\label{tbl-model_performance}Model Fit}
+
+\tabularnewline
+
+\toprule\noalign{}
+AIC & AICc & BIC & RMSE & Sigma & R2\_Tjur \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+7409.398 & 7409.7 & 7594.06 & 0.384 & 1.169 & 0.093 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+The Tjur's \(R^2 = 0.093\), which is very weak.
+
+Later we'll see an (arguably) more reliable testing of model fit with
+cross validation.
+
+\subsection{Model Inference}\label{model-inference}
+
+We can test how each term affects the likelihood of the model with an
+ANOVA test:
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3333}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0455}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1061}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1970}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1515}}@{}}
+
+\caption{\label{tbl-model_ANOVA}Model ANOVA}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+LR Chi-Sq
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+df
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+significance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Cohen's W
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Sex & 29.822 & 2 & \textless0.001 & *** & 0.074 \\
+Nitrogen & 338.695 & 2 & \textless0.001 & *** & 0.250 \\
+Carbon Quartile & 88.842 & 6 & \textless0.001 & *** & 0.128 \\
+Death Age & 30.342 & 2 & \textless0.001 & *** & 0.075 \\
+CO & 33.822 & 2 & \textless0.001 & *** & 0.079 \\
+LEH & 44.828 & 2 & \textless0.001 & *** & 0.091 \\
+Short Femur & 10.790 & 2 & 0.005 & ** & 0.045 \\
+Sex : Nitrogen & 30.595 & 2 & \textless0.001 & *** & 0.075 \\
+Sex : Carbon Quartile & 34.598 & 6 & \textless0.001 & *** & 0.080 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+Each of the predictor variables has a noticeable effect on the
+likelihood of the model, including the interaction terms.
+
+Testing the coefficients:
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1010}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.3232}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0909}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0606}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0808}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0707}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1313}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1414}}@{}}
+
+\caption{\label{tbl-model_sum}Model Summary}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Response
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Term
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Estimate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Z
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+significance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Odds \% Change
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Famine & Intercept & -0.186 & 0.140 & -1.331 & 0.183 & & \\
+Famine & Sex = Male & -0.844 & 0.127 & -6.637 & \textless0.001 & *** &
+-57 \\
+Famine & Nitrogen & -0.372 & 0.052 & -7.171 & \textless0.001 & *** &
+-31.1 \\
+Famine & 2nd Quartile Carbon & 0.053 & 0.145 & 0.368 & 0.713 & & 5.5 \\
+Famine & 3rd Quartile Carbon & -0.044 & 0.130 & -0.335 & 0.737 & &
+-4.3 \\
+Famine & 4th Quartile Carbon & 0.067 & 0.130 & 0.516 & 0.606 & & 6.9 \\
+Famine & Death Age & -0.004 & 0.002 & -1.926 & 0.054 & . & -0.4 \\
+Famine & CO Present & 0.328 & 0.061 & 5.400 & \textless0.001 & *** &
+38.8 \\
+Famine & LEH Present & -0.036 & 0.061 & -0.587 & 0.557 & & -3.5 \\
+Famine & Short Femur Present & -0.267 & 0.094 & -2.833 & 0.005 & ** &
+-23.4 \\
+Famine & Sex = Male: Nitrogen & -0.337 & 0.077 & -4.351 & \textless0.001
+& *** & -28.6 \\
+Famine & Sex = Male: 2nd Quartile Carbon & 0.387 & 0.179 & 2.158 & 0.031
+& * & 47.3 \\
+Famine & Sex = Male: 3rd Quartile Carbon & 0.877 & 0.177 & 4.965 &
+\textless0.001 & *** & 140.5 \\
+Famine & Sex = Male: 4th Quartile Carbon & 0.707 & 0.176 & 4.015 &
+\textless0.001 & *** & 102.8 \\
+Plague & Intercept & -5.244 & 0.510 & -10.274 & \textless0.001 & *** &
+-99.5 \\
+Plague & Sex = Male & -0.400 & 0.347 & -1.153 & 0.249 & & -33 \\
+Plague & Nitrogen & -0.830 & 0.095 & -8.731 & \textless0.001 & *** &
+-56.4 \\
+Plague & 2nd Quartile Carbon & -1.751 & 0.660 & -2.652 & 0.008 & ** &
+-82.6 \\
+Plague & 3rd Quartile Carbon & -0.574 & 0.401 & -1.433 & 0.152 & &
+-43.7 \\
+Plague & 4th Quartile Carbon & -1.047 & 0.432 & -2.422 & 0.015 & * &
+-64.9 \\
+Plague & Death Age & 0.032 & 0.007 & 4.758 & \textless0.001 & *** &
+3.3 \\
+Plague & CO Present & -0.354 & 0.240 & -1.476 & 0.14 & & -29.8 \\
+Plague & LEH Present & 1.565 & 0.265 & 5.906 & \textless0.001 & *** &
+378.5 \\
+Plague & Short Femur Present & 0.391 & 0.307 & 1.276 & 0.202 & & 47.9 \\
+Plague & Sex = Male: Nitrogen & -0.752 & 0.156 & -4.831 & \textless0.001
+& *** & -52.8 \\
+Plague & Sex = Male: 2nd Quartile Carbon & -0.099 & 0.816 & -0.121 &
+0.904 & & -9.4 \\
+Plague & Sex = Male: 3rd Quartile Carbon & -0.965 & 0.680 & -1.420 &
+0.156 & & -61.9 \\
+Plague & Sex = Male: 4th Quartile Carbon & -0.853 & 0.755 & -1.130 &
+0.258 & & -57.4 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+Comparing the likelihood of dying to famine against another type of
+death:
+
+\begin{itemize}
+\tightlist
+\item
+  For each year older the skeleton was at death, their was a 0.4\%
+  decrease in the odds of dying of famine
+  (non-statistically-significant).
+\item
+  Having CO present was associated with a 38.1\% increase in the odds of
+  dying of famine (\(Z = 5.317, p < 0.001\))
+\item
+  Having LEH present was associated with a 3.5\% decrease in the odds of
+  dying of famine (non-statistically-significant)
+\item
+  Having a short femur was associated with a 24\% decrease in the odds
+  of dying of famine (\(Z = -2.906, p = 0.004\))
+\end{itemize}
+
+Comparing the likelihood of dying to the plague against another type of
+death:
+
+\begin{itemize}
+\tightlist
+\item
+  For each year older the skeleton was at death, their was a 3.3\%
+  increase in the odds of dying of the plague (\(Z = 4.739, p <0.001\)).
+\item
+  Having CO present was associated with a 28.6\% decrease in the odds of
+  dying of the plague (non-statistically-significant)
+\item
+  Having LEH present was associated with a 382\% increase in the odds of
+  dying of the plague (\(Z = 5.946, p<0.001\))
+\item
+  Having a short femur was associated with a 46.2\% increase in the odds
+  of dying of the plague (non-statistically-significant)
+\end{itemize}
+
+\textbf{Note: Coefficients for sex, nitrogen, and carbon are affected by
+interaction terms.}
+
+\subsubsection{Effect of Sex}\label{effect-of-sex}
+
+First, we'll see how the sex of the skeletons affected their cause of
+death:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-emm_sex}Predicted Probabilities by Sex}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-emm_sex-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1471}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1275}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0882}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0588}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0784}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0784}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1176}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1275}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0882}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0882}}@{}}
+
+\caption{\label{tbl-emm_sex}Contrast of Sex}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Contrast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Death Cause
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Estimate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+adjusted-p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Probability
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Lower CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Upper CI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Female - Male & Other & -0.084 & 0.015 & -5.712 & \textless0.001 &
+\textless0.001 & -8.016 & -10.732 & -5.218 \\
+Female - Male & Famine & 0.076 & 0.014 & 5.248 & \textless0.001 &
+\textless0.001 & 7.903 & 4.746 & 11.154 \\
+Female - Male & Plague & 0.007 & 0.004 & 1.954 & 0.061 & 0.061 & 0.753 &
+-0.036 & 1.548 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+Based on the model:
+
+\begin{itemize}
+\tightlist
+\item
+  Women had a 0.08 fewer probability of dying to something other than
+  famine or the plague than men (\(t = -5.673, p < 0.001\),
+  adjusted-\(p < 0.001\)).
+\item
+  Women had a 0.08 greater probability of dying to famine than men
+  (\(t = 5.311, p < 0.001\), adjusted-\(p < 0.001\)).
+\item
+  Women had a 0.006 greater probability of dying to the plague than men
+  (non-statistically significant)
+\end{itemize}
+
+\subsubsection{Effect of Nitrogen}\label{effect-of-nitrogen}
+
+Next, we'll see how the concentration of the nitrogen isotope affects
+the probability of each death type:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-emtrend_nitrogen}Predicted Probability by Nitrogen}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-emtrend_nitrogen-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1340}}
+  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1649}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0619}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0825}}
+  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0825}}
+  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1237}}
+  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1546}}
+  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1031}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0928}}@{}}
+
+\caption{\label{tbl-emt_nitrogen}Nitrogen Trends}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Death Cause
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Nitrogen Trend
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+adjusted-p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Odds \% Change
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Lower CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Upper CI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Other & 0.129 & 0.009 & 14.248 & \textless0.001 & \textless0.001 &
+13.765 & 11.675 & 15.894 \\
+Famine & -0.116 & 0.009 & -13.189 & \textless0.001 & \textless0.001 &
+-10.968 & -12.560 & -9.347 \\
+Plague & -0.013 & 0.002 & -6.013 & \textless0.001 & \textless0.001 &
+-1.271 & -1.700 & -0.840 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+\begin{itemize}
+\tightlist
+\item
+  For every standard deviation increase in nitrogen, the odds of death
+  by something other than famine or the plague increase by 13.8\%
+  (\(t = 14.251, p <0.001\), adjusted-\(p < 0.001\)).
+\item
+  For every standard deviation increase in nitrogen, the odds of death
+  by famine decrease by 11.0\% (\(t = -13.195, p <0.001\),
+  adjusted-\(p < 0.001\)). \textbf{Note the quadratic shape of the curve
+  however.}
+\item
+  For every standard deviation increase in nitrogen, the odds of death
+  by the plague decrease by 1.3\% (\(t = -5.962, p <0.001\),
+  adjusted-\(p < 0.001\)).
+\end{itemize}
+
+\textbf{Remark: Even though the x-axis extends far, remember that the
+spread of the nitrogen isotope measures are very tight
+(Figure~\ref{fig-sum}), and the vast majority of data points will be
+within {[}-1,1{]} on the plots.}
+
+\subsubsection{Effect of Carbon}\label{effect-of-carbon}
+
+Testing the effect of carbon quantile on each death type:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-emm_carbon}Predicted Probabilities by Carbon}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-emm_carbon-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Show Contrasts table}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1122}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1327}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0918}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0612}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0816}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0816}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1224}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1327}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0918}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0918}}@{}}
+
+\caption{\label{tbl-emm_carbon}Contrast of Sex}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Contrast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Death Cause
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Estimate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+adjusted-p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Probability
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Lower CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Upper CI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1st - 2nd & Other & 0.032 & 0.021 & 1.539 & 0.429 & 0.594 & 3.231 &
+-2.432 & 9.223 \\
+1st - 3rd & Other & 0.069 & 0.021 & 3.378 & 0.011 & 0.033 & 7.195 &
+1.340 & 13.387 \\
+1st - 4th & Other & 0.073 & 0.020 & 3.560 & 0.007 & 0.031 & 7.546 &
+1.711 & 13.716 \\
+2nd - 3rd & Other & 0.038 & 0.021 & 1.818 & 0.286 & 0.429 & 3.840 &
+-1.872 & 9.884 \\
+2nd - 4th & Other & 0.041 & 0.021 & 1.992 & 0.215 & 0.391 & 4.180 &
+-1.507 & 10.195 \\
+3rd - 4th & Other & 0.003 & 0.021 & 0.159 & 0.999 & 0.999 & 0.327 &
+-5.150 & 6.121 \\
+1st - 2nd & Famine & -0.058 & 0.020 & -2.880 & 0.036 & 0.086 & -5.633 &
+-10.680 & -0.301 \\
+1st - 3rd & Famine & -0.088 & 0.020 & -4.405 & \textless0.001 & 0.007 &
+-8.457 & -13.336 & -3.303 \\
+1st - 4th & Famine & -0.096 & 0.020 & -4.837 & \textless0.001 & 0.004 &
+-9.177 & -13.981 & -4.105 \\
+2nd - 3rd & Famine & -0.030 & 0.021 & -1.478 & 0.464 & 0.596 & -2.993 &
+-8.288 & 2.608 \\
+2nd - 4th & Famine & -0.038 & 0.020 & -1.873 & 0.262 & 0.429 & -3.756 &
+-8.981 & 1.769 \\
+3rd - 4th & Famine & -0.008 & 0.020 & -0.387 & 0.98 & 0.999 & -0.787 &
+-6.163 & 4.897 \\
+1st - 2nd & Plague & 0.026 & 0.007 & 3.839 & 0.003 & 0.020 & 2.652 &
+0.759 & 4.581 \\
+1st - 3rd & Plague & 0.019 & 0.007 & 2.852 & 0.038 & 0.086 & 1.906 &
+0.081 & 3.765 \\
+1st - 4th & Plague & 0.024 & 0.007 & 3.480 & 0.009 & 0.031 & 2.379 &
+0.508 & 4.286 \\
+2nd - 3rd & Plague & -0.007 & 0.004 & -1.986 & 0.217 & 0.391 & -0.727 &
+-1.717 & 0.274 \\
+2nd - 4th & Plague & -0.003 & 0.003 & -0.911 & 0.799 & 0.899 & -0.266 &
+-1.059 & 0.533 \\
+3rd - 4th & Plague & 0.005 & 0.004 & 1.241 & 0.607 & 0.728 & 0.464 &
+-0.554 & 1.493 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+\end{tcolorbox}
+
+Based on the model (see table for statistics):
+
+\begin{itemize}
+\tightlist
+\item
+  The probability of the other death cause decreases as carbon quartile
+  increases.
+\item
+  The probability of dying by famine increases as carbon quartile
+  increases.
+\item
+  The probability of dying by the plague is largely unnaffected by the
+  carbon quartile.
+\end{itemize}
+
+\subsubsection{Interaction of Sex and
+Nitrogen}\label{interaction-of-sex-and-nitrogen}
+
+To see if there are differences in the effect of nitrogen across sex:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-emtrend_nitrogen_sex}Predicted Probability by
+Nitrogen and Sex}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-emtrend_nitrogen_sex-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1376}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1193}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1376}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0550}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0734}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0734}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1101}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1284}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0826}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0826}}@{}}
+
+\caption{\label{tbl-emt_nitrogen_sex}Nitrogen Trends by Sex}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Contrast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Death Cause
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Nitrogen Trend
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+adjusted-p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Odds \% Change
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Lower CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Upper CI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Female - Male & Other & -0.068 & 0.018 & -3.838 & \textless0.001 & 0.001
+& -6.548 & -9.865 & -3.108 \\
+Female - Male & Famine & 0.066 & 0.017 & 3.812 & \textless0.001 & 0.001
+& 6.771 & 3.077 & 10.597 \\
+Female - Male & Plague & 0.002 & 0.003 & 0.808 & 0.426 & 0.426 & 0.221 &
+-0.338 & 0.782 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+Based on the model:
+
+\begin{itemize}
+\tightlist
+\item
+  The trend of nitrogen on the other death type is less for women than
+  men (\(t = -3.894, p <0.001\), adjusted-\(p =0.001\)).
+\item
+  The trend of nitrogen on dying of famine is greater for women than men
+  (\(t = 3.866, p < 0.001\), adjusted-\(p = 0.001\)).
+\item
+  The trend of nitrogen on dying from the plague is not discernibly
+  different for women and men.
+\end{itemize}
+
+\subsubsection{Interaction of Sex and
+Carbon}\label{interaction-of-sex-and-carbon}
+
+To see if there are differences in the effect of carbon across sex:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-emm_carbon_sex}Predicted Probabilities by Carbon and
+Sex}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-emm_carbon_sex-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Show Contrasts table}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1681}}
+  >{\centering\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1150}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0619}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0796}}
+  >{\centering\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0619}}
+  >{\centering\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0708}}
+  >{\centering\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0708}}
+  >{\centering\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1062}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1062}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0796}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0796}}@{}}
+
+\caption{\label{tbl-emm_carbon_sex}Contrast of Carbon by Sex}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Contrast (Carbon)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Death Cause
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Sex
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Estimate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+adjusted-p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Probability
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Lower CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Upper CI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1st - 2nd & Other & Female & -0.004 & 0.035 & -0.112 & \textgreater0.999
+& \textgreater0.999 & -0.393 & -9.470 & 9.595 \\
+1st - 3rd & Other & Female & -0.019 & 0.031 & -0.598 & 0.932 &
+\textgreater0.999 & -1.847 & -9.856 & 6.873 \\
+1st - 4th & Other & Female & 0.003 & 0.031 & 0.092 & \textgreater0.999 &
+\textgreater0.999 & 0.290 & -7.958 & 9.278 \\
+2nd - 3rd & Other & Female & -0.015 & 0.030 & -0.492 & 0.96 &
+\textgreater0.999 & -1.460 & -9.188 & 6.924 \\
+2nd - 4th & Other & Female & 0.007 & 0.030 & 0.227 & 0.996 &
+\textgreater0.999 & 0.686 & -7.246 & 9.295 \\
+3rd - 4th & Other & Female & 0.022 & 0.026 & 0.839 & 0.835 &
+\textgreater0.999 & 2.178 & -4.738 & 9.596 \\
+1st - 2nd & Famine & Female & -0.024 & 0.034 & -0.694 & 0.899 &
+\textgreater0.999 & -2.355 & -11.097 & 7.246 \\
+1st - 3rd & Famine & Female & 0.005 & 0.030 & 0.154 & 0.999 &
+\textgreater0.999 & 0.468 & -7.537 & 9.167 \\
+1st - 4th & Famine & Female & -0.025 & 0.031 & -0.804 & 0.852 &
+\textgreater0.999 & -2.441 & -10.293 & 6.098 \\
+2nd - 3rd & Famine & Female & 0.029 & 0.030 & 0.963 & 0.771 &
+\textgreater0.999 & 2.892 & -5.099 & 11.555 \\
+2nd - 4th & Famine & Female & -0.001 & 0.030 & -0.029 &
+\textgreater0.999 & \textgreater0.999 & -0.088 & -7.910 & 8.399 \\
+3rd - 4th & Famine & Female & -0.029 & 0.025 & -1.160 & 0.657 &
+\textgreater0.999 & -2.896 & -9.387 & 4.061 \\
+1st - 2nd & Plague & Female & 0.028 & 0.011 & 2.590 & 0.068 & 0.174 &
+2.816 & -0.151 & 5.870 \\
+1st - 3rd & Plague & Female & 0.014 & 0.011 & 1.294 & 0.575 &
+\textgreater0.999 & 1.407 & -1.540 & 4.443 \\
+1st - 4th & Plague & Female & 0.022 & 0.011 & 2.069 & 0.188 & 0.423 &
+2.205 & -0.695 & 5.190 \\
+2nd - 3rd & Plague & Female & -0.014 & 0.007 & -2.070 & 0.188 & 0.423 &
+-1.370 & -3.148 & 0.441 \\
+2nd - 4th & Plague & Female & -0.006 & 0.005 & -1.149 & 0.663 &
+\textgreater0.999 & -0.594 & -1.991 & 0.823 \\
+3rd - 4th & Plague & Female & 0.008 & 0.007 & 1.179 & 0.645 &
+\textgreater0.999 & 0.787 & -1.026 & 2.633 \\
+1st - 2nd & Other & Male & 0.068 & 0.022 & 3.114 & 0.021 & 0.068 & 6.987
+& 0.836 & 13.512 \\
+1st - 3rd & Other & Male & 0.158 & 0.027 & 5.907 & \textless0.001 &
+0.001 & 17.070 & 8.846 & 25.916 \\
+1st - 4th & Other & Male & 0.143 & 0.026 & 5.497 & \textless0.001 &
+0.001 & 15.326 & 7.441 & 23.790 \\
+2nd - 3rd & Other & Male & 0.090 & 0.029 & 3.137 & 0.02 & 0.068 & 9.425
+& 1.175 & 18.348 \\
+2nd - 4th & Other & Male & 0.075 & 0.028 & 2.674 & 0.057 & 0.157 & 7.795
+& -0.159 & 16.382 \\
+3rd - 4th & Other & Male & -0.015 & 0.032 & -0.467 & 0.966 &
+\textgreater0.999 & -1.490 & -9.757 & 7.535 \\
+1st - 2nd & Famine & Male & -0.092 & 0.021 & -4.384 & \textless0.001 &
+0.006 & -8.801 & -13.886 & -3.415 \\
+1st - 3rd & Famine & Male & -0.181 & 0.026 & -6.947 & \textless0.001 &
+0.001 & -16.590 & -22.329 & -10.426 \\
+1st - 4th & Famine & Male & -0.168 & 0.025 & -6.620 & \textless0.001 &
+0.001 & -15.449 & -21.102 & -9.390 \\
+2nd - 3rd & Famine & Male & -0.089 & 0.029 & -3.127 & 0.02 & 0.068 &
+-8.541 & -15.398 & -1.127 \\
+2nd - 4th & Famine & Male & -0.076 & 0.028 & -2.709 & 0.052 & 0.157 &
+-7.290 & -14.099 & 0.059 \\
+3rd - 4th & Famine & Male & 0.014 & 0.032 & 0.425 & 0.974 &
+\textgreater0.999 & 1.368 & -7.104 & 10.612 \\
+1st - 2nd & Plague & Male & 0.025 & 0.006 & 3.906 & 0.003 & 0.017 &
+2.489 & 0.743 & 4.266 \\
+1st - 3rd & Plague & Male & 0.024 & 0.007 & 3.625 & 0.006 & 0.027 &
+2.408 & 0.589 & 4.260 \\
+1st - 4th & Plague & Male & 0.025 & 0.007 & 3.827 & 0.004 & 0.018 &
+2.554 & 0.725 & 4.416 \\
+2nd - 3rd & Plague & Male & -0.001 & 0.003 & -0.258 & 0.994 &
+\textgreater0.999 & -0.079 & -0.915 & 0.763 \\
+2nd - 4th & Plague & Male & 0.001 & 0.003 & 0.229 & 0.996 &
+\textgreater0.999 & 0.063 & -0.686 & 0.818 \\
+3rd - 4th & Plague & Male & 0.001 & 0.003 & 0.432 & 0.972 &
+\textgreater0.999 & 0.142 & -0.754 & 1.047 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+\end{tcolorbox}
+
+Based on the model (see table for statistics):
+
+\begin{itemize}
+\tightlist
+\item
+  The effect of carbon quartile on other death types is negative for men
+  but indiscernible for women.
+\item
+  The effect of carbon quartile on dying by famine is positive for men
+  but indiscernible for women.
+\item
+  The effect of carbon quartile on dying of the plague is negative for
+  men but indiscernible for women.
+\end{itemize}
+
+\subsection{Effect of Age at Death}\label{effect-of-age-at-death}
+
+Next, we'll see how the age at death affects the probability of each
+death type:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-emtrend_age}Predicted Probability by Age at Death}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-emtrend_age-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1287}}
+  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1980}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0693}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0693}}
+  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0792}}
+  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1188}}
+  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1485}}
+  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0990}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0891}}@{}}
+
+\caption{\label{tbl-emt_age}Age at Death Trends}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Death Cause
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Age at Death Trend
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+adjusted-p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Odds \% Change
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Lower CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Upper CI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Other & \textless0.001 & \textless0.001 & 1.219 & 0.233 & 0.233 & 0.054
+& -0.037 & 0.145 \\
+Famine & \textless0.001 & \textless0.001 & -2.291 & 0.03 & 0.045 &
+-0.100 & -0.189 & -0.011 \\
+Plague & \textless0.001 & \textless0.001 & 4.176 & \textless0.001 &
+\textless0.001 & 0.046 & 0.023 & 0.069 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+\begin{itemize}
+\tightlist
+\item
+  For each one year increase of age at death, the odds of dying by
+  something other than famine or the plague increases by 0.06\%
+  (non-statistically-significant).
+\item
+  For each one year increase of age at death, the odds of dying by
+  famine decreases by 0.1\% (\(t = -2.367, p = 0.025\),
+  adjusted-\(p = 0.038\)).
+\item
+  For each one year increase of age at death, the odds of dying by the
+  plague increase by 0.05\% (\(t = 4.228, p < 0.001\),
+  adjusted-\(p < 0.001\)).
+\end{itemize}
+
+\textbf{Note: All the effects are very minor.}
+
+\subsection{Effect of Cribra
+Orbitalia}\label{effect-of-cribra-orbitalia}
+
+Testing the effect of Cribra Orbitalia on each death type:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-emm_co}Predicted Probabilities by Cribra Orbitalia}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-emm_co-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1714}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1238}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0857}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0571}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0762}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0762}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1143}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1238}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0857}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0857}}@{}}
+
+\caption{\label{tbl-emm_co}Contrast of Cribra Orbitalia}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Contrast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Death Cause
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Estimate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+adjusted-p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Probability
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Lower CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Upper CI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Absent - Present & Other & 0.070 & 0.014 & 5.023 & \textless0.001 &
+\textless0.001 & 7.289 & 4.255 & 10.412 \\
+Absent - Present & Famine & -0.077 & 0.014 & -5.555 & \textless0.001 &
+\textless0.001 & -7.382 & -9.964 & -4.726 \\
+Absent - Present & Plague & 0.006 & 0.003 & 1.924 & 0.065 & 0.065 &
+0.635 & -0.041 & 1.315 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+Based on the model:
+
+\begin{itemize}
+\tightlist
+\item
+  When CO is present, the probability of dying from something other than
+  famine or the plague decreases by 7.1 (\(t = -4.916, p < 0.001\),
+  adjusted-\(p< 0.001\)).
+\item
+  When CO is present, the probability of dying from famine increases by
+  7.3 (\(t = 5.496, p < 0.001\), adjusted-\(p < 0.001\)).
+\item
+  When CO is present, the probability of dying from the plague decreases
+  by 0.061 (non-statistically-significant).
+\end{itemize}
+
+\subsection{Effect of Linear Enamel
+Hypoplasia}\label{effect-of-linear-enamel-hypoplasia}
+
+Testing the effect of Linear Enamel Hypoplasia on each death type:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-emm_LEH}Predicted Probabilities by Linear Enamel
+Hypoplasia}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-emm_LEH-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1714}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1238}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0857}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0571}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0762}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0762}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1143}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1238}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0857}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0857}}@{}}
+
+\caption{\label{tbl-emm_LEH}Contrast of Linear Enamel Hypoplasia}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Contrast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Death Cause
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Estimate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+adjusted-p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Probability
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Lower CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Upper CI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Absent - Present & Other & 0.004 & 0.014 & 0.264 & 0.793 & 0.793 & 0.375
+& -2.493 & 3.328 \\
+Absent - Present & Famine & 0.015 & 0.014 & 1.047 & 0.304 & 0.456 &
+1.468 & -1.385 & 4.405 \\
+Absent - Present & Plague & -0.018 & 0.004 & -4.586 & \textless0.001 &
+\textless0.001 & -1.815 & -2.616 & -1.009 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+Based on the model:
+
+\begin{itemize}
+\tightlist
+\item
+  The effect of LEH on the probability of dying from something other
+  than famine or the plague is indiscernible.
+\item
+  The effect of LEH on the probability of fying from famine is
+  indiscernible.
+\item
+  Having LEH present is associated with a 1.7 increase in the
+  probability of dying from the plague (\(t = 4.609, p < 0.001\),
+  adjusted-\(p < 0.001\)).
+\end{itemize}
+
+\subsection{Effect of Short Femur}\label{effect-of-short-femur}
+
+Testing the effect of a short femur on each death type:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-emm_short_femur}Predicted Probabilities by Short
+Femur}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-emm_short_femur-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1731}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1250}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0865}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0577}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0769}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0673}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1154}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1250}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0865}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0865}}@{}}
+
+\caption{\label{tbl-emm_short_femur}Contrast of Short Femur}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Contrast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Death Cause
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Estimate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+t
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+adjusted-p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Probability
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Lower CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Upper CI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Absent - Present & Other & -0.056 & 0.021 & -2.665 & 0.013 & 0.019 &
+-5.479 & -9.485 & -1.295 \\
+Absent - Present & Famine & 0.063 & 0.021 & 3.024 & 0.005 & 0.016 &
+6.489 & 2.049 & 11.122 \\
+Absent - Present & Plague & -0.007 & 0.005 & -1.343 & 0.190 & 0.190 &
+-0.650 & -1.634 & 0.343 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+Based on the model:
+
+\begin{itemize}
+\tightlist
+\item
+  Having a short femur present was associated with a 0.06 increase in
+  the probability of dying from something other than famine or the
+  plague (\(t = 2.728, p = 0.011\), adjusted-\(p = 0.016\)).
+\item
+  Having a short femur present was associated with a 0.07 decrease in
+  the probability of dying from famine (\(t = -3.117, p = 0.004\),
+  adjusted-\(p = 0.013\)).
+\item
+  The effect of a short femur for dying from the plaugue was
+  indiscernible
+\end{itemize}
+
+\subsection{Cross-Validation}\label{cross-validation}
+
+To estimate our model's ability to predict death cause from unseen data,
+we can perform cross validation. For a more detailed explanation on
+cross validation, see the \href{../logistic/WriteUp.qmd}{logistic
+regression} article. For our 10-fold CV we get this confusion matrix:
+
+\normalsize
+
+\begin{longtable}[t]{lrrr}
+
+\caption{\label{tbl-conf_matrix}Cross Validation Confusion Matrix}
+
+\tabularnewline
+
+\\
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{3}{c}{Truth} \\
+\cmidrule(l{3pt}r{3pt}){2-4}
+Prediction & Other & Famine & Plague\\
+\midrule
+Other & 2970 & 1408 & 58\\
+Famine & 314 & 597 & 41\\
+Plague & 11 & 0 & 6\\
+\bottomrule
+
+\end{longtable}
+
+\normalsize
+
+\protect\phantomsection\label{acc}
+\textbf{We obtain an overall accuracy of 65.75\%.}
+
+This is quite poor compared to the no information rate of our model.
+Basically, because the largest class in our model, the other class,
+accounts for 82\% of our data, we compare the models ability to predict
+compared to a model that only predicts other, which would obtain an
+accuracy of 82\% just by predicting other for every point.
+
+We can look at how good the model is for discriminating each class:
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0897}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0769}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0769}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0962}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0962}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0641}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0449}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0385}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0705}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0962}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.1346}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.1154}}@{}}
+
+\caption{\label{tbl-caret}Class Statistics}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Sensitivity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Specificity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pos Pred Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Neg Pred Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Precision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Recall
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Prevalence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Detection Rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Detection Prevalence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Balanced Accuracy
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Class: Other & 0.901 & 0.305 & 0.670 & 0.665 & 0.670 & 0.901 & 0.768 &
+0.610 & 0.549 & 0.821 & 0.603 \\
+Class: Famine & 0.298 & 0.896 & 0.627 & 0.684 & 0.627 & 0.298 & 0.404 &
+0.371 & 0.110 & 0.176 & 0.597 \\
+Class: Plague & 0.057 & 0.998 & 0.353 & 0.982 & 0.353 & 0.057 & 0.098 &
+0.019 & 0.001 & 0.003 & 0.528 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+A few things to note:
+
+\begin{itemize}
+\tightlist
+\item
+  The model is quite poor at correctly predicting a death from the
+  plague when that's the truth (37.5\%).
+\item
+  The model is equally as good at discriminating other vs famine, as
+  both have a sensitivity between 60-70\%.
+\end{itemize}
+
+\subsection{ROC}\label{roc}
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-ROC}Model ROC Curve}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-ROC-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+\begin{itemize}
+\tightlist
+\item
+  Overall, an AUC of 0.743 indicates a model that is moderately good at
+  predicting cause of death.
+\item
+  The class with the greatest AUC is plague, though that is most likely
+  skewed because the prevalence is so low compared to the other classes,
+  so the model can usually just bet on each data point not being the
+  plague.
+\item
+  The two other classes have relatively similar AUC values (Other: 0.708
+  vs.~Famine: 0.697).
+\end{itemize}
+
+\subsection{Conclusions}\label{conclusions}
+
+To make a long story short, the multinomial model built gives an
+indication that all of the factors chosen to analyze have a discernible
+effect on the cause of death in their sample, though the effects appear
+to be relatively minor, making the actual predictive capabilities of the
+model limited with the current class imbalances. Every factor in our
+multinomial model appeared significant in our ANOVA analysis
+(Table~\ref{tbl-model_ANOVA}). Of those factors, the nitrogen isotope
+tested had the largest effect on the model
+(Table~\ref{tbl-model_ANOVA}).
+
+We've shown that there is a small but noticeably higher probability of
+medieval women dying to famine compared to men
+(Figure~\ref{fig-emm_sex}).
+
+The probability of each death type is predicted to be heavily related to
+the measure of the nitrogen isotope in each skeleton
+(Figure~\ref{fig-emtrend_nitrogen}). The probability of dying by famine
+peaks around -2 standard deviations of nitrogen measured
+(Figure~\ref{fig-emtrend_nitrogen}). Very low levels of nitrogen are
+associated with dying of the plague, more average levels are associated
+with famine or other, and very high levels are associated with only
+other death types (Figure~\ref{fig-emtrend_nitrogen}).
+
+The effect of carbon quantile on is more noticeable for the other and
+famine classes (Figure~\ref{fig-emm_carbon}). The difference in
+predicted probability between the first and fourth quantiles for other
+and famine is nearly 0.1 (Figure~\ref{fig-emm_carbon}).
+
+The effect of nitrogen in the other and famine categories is moderated
+by sex (Figure~\ref{fig-emtrend_nitrogen_sex}). The trend is more
+positive for men in the other category, and more positive for women in
+the famine category (Figure~\ref{fig-emtrend_nitrogen_sex}).
+
+The effect of carbon in the other and famine categories is moderated by
+sex (Figure~\ref{fig-emm_carbon_sex}). It could potentially be in the
+plague category, but the predicted probabilities are so low it's hard to
+tell if there's any real effect (Figure~\ref{fig-emm_carbon_sex}). When
+separated by sex, the effect of carbon on death cause is only
+discernible for men (Figure~\ref{fig-emm_carbon_sex}).
+
+The effect of the age at death is noticeable for famine and the plague,
+though the effect size is pretty minor for both
+(Figure~\ref{fig-emtrend_age}).
+
+The effect of cribra orbitalia (CO) is discernible for the other and
+famine classes (Figure~\ref{fig-emm_co}). Having CO is associated with a
+decrease of 0.07 in probability for the other class, while also
+associated with a 0.07 increase in probability for the famine class
+(Figure~\ref{fig-emm_co}).
+
+The effect of Linear Enamel Hypoplasia (LEH) is only discernible for the
+plague category, with an associated increase in probability of 0.02 when
+LEH is present (very minor effect) (Figure~\ref{fig-emm_LEH}).
+
+The effect of having a short femur bone is discernible for the other and
+famine classes (Figure~\ref{fig-emm_short_femur}). The effects are
+relatively minor, but in opposite directions
+(Figure~\ref{fig-emm_short_femur}). Having a short femur is associated
+with a greater probability of being in the other class, while having a
+lesser probability of being in the famine class
+(Figure~\ref{fig-emm_short_femur}).
+
+The imbalance of the categories, particularly the very low amount of
+plague cases compared to the other classes is very notable when looking
+at the cross validation results (Table~\ref{tbl-caret}). The model leans
+heavily toward the other class, while comparatively struggling to
+predict f
+
+\section{Comparisons With the
+Article}\label{comparisons-with-the-article}
+
+\section{Acknowledgement}\label{acknowledgement}
+
+I would like to thank the researchers who published this paper: K.
+Godde, Sharon N. DeWitte, Julia Beaumont, Brittany S. Walter, Rebecca
+Redfern \& Jelena J. Bekvalac. Transparency in data availability is
+hugely important for research ethics, and it makes my project possible.
+
+\section{AI Use}\label{ai-use}
+
+All of the guidance given by generative AI for this article can be found
+in
+\href{https://claude.ai/share/37007f99-2a10-4f4f-b939-b7124ed477a9}{this
+conversation}.
+
+\section{Statistical Packages Used}\label{statistical-packages-used}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{tidyverse} for\ldots{} everything it's \emph{tidyverse} (Wickham
+  et al. 2019)
+\item
+  \emph{ggplot2} for plotting (Wickham 2016)
+\item
+  \emph{GGally} for \emph{ggpairs()} plot (Schloerke et al. 2025)
+\item
+  \emph{ggthemes} for \emph{theme\_clean()} (Arnold 2024)
+\item
+  \emph{patchwork} for combined plots (Pedersen 2025)
+\item
+  \emph{car} for the ANOVA test (Fox and Weisberg 2019)
+\item
+  \emph{performance} for model fit statistics (Lüdecke et al. 2021)
+\item
+  \emph{emmeans} for estimated marginal means and trends (Lenth 2025)
+\item
+  \emph{caret} for cross-validation (Kuhn and Max 2008)
+\item
+  \emph{pROC} for ROC curve and AUC analysis (Robin et al. 2011)
+\end{itemize}
+
+\section*{References}\label{bibliography}
+\addcontentsline{toc}{section}{References}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-ggthemes}
+Arnold, Jeffrey B. 2024. \emph{Ggthemes: Extra Themes, Scales and Geoms
+for 'Ggplot2'}. \url{https://CRAN.R-project.org/package=ggthemes}.
+
+\bibitem[\citeproctext]{ref-car}
+Fox, John, and Sanford Weisberg. 2019. \emph{An {R} Companion to Applied
+Regression}. Third. Sage. \url{https://www.john-fox.ca/Companion/}.
+
+\bibitem[\citeproctext]{ref-godde}
+Godde, K., Sharon N. DeWitte, Julia Beaumont, Brittany S. Walter,
+Rebecca Redfern, and Jelena J. Bekvalac. 2025. {``Selective Mortality
+During Famine and Plague Events in Medieval {London}.''}
+\emph{Scientific Reports} 15 (July): 27133.
+\url{https://doi.org/10.1038/s41598-025-13198-7}.
+
+\bibitem[\citeproctext]{ref-caret}
+Kuhn, and Max. 2008. {``Building Predictive Models in r Using the Caret
+Package.''} \emph{Journal of Statistical Software} 28 (5): 1--26.
+\url{https://doi.org/10.18637/jss.v028.i05}.
+
+\bibitem[\citeproctext]{ref-emmeans}
+Lenth, Russell V. 2025. \emph{Emmeans: Estimated Marginal Means, Aka
+Least-Squares Means}. \url{https://CRAN.R-project.org/package=emmeans}.
+
+\bibitem[\citeproctext]{ref-performance}
+Lüdecke, Daniel, Mattan S. Ben-Shachar, Indrajeet Patil, Philip
+Waggoner, and Dominique Makowski. 2021. {``{performance}: An {R} Package
+for Assessment, Comparison and Testing of Statistical Models.''}
+\emph{Journal of Open Source Software} 6 (60): 3139.
+\url{https://doi.org/10.21105/joss.03139}.
+
+\bibitem[\citeproctext]{ref-patchwork}
+Pedersen, Thomas Lin. 2025. \emph{Patchwork: The Composer of Plots}.
+\url{https://CRAN.R-project.org/package=patchwork}.
+
+\bibitem[\citeproctext]{ref-pROC}
+Robin, Xavier, Natacha Turck, Alexandre Hainard, et al. 2011. {``pROC:
+An Open-Source Package for r and s+ to Analyze and Compare ROC
+Curves.''} \emph{BMC Bioinformatics} 12: 77.
+
+\bibitem[\citeproctext]{ref-GGally}
+Schloerke, Barret, Di Cook, Joseph Larmarange, et al. 2025.
+\emph{GGally: Extension to 'Ggplot2'}.
+\url{https://CRAN.R-project.org/package=GGally}.
+
+\bibitem[\citeproctext]{ref-ggplot2}
+Wickham, Hadley. 2016. \emph{Ggplot2: Elegant Graphics for Data
+Analysis}. Springer-Verlag New York.
+\url{https://ggplot2.tidyverse.org}.
+
+\bibitem[\citeproctext]{ref-tidyverse}
+Wickham, Hadley, Mara Averick, Jennifer Bryan, et al. 2019. {``Welcome
+to the {tidyverse}.''} \emph{Journal of Open Source Software} 4 (43):
+1686. \url{https://doi.org/10.21105/joss.01686}.
+
+\end{CSLReferences}
+
+
+
+
+\end{document}

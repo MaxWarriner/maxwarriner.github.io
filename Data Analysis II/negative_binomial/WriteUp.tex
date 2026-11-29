@@ -1,0 +1,1461 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[top=0.75in,left=0.75in,bottom=0.75in,right=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[shortlabels]{enumitem}
+\usepackage{parskip}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{bm}
+\usepackage{float}
+\let\origfigure\figure
+\let\endorigfigure\endfigure
+\renewenvironment{figure}[1][2]{%
+  \expandafter\origfigure\expandafter[H]
+}{%
+  \endorigfigure
+}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Negative Binomial Regression Article},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Negative Binomial Regression Article}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+
+\normalsize
+
+\normalsize
+
+\section{Background}\label{background}
+
+\subsection{Understanding the
+Technique}\label{understanding-the-technique}
+
+\subsubsection{The Negative Binomial
+Distribution}\label{the-negative-binomial-distribution}
+
+Negative binomial regression extends the linear least-squares regression
+model to data that fits a negative binomial distribution. My wording
+there is careful, because most often the data doesn't fit what the
+negative binomial is actually modeled after. The negative binomial
+distribution measures the probability of \(X\) failures occuring before
+the \(n\)-th success, where the probability of a success is \(p\). For
+example, the probability of getting \(X = 6\) tails before getting the
+\(n = 3\) heads, where the the probability of getting a head or tail
+\(p = 0.5\).
+
+\begin{align*}
+P(X=x | n, p) = f_x(x,n,p) = \binom{x+n-1}{n-1} p^n (1-p)^x
+\end{align*}
+
+We can plot the probability mass function (PMF) to see the probability
+of \(x\) failures occuring for every \(X\), while changing the
+probability of success and keeping our number of success targets
+constant:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-nbinom_dist}Negative Binomial Distribution Examples}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-nbinom_dist-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+To set up the regression model, we need to work out the mean and
+variance of our distribution ({statisticsmatt} 2020).
+
+Expected Value / Mean:
+
+\begin{align*}
+E(X) =& \sum_{x=0}^{\infty} x \cdot f_x(x,n,p) \\ 
+=& \sum_{x=0}^{\infty} x \cdot \binom{n+x-1}{n-1}\,p^n(1-p)^x \\ 
+=& np^{-1}(1-p)\cdot \sum_{x=1}^{\infty}\frac{(n+x-1)}{n!(x-1)!} p^{n+1}(1-p)^{x-1} \\ 
+(\text{Let} \, y = x-1) =& np^{-1}(1-p)\cdot \sum_{y=0}^{\infty}\frac{(n+y)!}{n!\,y!}p^{n+1}(1-p)^y \\
+=& \frac{n(1-p)}{p}\cdot \sum_{y=0}^{\infty}\binom{(n+1)+y-1}{y}\,p^{n+1}(1-p)^y \\
+=& \frac{n(1-p)}{p} 
+\end{align*}
+
+The second moment of the negative binomial distribution is given by:
+
+\begin{align*}
+E[X(X-1)] &= \sum_{x=0}^{\infty} x(x-1) f_x(x) = \sum_{x=0}^{\infty} x(x-1)\frac{(n+x-1)!}{(n-1 !x!}p^n(1-p)^x \\
+&= \frac{n(n+1)(1-p)^2}{p^2}\cdot \sum_{x=2}^{\infty} \frac{[(n+2)+(x-2)-1]!}{(n+1)!(x-2)!}\, p^{n+2}(1-p)^{x-2} \\
+(\text{Let }y = x-2) &= \frac{n(n+1)(1-p)^2}{p^2}\cdot \sum_{y=0}^{\infty}\binom{(n+2)+y-1}{y}\, p^{n+2}(1-p)^y \\
+&= \frac{n(n+1)(1-p)^2}{p^2}
+\end{align*}
+
+To solve for the variance:
+
+\begin{align*}
+Var(x) &= E(x^2) - E(x)^2 = E(x^2)-E(x)+E(x)-E(x)^2 \\
+&= E[x(x-1)]+E(x)-E(x)^2 \\
+&= \frac{n(n+1)(1-p)^2}{p^2} + \frac{n(1-p)}{p} - \frac{n^2(1-p)^2}{p^2} \\ 
+&= \frac{n^2(1-p)^2 + n(1-p)^2 + np(1-p) - n^2(1-p)^2}{p^2} \\
+&= \frac{n(1-p)[(1-p)+p]}{p^2} \\
+&= \frac{n(1-p)}{p^2}
+\end{align*}
+
+We can verify this numerically. Here I simulate 10,000 negative binomial
+distributed datasets with \(n = 20\) successes waiting for, probability
+\(p = 0.75\) and sample size \(N=25\):
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{13}\NormalTok{)}
+\NormalTok{sims }\OtherTok{=} \DecValTok{10000} \CommentTok{\# Simulations}
+\NormalTok{n }\OtherTok{=} \DecValTok{20}  \CommentTok{\# Successes}
+\NormalTok{N }\OtherTok{=} \DecValTok{25}  \CommentTok{\# Sample Size}
+\NormalTok{p }\OtherTok{=} \FloatTok{0.75} \CommentTok{\# Probability}
+
+\NormalTok{means }\OtherTok{\textless{}{-}} \FunctionTok{rep}\NormalTok{(}\ConstantTok{NA}\NormalTok{, sims) }\CommentTok{\#Place to store means}
+\NormalTok{vars }\OtherTok{\textless{}{-}} \FunctionTok{rep}\NormalTok{(}\ConstantTok{NA}\NormalTok{, sims)  }\CommentTok{\#Place to store variances}
+
+\ControlFlowTok{for}\NormalTok{(i }\ControlFlowTok{in} \DecValTok{1}\SpecialCharTok{:}\NormalTok{sims)\{}
+\NormalTok{  nbinom\_dat }\OtherTok{\textless{}{-}} \FunctionTok{rnbinom}\NormalTok{(}\AttributeTok{n =}\NormalTok{ N, }\AttributeTok{size =}\NormalTok{ n, }\AttributeTok{prob =}\NormalTok{ p) }\CommentTok{\#Simulate random data}
+\NormalTok{  means[i] }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(nbinom\_dat)   }\CommentTok{\#Store the mean of the data}
+\NormalTok{  vars[i] }\OtherTok{\textless{}{-}} \FunctionTok{var}\NormalTok{(nbinom\_dat)     }\CommentTok{\#Store the variance of the data}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\normalsize
+
+Theoretically we'd expect our mean number of failures to be:
+\begin{align*}
+\frac{n(1-p)}{p} = \frac{20(1-0.75)}{0.75} = 6.6\bar{6}
+\end{align*}
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-means}Negative Binomial Mean}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-means-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+And our variance in the number of failures to be:
+
+\begin{align*}
+\frac{n(1-p)}{p^2} = \frac{20(1-0.75)}{(0.75)^2} = 8.8\bar{8}
+\end{align*}
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-vars}Negative Binomial Variances}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-vars-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+\textbf{Note that the boxplot shows the median of all the datasets.}
+
+For some context, the variance of the negative binomial distribution
+approaches the variance of a poisson distribution as the number of
+failures increases while keeping the mean and successes the same:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-nbinom_pois}Negative Binomial and Poisson Variances}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-nbinom_pois-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+\subsubsection{Negative Binomial
+Regression}\label{negative-binomial-regression}
+
+Where the typical linear regression goes as follows: \begin{align*}
+Y_i = \beta_0 + \beta_1 x_{1i} + \beta_2 x_{2i} + \cdots + \beta_{p-1} x_{(p-1)i} + \epsilon_i
+\end{align*}
+
+Since \(Y_i\) is assumed to be continuous, both sides of the equation
+can range from \((-\infty, \infty)\). To model a variable that is based
+on counts, and therefore strictly \(>0\), we have to transform the data
+to sit in the \((-\infty, \infty)\) range, and this can be achieved with
+a log transformation:
+
+\begin{align*}
+log(\mu_{Y_i|x_i}) = \beta_0 + \beta_1 x_{1i} + \cdots + \beta_{p-1} x_{(p-1)i}
+\end{align*} where \(\mu_{Y_i|x_i}\) is the mean of the Negative
+Binomial distribution from which the \(i\text{th}\) response is drawn.
+
+\subsection{The Study}\label{the-study}
+
+\begin{figure}[H]
+
+\caption{Title. Source: Nature}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{title.png}
+
+}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\caption{Australian Backyard Mosquito. Source: News-Medical.net}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{mosquito.jpg}
+
+}
+
+\end{figure}%
+
+Everybody hates mosquitoes, especially Australians. \emph{Aedes
+notoscriptus} mosquitoes, also known as the Australian backyard
+mosquito, are particularly harmful in any area where they're found.
+These mosquitoes have been found to spread \emph{Mycobacterium ulcerans}
+in humans and other animals, resulting in a severe skin condition known
+as Buruli ulcer (no, I'm not showing a picture for that). In areas
+around Melbourne, cases of infection have been increasing in recent
+years, affecting potentially hundreds or thousands of people. People are
+often exposed in the warmer months where the mosquitoes are active, but
+because of a 3-6 month incubation period, can have symptoms much later.
+
+\begin{figure}[H]
+
+\caption{Mousquito Stations. Source: Paris et al.}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{stations.png}
+
+}
+
+\end{figure}%
+
+In2Care™ Mosquito Stations attempt to reduce adult populations and
+prevent the development of immature mosquitoes. Luring the adults in
+with scented water, the laid eggs and the adults are in contact with
+pyriproxyfen, which prevents the eggs' normal development and growth,
+and the adults spread to other areas. The adult mosquitoes are also
+infected with \emph{Beauveria bassiana}, a fungus that is deadly to them
+eventually.
+
+\begin{figure}[H]
+
+\caption{Study Design. Source: Paris et al.}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{design.png}
+
+}
+
+\end{figure}%
+
+So for this study, treatment and control sites were placed across a 50
+km area in the suburbs of Melbourne, Australia, with each area having 80
+partipating residential houses and 100 mosquito dissemination stations
+each. Baseline levels of mosquito populations were taken for 3 weeks
+prior to the intervention, with counts taken 6 weeks later for an
+additional 4 weeks (Paris et al. 2026).
+
+\subsection{Goal of Statistical
+Analysis}\label{goal-of-statistical-analysis}
+
+Because I can't seem to escape mixed effect models, the negative
+binomial regression predicts mosquito eggs with factors:
+
+\begin{itemize}
+\tightlist
+\item
+  Treatment Status
+\item
+  Sampling
+\item
+  Treatment Status x Sampling Interaction
+\item
+  Trap Site (Random Intercept)
+\end{itemize}
+
+In \emph{R}, our formula call looks like this:
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\NormalTok{formula }\OtherTok{\textless{}{-}}\NormalTok{ eggs }\SpecialCharTok{\textasciitilde{}}\NormalTok{ group}\SpecialCharTok{*}\NormalTok{week }\SpecialCharTok{+}\NormalTok{ (}\DecValTok{1}\SpecialCharTok{|}\NormalTok{site)}
+\end{Highlighting}
+\end{Shaded}
+
+\normalsize
+
+\section{Reproduction of the Study}\label{reproduction-of-the-study}
+
+\subsection{Data Cleaning}\label{data-cleaning}
+
+Data is very nice! I removed the rows with NAs for egg counts as I'm
+assuming data is unavailable for those collections.
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\NormalTok{dat }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{\textquotesingle{}mosquitos.csv\textquotesingle{}}\NormalTok{)}
+
+\NormalTok{dat}\SpecialCharTok{$}\NormalTok{site }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{site, }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"1"}\NormalTok{, }\StringTok{"2"}\NormalTok{, }\StringTok{"3"}\NormalTok{, }\StringTok{"4"}\NormalTok{, }\StringTok{"5"}\NormalTok{, }\StringTok{"6"}\NormalTok{, }\StringTok{"7"}\NormalTok{, }\StringTok{"8"}\NormalTok{, }\StringTok{"9"}\NormalTok{, }\StringTok{"10"}\NormalTok{, }\StringTok{"11"}\NormalTok{, }\StringTok{"12"}\NormalTok{))}
+\NormalTok{dat}\SpecialCharTok{$}\NormalTok{group }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{group, }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"control"}\NormalTok{, }\StringTok{"treatment"}\NormalTok{))}
+
+\NormalTok{dat }\OtherTok{\textless{}{-}}\NormalTok{ dat }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{drop\_na}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\normalsize
+
+\subsection{Data Summary}\label{data-summary}
+
+We can look at each study site's mosquito eggs over time:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-sum_treatment_site}Treatment and Week Across Sites}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-sum_treatment_site-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+Let's take a quick summary of our mosquito egg counts by treatment group
+and week:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-sum_treatment}Treatment and Week Summary}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-sum_treatment-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+This looks promising for the effectiveness of the treament!
+Interestingly, the egg counts for both the control and treatment sites
+drops sharply after the intervention, indicating that the effects of the
+intervention could be having a crossover effect into the control areas.
+
+\subsection{Model Assumptions}\label{model-assumptions}
+
+\subsubsection{Gaussian Residuals}\label{gaussian-residuals}
+
+Since our model is a generalized linear mixed effect model, we need to
+check the assumption that our random intercepts for our sites are
+gaussian:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-intercepts}Random intercepts of Sites}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-intercepts-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+Even with a small sample (\(n=12\) sites), our random intercepts look
+roughly gaussian and follow the qq-plot pretty well.
+
+\subsubsection{Dispersion}\label{dispersion}
+
+Dispertion ratios aren't quite as straightforward for mixed models, so
+we'll be using this approximation function provided by Dr.~Ben Bolker, a
+mathematical statistician at McMaster University ({Bolker et al.} 2025).
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-residual_poisson}Randomized Quantile Residuals of
+Negative Binomial Model}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-residual_poisson-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+Our dispertion ratio here is \textbf{extremely} low. The randomized
+quantile residuals don't look terrible though.
+
+We can also check our predictions against the standardized Pearson
+residuals:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-predictions_residuals}Predictions Against Pearson
+Residuals}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-predictions_residuals-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+This is a better sign at least. We see a relatively flat line near 1
+which is good.
+
+\subsubsection{Multicollinearity}\label{multicollinearity}
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}lrrr@{}}
+
+\caption{\label{tbl-model_vif}Model VIF}
+
+\tabularnewline
+
+\toprule\noalign{}
+Term & VIF & Lower CI & Upper CI \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Treatment & 1.278 & 1.240 & 1.317 \\
+Week & 1.729 & 1.661 & 1.799 \\
+Treatment : Week & 1.951 & 1.869 & 2.033 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+The collinearity for the model looks good, with all the VIFs under 2.
+
+\subsubsection{Influential Observations}\label{influential-observations}
+
+Testing influence through leverage, Cook's D, DFFITs, and studentized
+residuals is very difficult for glmer() models. Trust me. I tried.
+
+\subsubsection{Sufficient Sample Size for
+Predictors}\label{sufficient-sample-size-for-predictors}
+
+Ideally we should have at least 10 events counted per predictor:
+
+\begin{align*}
+\sum_{i=1}^{n = 3,213} \lambda_{i} = 253,237 \geq 10p = 10(3) = 30 \quad \checkmark
+\end{align*}
+
+\subsection{Model Fit}\label{model-fit}
+
+We can obtain an overall model fit:
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0882}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0882}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0882}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1471}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1176}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0588}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0784}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0784}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0980}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1569}}@{}}
+
+\caption{\label{tbl-model_performance}Model Fit}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+AIC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+AICc
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+BIC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+R2\_conditional
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+R2\_marginal
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+ICC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+RMSE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Sigma
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Score\_log
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Score\_spherical
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+26712.43 & 26712.46 & 26748.88 & 0.974 & 0.937 & 0.586 & 128.399 &
+301.955 & -5.592 & 0.013 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+Our fixed effects explain 93.7\% of the variance in mosquito eggs
+(extremely high). The total model including the random effects explains
+97.4\% of the variance in mosquito eggs.
+
+\subsection{Model Inference}\label{model-inference}
+
+Now to see if the treatment on the sites had an effect on the number of
+mosquito eggs, and if time had any additional effects:
+
+A general summary our model gives us:
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2941}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1176}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0706}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0941}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0824}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1529}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1882}}@{}}
+
+\caption{\label{tbl-model_sum}Model Summary}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Estimate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Z
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+significance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Percent Change
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Intercept & 5.066 & 0.081 & 62.459 & \textless0.001 & *** & \\
+Group = Treatment & 0.291 & 0.109 & 2.669 & 0.008 & ** & 33.8 \\
+Week & -0.116 & 0.007 & -17.443 & \textless0.001 & *** & -11 \\
+Group = Treatment : Week & -0.093 & 0.010 & -9.270 & \textless0.001 &
+*** & -8.9 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+where the percent change \(= (e^{\text{estimate}}-1) \times 100\).
+
+Because all of the terms are included in interactions, we'll skip the
+interpretations for now.
+
+For the intercept:
+
+\begin{itemize}
+\tightlist
+\item
+  Our model predicts that we'd see \(e^{5.066} = 158.816\) eggs for a
+  control site in week 0.
+\end{itemize}
+
+Now let's try to untangle all those interactions (Lenth 2025).
+
+\subsection{Model Interactions}\label{model-interactions}
+
+\subsubsection{Effect of Mosquito
+Intervention}\label{effect-of-mosquito-intervention}
+
+Testing the contrast of mosquito eggs by treatment group:
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.2442}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1163}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0698}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0581}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0930}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1860}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1163}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1163}}@{}}
+
+\caption{\label{tbl-model_emm_treatment}Contrast of Treatment Groups}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Contrast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Estimate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Z
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Percent Change
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Upper CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Lower CI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+control - treatment & 0.348 & 0.098 & 3.54 & \textless0.001 & 41.639 &
+71.745 & 16.81 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+Plotting the predicted number of mosquito eggs by treatment group:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-emm_treatment}Treatment Group Estimated Marginal
+Means}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-emm_treatment-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+Our model predicts that a control site will have 41.6\% more mosquito
+eggs than the treated site (95\% CI: {[}16.8, 71.7{]}). As we can see
+from the table and plot, the global effect of treatment group is
+statistically discernible (\(Z = 3.540, p<0.001\)).
+
+\subsubsection{Effect of Time on Mosquito
+Intervention}\label{effect-of-time-on-mosquito-intervention}
+
+To see if time affects the mosquito intervention's effect:
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1771}}
+  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1250}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0625}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0833}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0729}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1146}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1562}}
+  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1042}}
+  >{\centering\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1042}}@{}}
+
+\caption{\label{tbl-model_emt_treat_week}Estimated Marginal Trend of
+Week by Treatment Group}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Treatment Group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Week Trend
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Z
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+adjusted-p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Percent Change
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Lower CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Upper CI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+control & -0.116 & 0.007 & -17.443 & \textless0.001 & \textless0.001 &
+-10.976 & -12.131 & -9.805 \\
+treatment & -0.210 & 0.008 & -27.320 & \textless0.001 & \textless0.001 &
+-18.913 & -20.123 & -17.684 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+Both of the trends of week across groups are statistically discernible:
+
+\begin{itemize}
+\tightlist
+\item
+  Our model predicts that for every additional week, the number of
+  mosquito eggs we'd see for the \emph{control} group would decrease by
+  10.976\% (95\% CI: {[}9.805, 12.131{]}). This effect is statistically
+  discernible (\(Z = 17.443, p < 0.001\), adjusted-\(p < 0.001\)).
+\item
+  Our model predicts that for every additional week, the number of
+  mosquito eggs we'd see for the \emph{treatment} group would decrease
+  by 18.913\% (95\% CI: {[}17.684, 20.123{]}). This effect is
+  statistically discernible (\(Z = 27.320, p < 0.001\),
+  adjusted-\(p <0.001\)).
+\end{itemize}
+
+Visualizing those trends:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-emt}Estimated Marginal Trends of Week by Treatment
+Group}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-emt-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+Testing the differences in those trends:
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.2561}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1220}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0610}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0610}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0854}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1829}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1098}}
+  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1220}}@{}}
+
+\caption{\label{tbl-emt_pairs}Contrasts of Estimated Marginal Trend of
+Week by Treatment Group}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Contrast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Estimate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Z
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Percent Change
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Lower CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Upper CI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+control - treatment & 0.093 & 0.01 & 9.27 & \textless0.001 & 9.788 &
+7.642 & 11.977 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+We can see:
+
+\begin{itemize}
+\tightlist
+\item
+  The trend for week is discernibly greater for the control versus the
+  treatment group (\(Z = 9.27, p<0.001\)). Our model predicts that for
+  additional week the percent change in mosquito eggs is 9.788 \%
+  greater (95\% CI: {[}7.642, 11.977{]}) for the control group than the
+  treament group.
+\end{itemize}
+
+\subsection{Conclusions}\label{conclusions}
+
+The results from our model are quite convincing. Before getting into
+those results, I should mention that the model is quite underdispersed,
+so perhaps another model would be better suited for this data.
+
+Aside from that though, the treatment has very solid evidence for
+reducing the number of mosquito eggs. Just looking at the overall
+effect, the number of expected mosquito eggs is firmly lower in the
+treatment group (Figure~\ref{fig-emm_treatment}). Often times,
+biological interventions can have quite small effects even when
+discernible, but an estimated 40\% reduction in mosquito egss is quite
+striking.
+
+The effect of time, specifically across treatment groups is also very
+interesting. When looking at the estimated marginal trends across
+treatment groups, the shapes of both curves appear to indicate an
+exponential decay in the expected mosquito eggs (Figure~\ref{fig-emt}),
+just with slightly greater decay in the treatment group. This lends to
+the idea that the treatment group helps reduce the number of mosquito
+eggs, but not only for those sites with the treatment, but also across
+the whole study area. It'd be interesting to see if this pattern would
+continue if they kept measuring the eggs across even more weeks.
+
+\section{Disagreements With the
+Article}\label{disagreements-with-the-article}
+
+\subsection{Results}\label{results}
+
+Unfortunately, while the authors of this article and I come to similar
+conclusions about the effectiveness of the treatment, the way we went
+about assessing those differences were quite different, and make direct
+comparisons challenging.
+
+A direct comparison I do think I can make is against this sentence in
+their results:
+
+\begin{quote}
+'' We first fitted a generalized linear mixed model (GLMM) that
+indicated the number of eggs per trap was influenced by the sampling
+area as well as the sampling week (z = 78.05, P \textless{} 0.001)''
+\end{quote}
+
+I think their wording here is a bit strange. I believe they're referring
+to the reaction term, but I wouldn't necessarily say that I would
+interpret the coefficient from an interaction term in that way. If
+they're referring to the individual terms, why give one Z-statistic and
+\(p\)-value? If we assume they're referring to the interaction term,
+their statistics are much much larger than my model came up with
+(Table~\ref{tbl-model_sum}). When I went looking for answers in their
+code as to why this discrepancy is there, I noticed all of their code in
+their repository is in python, though they say in the article their
+analysis was done in \emph{R}.
+
+The second large claim they make in the results is:
+
+\begin{quote}
+``Post hoc comparisons showed no significant differences in egg counts
+between the control and treatment areas in the 3 weeks of baseline egg
+counting undertaken before the intervention. The first sampling after
+the 8-week intervention was completed, showed significantly lower egg
+counts at all treatment areas compared with all control areas (Fig. 2a
+and Supplementary Table 3). This trend continued in the second week of
+egg counts after the intervention. Egg numbers at treatment areas
+started to merge with control area egg counts in weeks 3 and 4 after the
+cessation of the intervention (Supplementary Table 3, and Fig. 2a).''
+\end{quote}
+
+This is a very different way than I analyzed their data. If I attempt to
+analyze the estimated marginal means at each of the weeks, instead of
+looking at the trend of weeks:
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}cccrcc@{}}
+
+\caption{\label{tbl-emm_weeks_predict}Estimated Marginal Means of
+Treatment Group by Week (Post-hoc)}
+
+\tabularnewline
+
+\toprule\noalign{}
+Group & Week & Estimate & SE & Lower CI & Upper CI \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+control & 1 & 141.134 & 11.081 & 121.003 & 164.614 \\
+treatment & 1 & 171.971 & 13.286 & 147.807 & 200.085 \\
+control & 2 & 125.643 & 9.602 & 108.166 & 145.945 \\
+treatment & 2 & 139.447 & 10.507 & 120.302 & 161.638 \\
+control & 3 & 111.853 & 8.373 & 96.589 & 129.530 \\
+treatment & 3 & 113.074 & 8.388 & 97.772 & 130.770 \\
+control & 9 & 55.680 & 4.332 & 47.804 & 64.853 \\
+treatment & 9 & 32.143 & 2.676 & 27.303 & 37.841 \\
+control & 10 & 49.568 & 3.978 & 42.354 & 58.012 \\
+treatment & 10 & 26.064 & 2.270 & 21.974 & 30.915 \\
+control & 11 & 44.128 & 3.670 & 37.491 & 51.939 \\
+treatment & 11 & 21.134 & 1.932 & 17.668 & 25.280 \\
+control & 12 & 39.284 & 3.397 & 33.160 & 46.541 \\
+treatment & 12 & 17.137 & 1.647 & 14.195 & 20.690 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.2039}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0583}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0874}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0583}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0680}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0680}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1068}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1553}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0971}}
+  >{\centering\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0971}}@{}}
+
+\caption{\label{tbl-emm_weeks}Contrasts of Estimated Marginal Means of
+Treatment Gruop by Week (Post-hoc)}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Contrast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Week
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Estimate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Z
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+adjusted-p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Percent Change
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Lower CI
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Upper CI
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+control - treatment & 1 & -0.198 & 0.105 & -1.887 & 0.059 & 0.083 &
+-17.931 & -33.161 & 0.768 \\
+control - treatment & 2 & -0.104 & 0.101 & -1.029 & 0.303 & 0.354 &
+-9.899 & -26.119 & 9.883 \\
+control - treatment & 3 & -0.011 & 0.099 & -0.110 & 0.912 & 0.912 &
+-1.079 & -18.480 & 20.035 \\
+control - treatment & 9 & 0.549 & 0.105 & 5.253 & \textless0.001 &
+\textless0.001 & 73.226 & 41.117 & 112.642 \\
+control - treatment & 10 & 0.643 & 0.109 & 5.905 & \textless0.001 &
+\textless0.001 & 90.182 & 53.641 & 135.413 \\
+control - treatment & 11 & 0.736 & 0.114 & 6.466 & \textless0.001 &
+\textless0.001 & 108.797 & 67.036 & 160.998 \\
+control - treatment & 12 & 0.830 & 0.119 & 6.942 & \textless0.001 &
+\textless0.001 & 129.234 & 81.370 & 189.729 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+Looking at it this way, we can see that their first sentence makes
+sense. There are no discernible differences between the control and the
+treatment groups in the three weeks before the intervention, which makes
+sense. For the first two weeks after the intervention, weeks 9 \& 10, we
+can now see that the difference between the two treatment groups is
+strongly discernible for both weeks. The part where I'm now confused, is
+when they say that the ``Egg numbers at treatment areas started to merge
+with control area egg counts in weeks 3 and 4 after the cessation of the
+intervention.'' I'm not sure what led them to conclude that, given the
+estimated marginal means at weeks 3 \& 4 after the intervention (weeks
+11 \& 12 in the model), are even more strongly different for the
+following weeks between the control and the treatment groups
+(Table~\ref{tbl-emm_weeks}). If you're wondering if their reference to
+figure 2a and Supplementary Table 3 clear this up, this is Figure 2a:
+
+\begin{figure}[H]
+
+\caption{Journal Figure. Source: Paris et al.}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{2a.png}
+
+}
+
+\end{figure}%
+
+As you can see, not a figure which indicates statistics. Lastly,
+Supplementary Table 3 is simply the raw data for the study.
+
+Sadly, that's where the discussion of the results for this analysis ends
+in their results section, so we're left on a bit of a cliffhanger for a
+lot of these results.
+
+On one last interesting note from the results, the authors mention a
+period of low amounts of rain during the middle weeks of the study,
+which could explain a lot of the reduction in mosquito egg counts across
+both treatment groups. While this is helpful in adding context, I wonder
+why they didn't just include rainfall as a factor in the model if that
+data was available, instead of doing a separate analysis to test if
+rainfall alone was predictive of mosquito egg counts. The same could be
+said of temperature data.
+
+\subsection{Discussion}\label{discussion}
+
+In the discussion, as well as the abstract, the authors bring up this
+statistic as a large piece of evidence for the effectiveness of the
+intervention:
+
+\begin{quote}
+``The 70\% reduction in egg counts in intervention areas compared to
+control areas we observed after the 8-week trial confirms the
+effectiveness of autodissemination systems for mosquito population
+reduction in urban settings.''
+\end{quote}
+
+I think the researchers might be slightly misinterpreting the data here.
+When they claim that there is a 70\% reduction in egg counts in the
+intervention areas compared to the control groups, I think they really
+mean that the control groups have about 70\% more mosquito eggs compared
+to the treatment groups, which is slightly different, and aligns with
+what my model predicts (Table~\ref{tbl-emm_weeks}). Also, if they wanted
+to have a more convincing statistic, I don't understand why they
+wouldn't go with the larger difference, which is at week 12, when the
+control groups have 129\% more mosquito eggs than the treatment groups
+(Table~\ref{tbl-emm_weeks}).
+
+So while the data is quite convincing for the efficacy of these
+interventions, these, what I would regard as misinterpretations or
+unclear results, unfortunatenly weaken their findings and message in my
+opinion.
+
+\section{Acknowledgement}\label{acknowledgement}
+
+I would like to thank the researchers who published this paper:
+Véronique Paris, Andrew H. Buultjens, Nicholas Bell, Thomas L. Schmidt,
+Wendy M. Bamberg, Michael T. Birrell, Finn Romanes, Catarina A. Antao,
+Maria Globan, Caroline Lavender, Katherine Bond, Sally Dougall, Jake A.
+Lacey, Yichen Zhai, Peihong Guo, Norelle L. Sherry, Katherine B. Gibney,
+Jue Tao Lim, Paul D. R. Johnson, Timothy P. Stinear \& Ary A. Hoffmann.
+Transparency in data and code availability is hugely important for
+research ethics, and it makes my project possible.
+
+\section{AI Use}\label{ai-use}
+
+All of the guidance given by generative AI for this article can be found
+in
+\href{https://claude.ai/share/3806fc57-e7ba-40a4-a521-58d4ec8b1126}{this
+conversation}.
+
+\section{Statistical Packages Used}\label{statistical-packages-used}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{tidyverse} for\ldots{} everything it's \emph{tidyverse} (Wickham
+  et al. 2019)
+\item
+  \emph{ggplot2} for plotting (Wickham 2016)
+\item
+  \emph{ggthemes} for \emph{theme\_clean()} (Arnold 2024)
+\item
+  \emph{patchwork} for combined plots (Pedersen 2025)
+\item
+  \emph{glmmTMB} for inference of negative binomial GLMM model (Brooks
+  et al. 2017)
+\item
+  \emph{performance} for model fit statistics (Lüdecke et al. 2021)
+\item
+  \emph{emmeans} for interaction analysis (Lenth 2025)
+\end{itemize}
+
+\section*{References}\label{bibliography}
+\addcontentsline{toc}{section}{References}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-ggthemes}
+Arnold, Jeffrey B. 2024. \emph{Ggthemes: Extra Themes, Scales and Geoms
+for 'Ggplot2'}. \url{https://CRAN.R-project.org/package=ggthemes}.
+
+\bibitem[\citeproctext]{ref-bolker_glmmfaq}
+{Bolker, Ben et al.} 2025. \emph{{GLMM FAQ}}.
+\href{https://bbolker.github.io/mixedmodels-misc/glmmFAQ.html}{Https://bbolker.github.io/mixedmodels-misc/glmmFAQ.html}.
+
+\bibitem[\citeproctext]{ref-brooks2017glmmtmb}
+Brooks, Mollie E., Kasper Kristensen, Koen J. van Benthem, et al. 2017.
+{``{glmmTMB} Balances Speed and Flexibility Among Packages for
+Zero-Inflated Generalized Linear Mixed Modeling.''} \emph{The R Journal}
+9 (2): 378--400. \url{https://doi.org/10.32614/RJ-2017-066}.
+
+\bibitem[\citeproctext]{ref-emmeans}
+Lenth, Russell V. 2025. \emph{Emmeans: Estimated Marginal Means, Aka
+Least-Squares Means}. \url{https://CRAN.R-project.org/package=emmeans}.
+
+\bibitem[\citeproctext]{ref-performance}
+Lüdecke, Daniel, Mattan S. Ben-Shachar, Indrajeet Patil, Philip
+Waggoner, and Dominique Makowski. 2021. {``{performance}: An {R} Package
+for Assessment, Comparison and Testing of Statistical Models.''}
+\emph{Journal of Open Source Software} 6 (60): 3139.
+\url{https://doi.org/10.21105/joss.03139}.
+
+\bibitem[\citeproctext]{ref-paris2026}
+Paris, Véronique, Andrew H. Buultjens, Nicholas Bell, et al. 2026.
+{``Autodissemination Stations Suppress {\emph{Aedes Notoscriptus}}
+Mosquitoes and Reduce {Buruli} Ulcer Risk in Urban {Australia}: A
+Randomized Controlled Field Trial.''} \emph{Nature Microbiology} 11 (9):
+2493--504. \url{https://doi.org/10.1038/s41564-026-02439-8}.
+
+\bibitem[\citeproctext]{ref-patchwork}
+Pedersen, Thomas Lin. 2025. \emph{Patchwork: The Composer of Plots}.
+\url{https://CRAN.R-project.org/package=patchwork}.
+
+\bibitem[\citeproctext]{ref-youtube}
+{statisticsmatt}. 2020. \emph{Mean and Variance Negative Binomial
+Distribution}. YouTube.
+\url{https://www.youtube.com/watch?v=bMrISdCWXes}.
+
+\bibitem[\citeproctext]{ref-ggplot2}
+Wickham, Hadley. 2016. \emph{Ggplot2: Elegant Graphics for Data
+Analysis}. Springer-Verlag New York.
+\url{https://ggplot2.tidyverse.org}.
+
+\bibitem[\citeproctext]{ref-tidyverse}
+Wickham, Hadley, Mara Averick, Jennifer Bryan, et al. 2019. {``Welcome
+to the {tidyverse}.''} \emph{Journal of Open Source Software} 4 (43):
+1686. \url{https://doi.org/10.21105/joss.01686}.
+
+\end{CSLReferences}
+
+
+
+
+\end{document}

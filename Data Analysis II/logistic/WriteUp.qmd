@@ -83,7 +83,7 @@ knitr::knit_hooks$set(chunk = function(x, options) {
 
 ## Bernoulli Distribution
 
-![Wikipedia](coat.png){width=25%}
+![Bernoulli Coat of Arms. Source: Wikipedia](coat.png){width=25%}
 
 From the swiss family, also known for a certain principle, differential equation, triangle, and numbers, also came the most elementary yet brilliant probability distribution.
 
@@ -188,6 +188,8 @@ Most of the time, animals that have been infected with rabies (the reservoirs) w
 ![Boutelle et al.](animals.jpg){width=80%}
 
 In a 2025 article, Boutelle et al. investigate biological factors, such as body temperature, phylogenetic relatedness, weight, and others and their relationship to whether a HSE occurs, to complement the existing literature on genomic factors on HSEs. By considering every terestrial mammal species as a candidate, and scraping PubMed articles for known HSEs for that species, the researchers were able to create a dataset to test with a logistic regression model [@boutelle].  
+
+![Title. Source: Nature](title.png){width=80%}
 
 ## Goal of Statistical Analysis
 
@@ -484,6 +486,8 @@ The Tjur's $R^2 = 0.067$, which is very weak.
 Later we'll see an (arguably) more reliable testing of model fit with cross validation.
 
 ## Model Inference
+
+We can test how each term affects the likelihood of the model with an ANOVA:
 
 ```{r}
 #| echo: false

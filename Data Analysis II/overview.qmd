@@ -17,11 +17,11 @@ In my case, I will be primarily working on a statistical portfolio as found in O
 
 The premise of the portfolio is to take these specific topics:
 
-- Mixed Effects Regression
-- Poisson Regression (usual and mixed effects)
-- Negative Binomial (usual and mixed effects)
-- Zero-Inflated Models
-- Logistic Regression (usual and mixed effects)
+- [Mixed Effects Regression](mixed_effects/WriteUp.qmd)
+- [Poisson Regression (usual and mixed effects)](poisson/WriteUp.qmd)
+- [Negative Binomial (usual and mixed effects)](negative_binomial/WriteUp.qmd)
+- [Zero-Inflated Models](zero_inflated/WriteUp.qmd)
+- [Logistic Regression (usual and mixed effects)](logistic/WriteUp.qmd)
 - Multinomial Regression
 - Neural Networks
 - Random Forests

@@ -1,27 +1,29 @@
 ---
-title: Negative Binommial Regression Article           # Title of the document
+title: Negative Binomial Regression Article           # Title of the document
 
 # Bibliography Details
-bibliography: bib.bib  # Name of bib file in the same folder 
-bibliographystyle: apa                   # Bibliography style
+bibliography: bib.bib
+bibliographystyle: apa
 
 execute:
   warning: false
   message: false
 
 format:
-  html: 
+  html:
     number-sections: TRUE
     code-fold: TRUE
     code-line-numbers: TRUE
-    cap-location: top 
+    cap-location: top
   pdf:
+    fig-pos: "H"
     documentclass: article
     number-sections: TRUE
-    reference-section-title: "References" 
+    reference-section-title: "References"
     code-fold: TRUE
     code-line-numbers: TRUE
-    cap-location: top 
+    cap-location: top
+    keep-tex: true
     include-in-header:
       - text: |
           \usepackage{amsmath}
@@ -30,8 +32,15 @@ format:
           \usepackage{parskip}
           \usepackage{hyperref}
           \usepackage{geometry}
-          \usepackage{float}
           \usepackage{bm}
+          \usepackage{float}
+          \let\origfigure\figure
+          \let\endorigfigure\endfigure
+          \renewenvironment{figure}[1][2]{%
+            \expandafter\origfigure\expandafter[H]
+          }{%
+            \endorigfigure
+          }
     geometry:
       - top=0.75in
       - left=0.75in
@@ -277,15 +286,17 @@ where $\mu_{Y_i|x_i}$ is the mean of the Negative Binomial distribution from whi
 
 ## The Study
 
-![News-Medical.net](mosquito.jpg){width=80%}
+![Title. Source: Nature](title.png){width=80%}
+
+![Australian Backyard Mosquito. Source: News-Medical.net](mosquito.jpg){width=80%}
 
 Everybody hates mosquitoes, especially Australians. *Aedes notoscriptus* mosquitoes, also known as the Australian backyard mosquito, are particularly harmful in any area where they're found. These mosquitoes have been found to spread *Mycobacterium ulcerans* in humans and other animals, resulting in a severe skin condition known as Buruli ulcer (no, I'm not showing a picture for that). In areas around Melbourne, cases of infection have been increasing in recent years, affecting potentially hundreds or thousands of people. People are often exposed in the warmer months where the mosquitoes are active, but because of a 3-6 month incubation period, can have symptoms much later.
 
-![Paris et al.](stations.png){width=80%}
+![Mousquito Stations. Source: Paris et al.](stations.png){width=80%}
 
 In2Care™ Mosquito Stations attempt to reduce adult populations and prevent the development of immature mosquitoes. Luring the adults in with scented water, the laid eggs and the adults are in contact with pyriproxyfen, which prevents the eggs' normal development and growth, and the adults spread to other areas. The adult mosquitoes are also infected with *Beauveria bassiana*, a fungus that is deadly to them eventually.
 
-![Paris et al.](design.png){width=80%}
+![Study Design. Source: Paris et al.](design.png){width=80%}
 
 So for this study, treatment and control sites were placed across a 50 km area in the suburbs of Melbourne, Australia, with each area having 80 partipating residential houses and 100 mosquito dissemination stations each. Baseline levels of mosquito populations were taken for 3 weeks prior to the intervention, with counts taken 6 weeks later for an additional 4 weeks [@paris2026].
 
@@ -812,7 +823,7 @@ knitr::kable(emm_weeks[,c(1, 2, 3, 4, 6, 7, 8, 9, 10,11)], digits = 3, label = "
 
 Looking at it this way, we can see that their first sentence makes sense. There are no discernible differences between the control and the treatment groups in the three weeks before the intervention, which makes sense. For the first two weeks after the intervention, weeks 9 \& 10, we can now see that the difference between the two treatment groups is strongly discernible for both weeks. The part where I'm now confused, is when they say that the "Egg numbers at treatment areas started to merge with control area egg counts in weeks 3 and 4 after the cessation of the intervention." I'm not sure what led them to conclude that, given the estimated marginal means at weeks 3 \& 4 after the intervention (weeks 11 \& 12 in the model), are even more strongly different for the following weeks between the control and the treatment groups ([@tbl-emm_weeks]). If you're wondering if their reference to figure 2a and Supplementary Table 3 clear this up, this is Figure 2a:
 
-![Paris et al.](2a.png){width=80%}
+![Journal Figure. Source: Paris et al.](2a.png){width=80%}
 
 As you can see, not a figure which indicates statistics. Lastly, Supplementary Table 3 is simply the raw data for the study. 
 
@@ -842,7 +853,7 @@ All of the guidance given by generative AI for this article can be found in [thi
 
 - *tidyverse* for... everything it's *tidyverse* [@tidyverse]
 - *ggplot2* for plotting [@ggplot2]
-- *ggthemes* for theme_clean() [@ggthemes]
+- *ggthemes* for *theme_clean()* [@ggthemes]
 - *patchwork* for combined plots [@patchwork]
 - *glmmTMB* for inference of negative binomial GLMM model [@brooks2017glmmtmb]
 - *performance* for model fit statistics [@performance]

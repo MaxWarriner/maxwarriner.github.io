@@ -652,7 +652,7 @@ P(X = x) &amp;= f_x(x) = {}_nC_x(\frac{\lambda}{n})^x(1-\frac{\lambda}{n})^{n-x}
 &amp;= \frac{n}{n}\cdot \frac{n-1}{n}\cdots \frac{n-x+1}{n}\cdot \frac{\lambda^x}{x!}(1-\frac{\lambda}{n})^n(1-\frac{\lambda}{n})^{-x}
 \end{align*}\]</span></p>
 <p>Note that the second to last expression is an expression for <span class="math inline">\(e^{-\lambda}\)</span>.</p>
-<p>If we take the limit as our number of trials <span class="math inline">\(n\)</span> approaches infinity while keeping <span class="math inline">\(x\)</span> and <span class="math inline">\(\lambda\)</span> fixed, all the terms except the second and third to last trend approach 1:</p>
+<p>If we take the limit as our number of trials <span class="math inline">\(n\)</span> approaches infinity while keeping <span class="math inline">\(x\)</span> and <span class="math inline">\(\lambda\)</span> fixed, all the terms except the second and third to last approach 1:</p>
 <p><span class="math display">\[\begin{align*}
 \lim_{n \to \infty}P(X=x) = f_x(x) = \frac{e^{-\lambda}\lambda^x}{x!}
 \end{align*}\]</span></p>
@@ -661,13 +661,13 @@ P(X = x) &amp;= f_x(x) = {}_nC_x(\frac{\lambda}{n})^x(1-\frac{\lambda}{n})^{n-x}
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-poisson_dist" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-poisson_dist" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-poisson_dist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Poisson Distribution Examples
 </figcaption>
 <div aria-describedby="fig-poisson_dist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-poisson_dist-1.png" class="img-fluid figure-img" width="576">
+<img src="WriteUp_files/figure-html/fig-poisson_dist-1.png" class="img-fluid figure-img" data-fig-pos="H" width="576">
 </div>
 </figure>
 </div>
@@ -678,7 +678,7 @@ Figure&nbsp;1: Poisson Distribution Examples
 <p>The poisson distribution is particularly well behaved because of it’s distributions properties. It’s first two moments are given <span class="citation" data-cites="soch_statproofbook">(<a href="#ref-soch_statproofbook" role="doc-biblioref">Soch and The Book of Statistical Proofs contributors 2020</a>)</span>:</p>
 <p>Expected Value / Mean:</p>
 <p><span class="math display">\[\begin{align*}
-E(x) =&amp; \sum_{x\in \mathcal{X}}^{} x \cdot f_X(x) \\
+E(X) =&amp; \sum_{x\in \mathcal{X}}^{} x \cdot f_X(x) \\
 =&amp; \sum_{x = 0}^{\infty} x \cdot \frac{\lambda^xe^{-\lambda}}{x!} \\
 =&amp; \sum_{x = 1}^{\infty} x \cdot \frac{\lambda^xe^{-\lambda}}{x!} \\
 = &amp; e^{-\lambda} \cdot \sum_{x = 1}^{\infty} \frac{x}{x!}\lambda^x \\
@@ -747,13 +747,13 @@ Var(X) =&amp; E(X^2) - E(X)^2 \\
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-means_vars" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-means_vars" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-means_vars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: Poisson Means and Variances
 </figcaption>
 <div aria-describedby="fig-means_vars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-means_vars-1.png" class="img-fluid figure-img" width="576">
+<img src="WriteUp_files/figure-html/fig-means_vars-1.png" class="img-fluid figure-img" data-fig-pos="H" width="576">
 </div>
 </figure>
 </div>
@@ -779,8 +779,19 @@ log(\lambda_i) = \beta_0 + \beta_1 x_{1i} + \cdots + \beta_{p-1} x_{(p-1)i}
 </section>
 <section id="the-study" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="the-study"><span class="header-section-number">1.2</span> The Study</h2>
-<p><img src="seedling.jpg" class="img-fluid" style="width:80.0%"></p>
-<p>Jie et al.&nbsp;look to further investigate the Janzen-Connell effect, which looks to explain the mechanism behind biodiversity, or why a single tree or plant species doesn’t just dominate a forest. In order for a plant to survive, it needs to not be eaten or destroyed by natural enemies (insects, animals, fungi, etc.). A common explanation behind biodiversity says that natural enemies specialize in eating/killing a specific plant over time, and those natural enemies accumulate in areas where there’s high densities of those specific plants. Because of this, a new seedling might actually have an easier time in an area without a lot of members of its own species because those natural enemies have not accumulated so heavily. Essentially, there’s always a push-and-pull between the plants and enemies in an area, and they balance each other out. <span class="citation" data-cites="Jia2020">(<a href="#ref-Jia2020" role="doc-biblioref">Jia et al. 2020</a>)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Article Title. Source: Nature</figcaption>
+<p><img src="title.png" class="img-fluid figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Plant Seedling</figcaption>
+<p><img src="seedling.jpg" class="img-fluid figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+<p>Jia et al.&nbsp;look to further investigate the Janzen-Connell effect, which looks to explain the mechanism behind biodiversity, or why a single tree or plant species doesn’t just dominate a forest. In order for a plant to survive, it needs to not be eaten or destroyed by natural enemies (insects, animals, fungi, etc.). A common explanation behind biodiversity says that natural enemies specialize in eating/killing a specific plant over time, and those natural enemies accumulate in areas where there’s high densities of those specific plants. Because of this, a new seedling might actually have an easier time in an area without a lot of members of its own species because those natural enemies have not accumulated so heavily. Essentially, there’s always a push-and-pull between the plants and enemies in an area, and they balance each other out. <span class="citation" data-cites="Jia2020">(<a href="#ref-Jia2020" role="doc-biblioref">Jia et al. 2020</a>)</span>.</p>
 <p>For one of their analyses, the researchers here look to test factors that can affect a seedlings ability to survive around a lot of members of its own species (a.k.a recruitment):</p>
 <ul>
 <li>How does the density of a plant’s own species affect its seedlings’ recruitment?</li>
@@ -789,14 +800,14 @@ log(\lambda_i) = \beta_0 + \beta_1 x_{1i} + \cdots + \beta_{p-1} x_{(p-1)i}
 <p>To control which natural enemies are present, a fence was used to keep out herbivores, and insecticides/fungicides were used to discourage insects/fungus.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<figcaption>Study Animals (Jia et al.)</figcaption>
+<figcaption>Study Animals. Source: Jia et al.</figcaption>
 <p><img src="animals.png" class="img-fluid figure-img" style="width:70.0%"></p>
 </figure>
 </div>
 <p>To set up the experiment the researchers took 3 plots from a forest in China and divided them up into subplots:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<figcaption>Study Design Layout (Jia et al.)</figcaption>
+<figcaption>Study Design Layout. Source: Jia et al.</figcaption>
 <p><img src="plots.png" class="img-fluid figure-img" style="width:70.0%"></p>
 </figure>
 </div>
@@ -826,7 +837,9 @@ log(\lambda_i) = \beta_0 + \beta_1 x_{1i} + \cdots + \beta_{p-1} x_{(p-1)i}
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a>formula <span class="ot">&lt;-</span> recruits <span class="sc">~</span> pesticide<span class="sc">*</span>exclosure<span class="sc">*</span>con_crowding <span class="sc">+</span> het_crowding <span class="sc">+</span> plot <span class="sc">+</span> census  <span class="sc">+</span> (<span class="dv">1</span><span class="sc">|</span> subplot) <span class="sc">+</span> (<span class="dv">1</span><span class="sc">|</span> species) <span class="sc">+</span> (<span class="dv">0</span><span class="sc">+</span>census <span class="sc">|</span> subplot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a>formula <span class="ot">&lt;-</span> recruits <span class="sc">~</span> pesticide<span class="sc">*</span>exclosure<span class="sc">*</span>con_crowding <span class="sc">+</span> </span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>  het_crowding <span class="sc">+</span> plot <span class="sc">+</span> census  <span class="sc">+</span> </span>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>  (<span class="dv">1</span><span class="sc">|</span> subplot) <span class="sc">+</span> (<span class="dv">1</span><span class="sc">|</span> species) <span class="sc">+</span> (<span class="dv">0</span><span class="sc">+</span>census <span class="sc">|</span> subplot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p></p>
@@ -861,13 +874,13 @@ log(\lambda_i) = \beta_0 + \beta_1 x_{1i} + \cdots + \beta_{p-1} x_{(p-1)i}
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-sum_treat_exclosure" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-sum_treat_exclosure" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-sum_treat_exclosure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: Treatment and Exclosure Summary
 </figcaption>
 <div aria-describedby="fig-sum_treat_exclosure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-sum_treat_exclosure-1.png" class="img-fluid figure-img" width="960">
+<img src="WriteUp_files/figure-html/fig-sum_treat_exclosure-1.png" class="img-fluid figure-img" data-fig-pos="H" width="576">
 </div>
 </figure>
 </div>
@@ -879,13 +892,13 @@ Figure&nbsp;3: Treatment and Exclosure Summary
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-sum_density" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-sum_density" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-sum_density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: Density Summary
 </figcaption>
 <div aria-describedby="fig-sum_density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-sum_density-1.png" class="img-fluid figure-img" width="960">
+<img src="WriteUp_files/figure-html/fig-sum_density-1.png" class="img-fluid figure-img" data-fig-pos="H" width="576">
 </div>
 </figure>
 </div>
@@ -897,13 +910,13 @@ Figure&nbsp;4: Density Summary
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-sum_combined" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-sum_combined" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-sum_combined-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: Combined Summary
 </figcaption>
 <div aria-describedby="fig-sum_combined-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-sum_combined-1.png" class="img-fluid figure-img" width="960">
+<img src="WriteUp_files/figure-html/fig-sum_combined-1.png" class="img-fluid figure-img" data-fig-pos="H" width="960">
 </div>
 </figure>
 </div>
@@ -915,20 +928,20 @@ Figure&nbsp;5: Combined Summary
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-data_poisson" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-data_poisson" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-data_poisson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: Poisson Distribution Mapped Onto Data
 </figcaption>
 <div aria-describedby="fig-data_poisson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-data_poisson-1.png" class="img-fluid figure-img" width="960">
+<img src="WriteUp_files/figure-html/fig-data_poisson-1.png" class="img-fluid figure-img" data-fig-pos="H" width="576">
 </div>
 </figure>
 </div>
 </div>
 </div>
 <p></p>
-<p>Our data appears more right-skewed and more weighted towards $= 1$ than an assumed poisson distribution with mean recruits <span class="math inline">\(\lambda = 3.6\)</span>. Let’s see if this affects the assumptions of our model.</p>
+<p>Our data appears more right-skewed and more weighted towards <span class="math inline">\(\lambda = 1\)</span> than an assumed poisson distribution with mean recruits <span class="math inline">\(\lambda = 3.6\)</span>. Let’s see if this affects the assumptions of our model.</p>
 </section>
 <section id="model-assumptions" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="model-assumptions"><span class="header-section-number">2.3</span> Model Assumptions</h2>
@@ -939,13 +952,13 @@ Figure&nbsp;6: Poisson Distribution Mapped Onto Data
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-residual_species" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-residual_species" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-residual_species-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7: Random intercepts of Species
 </figcaption>
 <div aria-describedby="fig-residual_species-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-residual_species-1.png" class="img-fluid figure-img" width="960">
+<img src="WriteUp_files/figure-html/fig-residual_species-1.png" class="img-fluid figure-img" data-fig-pos="H" width="576">
 </div>
 </figure>
 </div>
@@ -957,13 +970,13 @@ Figure&nbsp;7: Random intercepts of Species
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-residual_subplot_intercepts" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-residual_subplot_intercepts" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-residual_subplot_intercepts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;8: Random intercepts of Subplots
 </figcaption>
 <div aria-describedby="fig-residual_subplot_intercepts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-residual_subplot_intercepts-1.png" class="img-fluid figure-img" width="960">
+<img src="WriteUp_files/figure-html/fig-residual_subplot_intercepts-1.png" class="img-fluid figure-img" data-fig-pos="H" width="576">
 </div>
 </figure>
 </div>
@@ -975,13 +988,13 @@ Figure&nbsp;8: Random intercepts of Subplots
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-distances" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-distances" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-distances-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;9: Mahalanobis Distances of Census Effects on Subplots
 </figcaption>
 <div aria-describedby="fig-distances-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-distances-1.png" class="img-fluid figure-img" width="960">
+<img src="WriteUp_files/figure-html/fig-distances-1.png" class="img-fluid figure-img" data-fig-pos="H" width="576">
 </div>
 </figure>
 </div>
@@ -996,13 +1009,13 @@ Figure&nbsp;9: Mahalanobis Distances of Census Effects on Subplots
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-residual_poisson" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-residual_poisson" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-residual_poisson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;10: Randomized Quantile Residuals of Poisson Model
 </figcaption>
 <div aria-describedby="fig-residual_poisson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-residual_poisson-1.png" class="img-fluid figure-img" width="960">
+<img src="WriteUp_files/figure-html/fig-residual_poisson-1.png" class="img-fluid figure-img" data-fig-pos="H" width="576">
 </div>
 </figure>
 </div>
@@ -1014,13 +1027,13 @@ Figure&nbsp;10: Randomized Quantile Residuals of Poisson Model
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-predictions_residuals" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-predictions_residuals" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-predictions_residuals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;11: Predictions Against Pearson Residuals
 </figcaption>
 <div aria-describedby="fig-predictions_residuals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-predictions_residuals-1.png" class="img-fluid figure-img" width="960">
+<img src="WriteUp_files/figure-html/fig-predictions_residuals-1.png" class="img-fluid figure-img" data-fig-pos="H" width="576">
 </div>
 </figure>
 </div>
@@ -1059,62 +1072,62 @@ Table&nbsp;1: Model VIF
 <tr class="odd">
 <td style="text-align: left;">Pesticide Treatment</td>
 <td style="text-align: right;">4.353</td>
-<td style="text-align: right;">3.919</td>
-<td style="text-align: right;">4.851</td>
+<td style="text-align: right;">3.940</td>
+<td style="text-align: right;">4.670</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Exclosure</td>
 <td style="text-align: right;">3.287</td>
-<td style="text-align: right;">2.974</td>
-<td style="text-align: right;">3.649</td>
+<td style="text-align: right;">2.978</td>
+<td style="text-align: right;">3.517</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Same Species Density</td>
 <td style="text-align: right;">2.942</td>
-<td style="text-align: right;">2.668</td>
-<td style="text-align: right;">3.259</td>
+<td style="text-align: right;">2.669</td>
+<td style="text-align: right;">3.145</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Different Species Density</td>
 <td style="text-align: right;">1.241</td>
-<td style="text-align: right;">1.167</td>
-<td style="text-align: right;">1.349</td>
+<td style="text-align: right;">1.166</td>
+<td style="text-align: right;">1.292</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Plot</td>
 <td style="text-align: right;">1.137</td>
-<td style="text-align: right;">1.078</td>
-<td style="text-align: right;">1.240</td>
+<td style="text-align: right;">1.082</td>
+<td style="text-align: right;">1.173</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Census Date</td>
 <td style="text-align: right;">1.010</td>
 <td style="text-align: right;">1.000</td>
-<td style="text-align: right;">6.656</td>
+<td style="text-align: right;">1.008</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Pesticide Treatment: Exclosure</td>
 <td style="text-align: right;">9.388</td>
-<td style="text-align: right;">8.382</td>
-<td style="text-align: right;">10.531</td>
+<td style="text-align: right;">8.475</td>
+<td style="text-align: right;">10.084</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Pesticide Treatment: Same Species Density</td>
 <td style="text-align: right;">7.227</td>
-<td style="text-align: right;">6.467</td>
-<td style="text-align: right;">8.093</td>
+<td style="text-align: right;">6.527</td>
+<td style="text-align: right;">7.761</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Exclosure : Same Species Crowding</td>
 <td style="text-align: right;">4.431</td>
-<td style="text-align: right;">3.988</td>
-<td style="text-align: right;">4.939</td>
+<td style="text-align: right;">4.005</td>
+<td style="text-align: right;">4.749</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Pesticide Treatment : Exclosure : Same Species Crowding</td>
 <td style="text-align: right;">10.772</td>
-<td style="text-align: right;">9.609</td>
-<td style="text-align: right;">12.092</td>
+<td style="text-align: right;">9.722</td>
+<td style="text-align: right;">11.572</td>
 </tr>
 </tbody>
 </table>
@@ -1182,9 +1195,9 @@ Table&nbsp;2: Model Fit
 <td style="text-align: right;">4574.138</td>
 <td style="text-align: right;">4575.065</td>
 <td style="text-align: right;">4677.596</td>
-<td style="text-align: right;">0.468</td>
-<td style="text-align: right;">0.108</td>
-<td style="text-align: right;">0.404</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">0.109</td>
+<td style="text-align: right;">0.406</td>
 <td style="text-align: right;">2.331</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">-2.002</td>
@@ -1637,13 +1650,13 @@ Table&nbsp;6: Same Species Density Estimated Marginal Trend
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-emtrend_density" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-emtrend_density" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-emtrend_density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;12: Same Species Estimated Marginal Trend
 </figcaption>
 <div aria-describedby="fig-emtrend_density-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-emtrend_density-1.png" class="img-fluid figure-img" width="960">
+<img src="WriteUp_files/figure-html/fig-emtrend_density-1.png" class="img-fluid figure-img" data-fig-pos="H" width="576">
 </div>
 </figure>
 </div>
@@ -1711,13 +1724,13 @@ Table&nbsp;7: Contrast of Exclosure Types
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-emm_ex" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-emm_ex" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-emm_ex-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;13: Exclosure Type Estimated Marginal Means
 </figcaption>
 <div aria-describedby="fig-emm_ex-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-emm_ex-1.png" class="img-fluid figure-img" width="960">
+<img src="WriteUp_files/figure-html/fig-emm_ex-1.png" class="img-fluid figure-img" data-fig-pos="H" width="576">
 </div>
 </figure>
 </div>
@@ -1809,13 +1822,13 @@ Table&nbsp;8: Contrast of Pesticide Types
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-emm_pest" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-emm_pest" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-emm_pest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;14: Pesticide Type Estimated Marginal Means
 </figcaption>
 <div aria-describedby="fig-emm_pest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-emm_pest-1.png" class="img-fluid figure-img" width="960">
+<img src="WriteUp_files/figure-html/fig-emm_pest-1.png" class="img-fluid figure-img" data-fig-pos="H" width="576">
 </div>
 </figure>
 </div>
@@ -1940,13 +1953,13 @@ Table&nbsp;9: Contrast of Insecticide Types by Exclosure Types
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-emm_pest_ex" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-emm_pest_ex" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-emm_pest_ex-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;15: Pesticide Type by Exclosure Type Estimated Marginal Means
 </figcaption>
 <div aria-describedby="fig-emm_pest_ex-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-emm_pest_ex-1.png" class="img-fluid figure-img" width="960">
+<img src="WriteUp_files/figure-html/fig-emm_pest_ex-1.png" class="img-fluid figure-img" data-fig-pos="H" width="576">
 </div>
 </figure>
 </div>
@@ -2038,13 +2051,13 @@ Table&nbsp;10: Estimated Marginal Trend of Same Species Density by Pesticide Typ
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-emt_pest_dens" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-emt_pest_dens" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
 <figure class="quarto-float quarto-float-fig figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-emt_pest_dens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;16: Estimated Marginal Trends of Same Species Density by Pesticide Type
 </figcaption>
 <div aria-describedby="fig-emt_pest_dens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="WriteUp_files/figure-html/fig-emt_pest_dens-1.png" class="img-fluid figure-img" width="576">
+<img src="WriteUp_files/figure-html/fig-emt_pest_dens-1.png" class="img-fluid figure-img" data-fig-pos="H" width="576">
 </div>
 </figure>
 </div>
@@ -2157,15 +2170,15 @@ Table&nbsp;11: Contrasts of Estimated Marginal Trend of Same Species Density by 
 <blockquote class="blockquote">
 <p>“Suppression of insects also increased seedling recruitment at high conspecific adult densities (Poisson GLMM: Insecticide × conspecific adult density interaction, <span class="math inline">\(z = 2.19, P = 0.029\)</span>)…”</p>
 </blockquote>
-<p>In my model summary, the interaction between same species density and the insecticide treatment was not statistically discernible from zero, and it wasn’t particularly close (<a href="#tbl-model_sum" class="quarto-xref">Table&nbsp;4</a>).</p>
+<p>In my model summary, the interaction between same species density and the insecticide treatment was not statistically discernible from zero (<a href="#tbl-model_sum" class="quarto-xref">Table&nbsp;4</a>).</p>
 <p>If we compare their figure looking at the interaction between same species density and pesticide to mine (<a href="#fig-emt_pest_dens" class="quarto-xref">Figure&nbsp;16</a>):</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<figcaption>Jie et al.</figcaption>
+<figcaption>Article Figure. Source: Jia et al.</figcaption>
 <p><img src="pest_crowding_fig.png" class="img-fluid figure-img" style="width:60.0%"></p>
 </figure>
 </div>
-<p>So while the authors use the GLMM predictions and each dot is the mean and SE of the observed values at that density level, I opted for the estimated marginal trends, as I think that does a nicer job of untangling those interactions while making the trends visually understandable. Their plot also has a much narrower range of x values compared to mine, so you’re seeing a much more truncated effect. I notice that their trends for the insecticide and fungicide groups have a logarithmic shape, whereas mine look more linear and quadratic for both groups respectively.</p>
+<p>So while the authors use the GLMM predictions and each dot is the mean and SE of the observed values at that density level, I opted for the estimated marginal trends, as I think that does a nice job of untangling those interactions while making the trends visually understandable. Their plot also has a much narrower range of x values compared to mine, so you’re seeing a much more truncated effect. I notice that their trends for the insecticide and fungicide groups have a logarithmic shape, whereas mine look more linear and quadratic for both groups respectively.</p>
 <p>I’ll try to recreate what I believe their analysis is doing:</p>
 <p></p>
 <div class="cell">
@@ -2338,7 +2351,7 @@ Table&nbsp;12: Contrasts of Estimated Marginal Means of Pesticide Type by Same S
 <blockquote class="blockquote">
 <p>“The deleterious effects of natural enemies on seedling recruitment and survival, assessed at the community scale, increase with the local density of conspecific adults.”</p>
 </blockquote>
-<p>I’d say this is only true for fungicide. Insecticide is not discernibly better than the control for seedlings at any level of same species density (<a href="#tbl-model_emm_exclosure" class="quarto-xref">Table&nbsp;7</a>). They seem to change their wording slightly later in the paragraph, so I’m not sure why they it isn’t consistent with the first sentence:</p>
+<p>My model says this is only true for fungicide. Insecticide is not discernibly better than the control for seedlings at any level of same species density (<a href="#tbl-model_emm_exclosure" class="quarto-xref">Table&nbsp;7</a>). They seem to change their wording slightly later in the paragraph:</p>
 <blockquote class="blockquote">
 <p>“Thus, our results suggest that plant-associated fungi suppress the recruitment of tree species dominating the nearby canopy, which will increase turnover of tree species and could increase diversity.”</p>
 </blockquote>
@@ -2346,7 +2359,7 @@ Table&nbsp;12: Contrasts of Estimated Marginal Means of Pesticide Type by Same S
 <blockquote class="blockquote">
 <p>“While the evidence that natural enemies reduce seedling performance at high conspecific density in our system is in line with previous pesticide application experiments…”</p>
 </blockquote>
-<p>This is only true of the fungicide group. I also tested the effect of the exclosure at different levels of same species density:</p>
+<p>My model says that this is only true of the fungicide group. I also tested the effect of the exclosure at different levels of same species density:</p>
 <p></p>
 <div class="cell">
 <div id="tbl-emm_pairs_ex_dens" class="cell quarto-float quarto-figure quarto-figure-center anchored">
@@ -2429,7 +2442,7 @@ Table&nbsp;13: Contrasts of Estimated Marginal Means of Exclosure Type by Same S
 </div>
 <p></p>
 <p>As we can see, the effect of exclosure type, ostensibly meant to correspond with natural herbivores, is not discernible from zero at any level of same species density (<a href="#tbl-emm_pairs_ex_dens" class="quarto-xref">Table&nbsp;13</a>).</p>
-<p>They repeat the same claim I think is too broad later on as well:</p>
+<p>They repeat the same claim I would personally say is too broad:</p>
 <blockquote class="blockquote">
 <p>“Instead, our results suggest that density of adult conspecifics is a better predictor of natural enemy impacts on recruitment and survival of seedlings.”</p>
 </blockquote>
@@ -2557,43 +2570,43 @@ Table&nbsp;14: Estimated Marginal Trends of Same Species Density by Pesticide an
 </div>
 </div>
 <p></p>
-<p>Contrary to their claim, the effect of same species density on the unmanipulated plots, a.k.a., the open exclosure and control pesticide group, is not discernibly different than zero (<span class="math inline">\(Z = 0.429, p = 0.668\)</span>, adjusted-<span class="math inline">\(p = 0.668\)</span>). Important to their claim however, the esimated trend is actually slightly <em>positive</em>, as we’d expect for an unmanipulated plot, for every standard deviation increase in same species density would result in 2.305% <em>more</em> seedlings (95% CI: [-7.806, 13.524]) (<a href="#tbl-emt_ex_pest_dens" class="quarto-xref">Table&nbsp;14</a>).</p>
+<p>Contrary to their claim, the effect of same species density on the unmanipulated plots, a.k.a., the open exclosure and control pesticide group, is not discernibly different than zero (<span class="math inline">\(Z = 0.429, p = 0.668\)</span>, adjusted-<span class="math inline">\(p = 0.668\)</span>). Important to their claim however, the estimated trend is actually slightly <em>positive</em>, as we’d expect for an unmanipulated plot, for every standard deviation increase in same species density would result in 2.305% <em>more</em> seedlings (95% CI: [-7.806, 13.524]) (<a href="#tbl-emt_ex_pest_dens" class="quarto-xref">Table&nbsp;14</a>).</p>
 <p>When the authors claim,</p>
 <blockquote class="blockquote">
 <p>“Our results extend the experimental evidence that seedling performance is suppressed by adult conspecifics to a community scale.”</p>
 </blockquote>
-<p>This is simply not true for seedling recruitment. None of the groups across pesticide and exclosure types had a statistically discernible negative trend of same species density on seedling recruitment(<a href="#tbl-emt_ex_pest_dens" class="quarto-xref">Table&nbsp;14</a>).</p>
+<p>I would have to disagree based on my results. None of the groups across pesticide and exclosure types had a statistically discernible negative trend of same species density on seedling recruitment(<a href="#tbl-emt_ex_pest_dens" class="quarto-xref">Table&nbsp;14</a>).</p>
 <p>Later on the authors again claim:</p>
 <blockquote class="blockquote">
 <p>“…on the basis of the evidence presented here, insects and plant-associated fungi appear to play a greater role in mediating conspecific density dependence than large herbivores.”</p>
 </blockquote>
-<p>I don’t see how they can claim this when the effect of insecticide on seedling recruitment is not discernible at any level of same species density (<a href="#tbl-emm_pairs_pest_dens" class="quarto-xref">Table&nbsp;12</a>).</p>
+<p>I would not make this claim based on my model when the effect of insecticide on seedling recruitment is not discernible at any level of same species density (<a href="#tbl-emm_pairs_pest_dens" class="quarto-xref">Table&nbsp;12</a>).</p>
 </section>
 <section id="diagnosing-the-differences" class="level3" data-number="3.2.2">
 <h3 data-number="3.2.2" class="anchored" data-anchor-id="diagnosing-the-differences"><span class="header-section-number">3.2.2</span> Diagnosing the Differences</h3>
-<p>To try and understand how these differences arose, I checked to see if their were any differences in our code, and I think I understand some of them. As for the first difference in the interaction between fungicide and same species density, the authors of the paper changed the glm() formula once they found out that the three-way interaction between pesticide, exclosure, and same species density was not significant. After changing the model to only a two-way interaction between pesticide and same species density, that interaction between fungicide and same species density was a lot stronger.</p>
+<p>To try and understand how these differences arose, I checked to see if their were any differences in our code, and I think I understand some of them. As for the first difference in the interaction between fungicide and same species density, the authors of the paper respecified the glm() formula as a result of the three-way interaction between pesticide, exclosure, and same species density being not significant. After changing the model to only a two-way interaction between pesticide and same species density, that interaction between fungicide and same species density was a lot stronger.</p>
 <p>Here’s their first model with very similar estimates to mine (<a href="#tbl-model_sum" class="quarto-xref">Table&nbsp;4</a>):</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<figcaption>Jie et al.</figcaption>
+<figcaption>1st Model Code. Source: Jia et al.</figcaption>
 <p><img src="paper_first_mod.png" class="img-fluid figure-img" style="width:100.0%"></p>
 </figure>
 </div>
-<p>Here’s the second that now makes the interaction appear more significant. Note they have another type, where their <span class="math inline">\(Z=4.817\)</span> and in the paper they say <span class="math inline">\(Z=4.87\)</span>:</p>
+<p>Here’s the second that now makes the interaction appear more significant. Note they have another typo, where their <span class="math inline">\(Z=4.817\)</span> and in the paper they say <span class="math inline">\(Z=4.87\)</span>:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<figcaption>Jie et al.</figcaption>
+<figcaption>2nd Model Code. Source: Jia et al.</figcaption>
 <p><img src="paper_second_mod.png" class="img-fluid figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 <p>Later on, because the effect of exclosure is not statistically significant, the authors recode the model to exclude that term:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<figcaption>Jie et al.</figcaption>
+<figcaption>3rd Model Code. Source: Jia et al.</figcaption>
 <p><img src="paper_excluded_model.png" class="img-fluid figure-img" style="width:100.0%"></p>
 </figure>
 </div>
-<p>These kind of post-hoc statistical adjustments, I believe, are very antithetical to what statisticians are telling us about responsible research ethics. There’s a reason that high standard journals, like Nature, are starting to require pre-approved methods before running any analysis on an experiment. Picking and choosing variables like this by testing different models is certain to bias the experiment. At least with an algorithmic selection approach like Lasso, the decisions are not being made subjectively by humans. I would at least expect the researchers to provide <span class="math inline">\(p\)</span>-value adjustments to their coefficients given they’ve created several models. Not as important, but also frustrating is the fact that their code doesn’t run cleanly from start to finish, and different scripts require objects defined in the other (or not at all), indicating that nobody thought to check that they run on a new session in <em>R</em>.</p>
+<p>These kind of post-hoc statistical adjustments, I believe, are very antithetical to what statisticians are telling us about responsible research ethics. There’s a reason that high standard journals, like Nature, are starting to require pre-approved methods before running any analysis on an experiment. Picking and choosing variables like this by testing different models usually leads to a greater chance of bias in the experiment. At least with an algorithmic selection approach like Lasso, the decisions are not being made subjectively by humans, though those still have their issues. I would’ve hoped that the researchers would provide <span class="math inline">\(p\)</span>-value adjustments to their coefficients given they’ve created several models. Not as important, but also adding difficulty is the fact that their provided code doesn’t run cleanly from start to finish, and different scripts require objects defined in the other (or not at all).</p>
 </section>
 </section>
 </section>
@@ -2610,7 +2623,7 @@ Table&nbsp;14: Estimated Marginal Trends of Same Species Density by Pesticide an
 <ul>
 <li><em>tidyverse</em> for… everything it’s <em>tidyverse</em> <span class="citation" data-cites="tidyverse">(<a href="#ref-tidyverse" role="doc-biblioref">Wickham et al. 2019</a>)</span></li>
 <li><em>ggplot2</em> for plotting <span class="citation" data-cites="ggplot2">(<a href="#ref-ggplot2" role="doc-biblioref">Wickham 2016</a>)</span></li>
-<li><em>ggthemes</em> for theme_clean() <span class="citation" data-cites="ggthemes">(<a href="#ref-ggthemes" role="doc-biblioref">Arnold 2024</a>)</span></li>
+<li><em>ggthemes</em> for <em>theme_clean()</em> <span class="citation" data-cites="ggthemes">(<a href="#ref-ggthemes" role="doc-biblioref">Arnold 2024</a>)</span></li>
 <li><em>patchwork</em> for combined plots <span class="citation" data-cites="patchwork">(<a href="#ref-patchwork" role="doc-biblioref">Pedersen 2025</a>)</span></li>
 <li><em>lmerTest</em> for inference of GLMER model <span class="citation" data-cites="lmerTest">(<a href="#ref-lmerTest" role="doc-biblioref">Kuznetsova et al. 2017</a>)</span></li>
 <li><em>r2glmm</em> for effect sizes <span class="citation" data-cites="r2glmm">(<a href="#ref-r2glmm" role="doc-biblioref">Jaeger 2025</a>)</span></li>

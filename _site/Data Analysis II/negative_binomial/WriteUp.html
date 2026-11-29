@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Negative Binommial Regression Article – Max Warriner</title>
+<title>Negative Binomial Regression Article – Max Warriner</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -588,7 +588,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../transcript.html">Coursework</a></li><li class="breadcrumb-item"><a href="../../Data Analysis II/overview.html">Data Analysis II</a></li><li class="breadcrumb-item"><a href="../../Data Analysis II/negative_binomial/WriteUp.html">Negative Binomial Regression Article</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Negative Binommial Regression Article</h1>
+<h1 class="title">Negative Binomial Regression Article</h1>
 </div>
 
 
@@ -755,21 +755,27 @@ log(\mu_{Y_i|x_i}) = \beta_0 + \beta_1 x_{1i} + \cdots + \beta_{p-1} x_{(p-1)i}
 <h2 data-number="1.2" class="anchored" data-anchor-id="the-study"><span class="header-section-number">1.2</span> The Study</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<figcaption>News-Medical.net</figcaption>
+<figcaption>Title. Source: Nature</figcaption>
+<p><img src="title.png" class="img-fluid figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Australian Backyard Mosquito. Source: News-Medical.net</figcaption>
 <p><img src="mosquito.jpg" class="img-fluid figure-img" style="width:80.0%"></p>
 </figure>
 </div>
 <p>Everybody hates mosquitoes, especially Australians. <em>Aedes notoscriptus</em> mosquitoes, also known as the Australian backyard mosquito, are particularly harmful in any area where they’re found. These mosquitoes have been found to spread <em>Mycobacterium ulcerans</em> in humans and other animals, resulting in a severe skin condition known as Buruli ulcer (no, I’m not showing a picture for that). In areas around Melbourne, cases of infection have been increasing in recent years, affecting potentially hundreds or thousands of people. People are often exposed in the warmer months where the mosquitoes are active, but because of a 3-6 month incubation period, can have symptoms much later.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<figcaption>Paris et al.</figcaption>
+<figcaption>Mousquito Stations. Source: Paris et al.</figcaption>
 <p><img src="stations.png" class="img-fluid figure-img" style="width:80.0%"></p>
 </figure>
 </div>
 <p>In2Care™ Mosquito Stations attempt to reduce adult populations and prevent the development of immature mosquitoes. Luring the adults in with scented water, the laid eggs and the adults are in contact with pyriproxyfen, which prevents the eggs’ normal development and growth, and the adults spread to other areas. The adult mosquitoes are also infected with <em>Beauveria bassiana</em>, a fungus that is deadly to them eventually.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<figcaption>Paris et al.</figcaption>
+<figcaption>Study Design. Source: Paris et al.</figcaption>
 <p><img src="design.png" class="img-fluid figure-img" style="width:80.0%"></p>
 </figure>
 </div>
@@ -939,20 +945,20 @@ Table&nbsp;1: Model VIF
 <tr class="odd">
 <td style="text-align: left;">Treatment</td>
 <td style="text-align: right;">1.278</td>
-<td style="text-align: right;">1.229</td>
-<td style="text-align: right;">1.337</td>
+<td style="text-align: right;">1.240</td>
+<td style="text-align: right;">1.317</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Week</td>
 <td style="text-align: right;">1.729</td>
-<td style="text-align: right;">1.649</td>
-<td style="text-align: right;">1.819</td>
+<td style="text-align: right;">1.661</td>
+<td style="text-align: right;">1.799</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Treatment : Week</td>
 <td style="text-align: right;">1.951</td>
-<td style="text-align: right;">1.856</td>
-<td style="text-align: right;">2.056</td>
+<td style="text-align: right;">1.869</td>
+<td style="text-align: right;">2.033</td>
 </tr>
 </tbody>
 </table>
@@ -1643,7 +1649,7 @@ Table&nbsp;8: Contrasts of Estimated Marginal Means of Treatment Gruop by Week (
 <p>Looking at it this way, we can see that their first sentence makes sense. There are no discernible differences between the control and the treatment groups in the three weeks before the intervention, which makes sense. For the first two weeks after the intervention, weeks 9 &amp; 10, we can now see that the difference between the two treatment groups is strongly discernible for both weeks. The part where I’m now confused, is when they say that the “Egg numbers at treatment areas started to merge with control area egg counts in weeks 3 and 4 after the cessation of the intervention.” I’m not sure what led them to conclude that, given the estimated marginal means at weeks 3 &amp; 4 after the intervention (weeks 11 &amp; 12 in the model), are even more strongly different for the following weeks between the control and the treatment groups (<a href="#tbl-emm_weeks" class="quarto-xref">Table&nbsp;8</a>). If you’re wondering if their reference to figure 2a and Supplementary Table 3 clear this up, this is Figure 2a:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<figcaption>Paris et al.</figcaption>
+<figcaption>Journal Figure. Source: Paris et al.</figcaption>
 <p><img src="2a.png" class="img-fluid figure-img" style="width:80.0%"></p>
 </figure>
 </div>
@@ -1674,7 +1680,7 @@ Table&nbsp;8: Contrasts of Estimated Marginal Means of Treatment Gruop by Week (
 <ul>
 <li><em>tidyverse</em> for… everything it’s <em>tidyverse</em> <span class="citation" data-cites="tidyverse">(<a href="#ref-tidyverse" role="doc-biblioref">Wickham et al. 2019</a>)</span></li>
 <li><em>ggplot2</em> for plotting <span class="citation" data-cites="ggplot2">(<a href="#ref-ggplot2" role="doc-biblioref">Wickham 2016</a>)</span></li>
-<li><em>ggthemes</em> for theme_clean() <span class="citation" data-cites="ggthemes">(<a href="#ref-ggthemes" role="doc-biblioref">Arnold 2024</a>)</span></li>
+<li><em>ggthemes</em> for <em>theme_clean()</em> <span class="citation" data-cites="ggthemes">(<a href="#ref-ggthemes" role="doc-biblioref">Arnold 2024</a>)</span></li>
 <li><em>patchwork</em> for combined plots <span class="citation" data-cites="patchwork">(<a href="#ref-patchwork" role="doc-biblioref">Pedersen 2025</a>)</span></li>
 <li><em>glmmTMB</em> for inference of negative binomial GLMM model <span class="citation" data-cites="brooks2017glmmtmb">(<a href="#ref-brooks2017glmmtmb" role="doc-biblioref">Brooks et al. 2017</a>)</span></li>
 <li><em>performance</em> for model fit statistics <span class="citation" data-cites="performance">(<a href="#ref-performance" role="doc-biblioref">Lüdecke et al. 2021</a>)</span></li>

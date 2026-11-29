@@ -68,7 +68,9 @@ website:
               - href: Data Analysis II\zero_inflated\WriteUp.qmd
                 text: "Zero Inflated Count Regression Article"
               - href: Data Analysis II\logistic\WriteUp.qmd
-                text: "Logistic Regression Article"                
+                text: "Logistic Regression Article"
+              - href: Data Analysis II\multinomial\WriteUp.qmd
+                text: "Multinomial Regression Article"                 
         # Geoinformatics
           - section: "Geoinformatics"
             contents:

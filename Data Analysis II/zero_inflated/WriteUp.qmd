@@ -2,26 +2,28 @@
 title: Zero Inflated Count Regression Article           # Title of the document
 
 # Bibliography Details
-bibliography: bib.bib  # Name of bib file in the same folder 
-bibliographystyle: apa                   # Bibliography style
+bibliography: bib.bib
+bibliographystyle: apa
 
 execute:
   warning: false
   message: false
 
 format:
-  html: 
+  html:
     number-sections: TRUE
     code-fold: TRUE
     code-line-numbers: TRUE
-    cap-location: top 
+    cap-location: top
   pdf:
+    fig-pos: "H"
     documentclass: article
     number-sections: TRUE
-    reference-section-title: "References" 
+    reference-section-title: "References"
     code-fold: TRUE
     code-line-numbers: TRUE
-    cap-location: top 
+    cap-location: top
+    keep-tex: true
     include-in-header:
       - text: |
           \usepackage{amsmath}
@@ -30,15 +32,21 @@ format:
           \usepackage{parskip}
           \usepackage{hyperref}
           \usepackage{geometry}
-          \usepackage{float}
           \usepackage{bm}
+          \usepackage{float}
+          \let\origfigure\figure
+          \let\endorigfigure\endfigure
+          \renewenvironment{figure}[1][2]{%
+            \expandafter\origfigure\expandafter[H]
+          }{%
+            \endorigfigure
+          }
     geometry:
       - top=0.75in
       - left=0.75in
       - bottom=0.75in
       - right=0.75in
 format-links: [pdf]
-#NOTE FOR MAX: Go back and Check Cook's D on the model
 ---
 ```{r}
 #| label: load-packages
@@ -103,15 +111,17 @@ We usually care about interpreting the negative binomial model more than the log
 
 ## The Study
 
-![Nick Anderson](comic.jpg){width=80%}
+![Article Title. Source: Nature](title.png){width=80%}
+
+![Comic. Source: Nick Anderson](comic.jpg){width=80%}
 
 Surveillance, in any form, has long been controversial and politicized. Foucalt used the example of the panopticon to illustrate the way constant surveillance suffocates freedom and assures the maintenance of power [@foucault]. 25 Years ago, the war on terror in the United States served as the pretense for the passing of the Patriot Act, allowing the U.S. government greater access to personal digital information for the ostensible cause of anti-terrorism [@patriot]. 
 
-![Newsweek](bush.jpg){width=80%}
+![George W. Source: Newsweek](bush.jpg){width=80%}
 
 Where surveillance in previous decades was limited by an understanding that the guard in the panopticon tower could not be constantly watching every person, and a government official could not sift through every possible online document, the ability of large language models to scrape information from massive databases in real time has pushed the envelope for surveillance. 
 
-![WBAL](flock.jpg){width=80%}
+![Flock Camera. Source: WBAL](flock.jpg){width=80%}
 
 Surveillance camera adoption has exploded in recent years, as algorithmic video detection models, like those used in cameras manufactured by Flock Safety, has led to data collection and surveillance on an unparalleled level [@flock].
 
@@ -137,11 +147,11 @@ The article by Dahir et al. titled, "Surveillance camera prevalence and racial d
 
 To collect their count of surveillance cameras, the authors first trained a machine learning image detection model on confirmed camera locations the ten most dense populated cities in the United States:
 
-![Dahir et al.](cities.png){width=100%}
+![City Studies. Source: Dahir et al.](cities.png){width=100%}
 
 After model training, they randomly selected 100,000 points within each city, went to each of those points with Google Street View, and captured a 360° photo of the surroundings. They they ran all those photos through the camera detection models, and had humans validate the existence of cameras in photos flagged by the model (those poor undergrads). The researchers estimate that around 60\% of cameras in the photos were detected by the model, so the magnitude of the data is likely undercounted. The count of the cameras was then combined with publicly available demographic data from where each photo was taken to create a combined dataset. 
 
-![Dahir et al.](detection.png){width=60%}
+![Camera Detection. Source: Dahir et al.](detection.png){width=60%}
 
 ## Goal of Statistical Analysis
 
@@ -1568,7 +1578,7 @@ My gut tells me to go with the results that hold between the two models, so that
 
 The main figure we can compare our results to in the paper is Figure 2, which I'll split up by section. A difference that may or may not be visible is the fact that they authors actually have two separate models models, one with diversity, and one with individual black \% white \% variables.
 
-![Dahir et al.](2a.png){width=100%}
+![Article Figure 2a. Source: Dahir et al.](2a.png){width=100%}
 
 The models shown in Figure 2a only use diversity, and not black or white \% variables. 
 
@@ -1583,7 +1593,7 @@ Because they don't give any statistical evidence for this claim, like a discerni
 Lastly, for the crime rate graph, they severly truncate their graph to only show a maximum of 2.5 standard deviations above the mean, so there's no way to see the, in my opinion, more interesting relationship between crime and surveillance cameras in especially high crime rate areas. Even if the tail of our graph near 40 standard deviations is due to one outlier ([@fig-emtrend_unw_crime]; [@fig-emtrend_w_crime]), there are still a good amount of observations over 10 standard deviations above the mean, so it's a shame they don't show that. Still, the results are pretty similar between our analyses. 
 
 
-![Dahir et al.](2b.png){width=100%}
+![Article Figure 2b. Source: Dahir et al.](2b.png){width=100%}
 
 In Figure 2b they show their model that replaces the black \% white \% variables with an overall shannon diversity metric. In our analysis, only the weighted model showed a discernible effect of diversity ([@tbl-model_sum_w_count]), though that was with all the terms included. Due to the high colinearity between the black \& white \% variables and diversity ([@tbl-model_vif]), it's reasonable to assume our model was unable to separate those. So, while our plot looks similar to there's, I wouldn't say the evidence across both the unweighted and weighted model is strong. So when the authors say: 
 
@@ -1592,7 +1602,7 @@ In Figure 2b they show their model that replaces the black \% white \% variables
 I'd have to push back on that slightly, as that is really heavily dependent on the model weights. 
 
 
-![Dahir et al.](2c.png){width=100%}
+![Article Figure 2c. Source: Dahir et al.](2c.png){width=100%}
 
 Even though the authors don't add any interaction terms to their model, or discuss that in the methods, the seem to be testing the interaction between black \% and diversity and the interaction between white \% and diversity. To compare, I'll attempt to recreate their analysis: 
 
@@ -1720,7 +1730,7 @@ All of the guidance given by generative AI for this article can be found in [thi
 
 - *tidyverse* for... everything it's *tidyverse* [@tidyverse]
 - *ggplot2* for plotting [@ggplot2]
-- *ggthemes* for theme_clean() [@ggthemes]
+- *ggthemes* for *theme_clean()* [@ggthemes]
 - *patchwork* for combined plots [@patchwork]
 - *pscl* for inference of Zero Inflated Count Regression model [@pscl]
 - *performance* for model fit statistics [@performance]

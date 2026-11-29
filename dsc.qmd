@@ -14,5 +14,6 @@ This is the poster we (Danny and I) presented to showcase our development, as we
 
 {{< pdf documents\DSC_poster.pdf width=100% height=600 >}}
 
+![](images/dsc_poster.png){width=60%}
 
 
