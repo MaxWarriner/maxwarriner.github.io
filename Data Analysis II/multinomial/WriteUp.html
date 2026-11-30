@@ -588,6 +588,7 @@ window.Quarto = {
   <li><a href="#comparisons-with-the-article" id="toc-comparisons-with-the-article" class="nav-link" data-scroll-target="#comparisons-with-the-article"><span class="header-section-number">3</span> Comparisons With the Article</a>
   <ul class="collapse">
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results"><span class="header-section-number">3.1</span> Results</a></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><span class="header-section-number">3.2</span> Discussion</a></li>
   </ul></li>
   <li><a href="#acknowledgement" id="toc-acknowledgement" class="nav-link" data-scroll-target="#acknowledgement"><span class="header-section-number">4</span> Acknowledgement</a></li>
   <li><a href="#ai-use" id="toc-ai-use" class="nav-link" data-scroll-target="#ai-use"><span class="header-section-number">5</span> AI Use</a></li>
@@ -741,7 +742,7 @@ log\left(\frac{\pi_{C,i}}{\pi_{A,i}}\right) &amp;= \beta_0 + \beta_1 x_{1i} + \c
 </section>
 <section id="data-imputation" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="data-imputation"><span class="header-section-number">2.2</span> Data Imputation</h2>
-<p>I believe the authors of the paper have already imputed much of the data using the <em>missForest()</em> package. This package uses random forest machine learning models to make predictions on continuous and categorical variables based on the other variables available in the dataset. The authors say that this imputation is due to many of the skeletons examined being too damaged or incomplete to be usable. Still, much of the data for nitrogen and carbon is missing in the dataset I was able to download. Because the class imbalance is very large, and there are very few samples for skeletons indicating death by plague, I decided to impute the data again, also using the <em>missForest()</em> package, so I didn’t have to filter off nearly half of the plague samples. It’s not ideal, but I think the benefits of imputing those two variables outweigh the cons of missing information.</p>
+<p>I believe the authors of the paper have already imputed much of the data using the <em>missForest()</em> package. This package uses random forest machine learning models to make predictions on continuous and categorical variables based on the other variables available in the dataset. The authors say that this imputation is due to many of the skeletons examined being too damaged or incomplete to be usable. Still, much of the data for nitrogen and carbon is missing in the dataset I was able to download, presumably due to the inability to measure those isotopes for specific cemeteries. Because the class imbalance is very large, and there are very few samples for skeletons indicating death by plague, I decided to impute the data again, also using the <em>missForest()</em> package, so I didn’t have to filter off nearly half of the plague samples. It’s not ideal, but I think the benefits of imputing those two variables outweigh the cons of missing information.</p>
 <p></p>
 <div class="cell">
 <details class="code-fold">
@@ -817,27 +818,27 @@ Table&nbsp;1: Model VIF
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Sex</td>
-<td style="text-align: right;">1.139</td>
-<td style="text-align: right;">1.118</td>
-<td style="text-align: right;">1.159</td>
+<td style="text-align: right;">1.136</td>
+<td style="text-align: right;">1.115</td>
+<td style="text-align: right;">1.156</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Nitrogen</td>
-<td style="text-align: right;">1.054</td>
-<td style="text-align: right;">1.041</td>
-<td style="text-align: right;">1.066</td>
+<td style="text-align: right;">1.052</td>
+<td style="text-align: right;">1.039</td>
+<td style="text-align: right;">1.063</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Carbon Quartile</td>
-<td style="text-align: right;">1.193</td>
-<td style="text-align: right;">1.168</td>
-<td style="text-align: right;">1.217</td>
+<td style="text-align: right;">1.188</td>
+<td style="text-align: right;">1.164</td>
+<td style="text-align: right;">1.212</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Death Age</td>
-<td style="text-align: right;">1.113</td>
-<td style="text-align: right;">1.094</td>
-<td style="text-align: right;">1.131</td>
+<td style="text-align: right;">1.115</td>
+<td style="text-align: right;">1.096</td>
+<td style="text-align: right;">1.133</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">CO</td>
@@ -847,15 +848,15 @@ Table&nbsp;1: Model VIF
 </tr>
 <tr class="even">
 <td style="text-align: left;">LEG</td>
-<td style="text-align: right;">1.055</td>
-<td style="text-align: right;">1.041</td>
-<td style="text-align: right;">1.067</td>
+<td style="text-align: right;">1.053</td>
+<td style="text-align: right;">1.040</td>
+<td style="text-align: right;">1.064</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Short Femur</td>
-<td style="text-align: right;">1.036</td>
-<td style="text-align: right;">1.025</td>
-<td style="text-align: right;">1.045</td>
+<td style="text-align: right;">1.035</td>
+<td style="text-align: right;">1.024</td>
+<td style="text-align: right;">1.044</td>
 </tr>
 </tbody>
 </table>
@@ -922,12 +923,12 @@ Table&nbsp;2: Model Fit
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: right;">7416.302</td>
-<td style="text-align: right;">7416.604</td>
-<td style="text-align: right;">7600.964</td>
+<td style="text-align: right;">7422.346</td>
+<td style="text-align: right;">7422.648</td>
+<td style="text-align: right;">7607.008</td>
 <td style="text-align: right;">0.384</td>
 <td style="text-align: right;">1.17</td>
-<td style="text-align: right;">0.093</td>
+<td style="text-align: right;">0.092</td>
 </tr>
 </tbody>
 </table>
@@ -974,7 +975,7 @@ Table&nbsp;3: Model ANOVA
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Sex</td>
-<td style="text-align: center;">30.187</td>
+<td style="text-align: center;">30.625</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">&lt;0.001</td>
 <td style="text-align: right;">***</td>
@@ -982,7 +983,7 @@ Table&nbsp;3: Model ANOVA
 </tr>
 <tr class="even">
 <td style="text-align: left;">Nitrogen</td>
-<td style="text-align: center;">344.117</td>
+<td style="text-align: center;">342.234</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">&lt;0.001</td>
 <td style="text-align: right;">***</td>
@@ -990,59 +991,59 @@ Table&nbsp;3: Model ANOVA
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Carbon Quartile</td>
-<td style="text-align: center;">70.509</td>
+<td style="text-align: center;">73.187</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">&lt;0.001</td>
 <td style="text-align: right;">***</td>
-<td style="text-align: right;">0.114</td>
+<td style="text-align: right;">0.116</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Death Age</td>
-<td style="text-align: center;">30.948</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">&lt;0.001</td>
-<td style="text-align: right;">***</td>
-<td style="text-align: right;">0.076</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">CO</td>
-<td style="text-align: center;">32.383</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">&lt;0.001</td>
-<td style="text-align: right;">***</td>
-<td style="text-align: right;">0.077</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">LEH</td>
-<td style="text-align: center;">45.924</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">&lt;0.001</td>
-<td style="text-align: right;">***</td>
-<td style="text-align: right;">0.092</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Short Femur</td>
-<td style="text-align: center;">11.056</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">0.004</td>
-<td style="text-align: right;">**</td>
-<td style="text-align: right;">0.045</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Sex : Nitrogen</td>
-<td style="text-align: center;">29.805</td>
+<td style="text-align: center;">29.327</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">&lt;0.001</td>
 <td style="text-align: right;">***</td>
 <td style="text-align: right;">0.074</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">CO</td>
+<td style="text-align: center;">34.212</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">&lt;0.001</td>
+<td style="text-align: right;">***</td>
+<td style="text-align: right;">0.080</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LEH</td>
+<td style="text-align: center;">46.360</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">&lt;0.001</td>
+<td style="text-align: right;">***</td>
+<td style="text-align: right;">0.093</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Short Femur</td>
+<td style="text-align: center;">10.471</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">**</td>
+<td style="text-align: right;">0.044</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sex : Nitrogen</td>
+<td style="text-align: center;">30.305</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">&lt;0.001</td>
+<td style="text-align: right;">***</td>
+<td style="text-align: right;">0.075</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">Sex : Carbon Quartile</td>
-<td style="text-align: center;">43.439</td>
+<td style="text-align: center;">37.367</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">&lt;0.001</td>
 <td style="text-align: right;">***</td>
-<td style="text-align: right;">0.090</td>
+<td style="text-align: right;">0.083</td>
 </tr>
 </tbody>
 </table>
@@ -1090,282 +1091,282 @@ Table&nbsp;4: Model Summary
 <tr class="odd">
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">Intercept</td>
-<td style="text-align: right;">-0.181</td>
+<td style="text-align: right;">-0.180</td>
 <td style="text-align: right;">0.140</td>
-<td style="text-align: right;">-1.295</td>
-<td style="text-align: right;">0.195</td>
+<td style="text-align: right;">-1.286</td>
+<td style="text-align: right;">0.198</td>
 <td style="text-align: right;"></td>
 <td style="text-align: right;"></td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">Sex = Male</td>
-<td style="text-align: right;">-0.832</td>
+<td style="text-align: right;">-0.814</td>
 <td style="text-align: right;">0.127</td>
-<td style="text-align: right;">-6.532</td>
+<td style="text-align: right;">-6.391</td>
 <td style="text-align: right;">&lt;0.001</td>
 <td style="text-align: right;">***</td>
-<td style="text-align: right;">-56.5</td>
+<td style="text-align: right;">-55.7</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">Nitrogen</td>
-<td style="text-align: right;">-0.374</td>
+<td style="text-align: right;">-0.373</td>
 <td style="text-align: right;">0.052</td>
-<td style="text-align: right;">-7.204</td>
+<td style="text-align: right;">-7.176</td>
 <td style="text-align: right;">&lt;0.001</td>
 <td style="text-align: right;">***</td>
-<td style="text-align: right;">-31.2</td>
+<td style="text-align: right;">-31.1</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">2nd Quartile Carbon</td>
-<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">0.045</td>
 <td style="text-align: right;">0.145</td>
-<td style="text-align: right;">0.330</td>
-<td style="text-align: right;">0.742</td>
+<td style="text-align: right;">0.312</td>
+<td style="text-align: right;">0.755</td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">4.9</td>
+<td style="text-align: right;">4.6</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">3rd Quartile Carbon</td>
-<td style="text-align: right;">-0.099</td>
-<td style="text-align: right;">0.129</td>
-<td style="text-align: right;">-0.764</td>
-<td style="text-align: right;">0.445</td>
+<td style="text-align: right;">-0.062</td>
+<td style="text-align: right;">0.130</td>
+<td style="text-align: right;">-0.481</td>
+<td style="text-align: right;">0.63</td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">-9.4</td>
+<td style="text-align: right;">-6.1</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">4th Quartile Carbon</td>
-<td style="text-align: right;">0.126</td>
-<td style="text-align: right;">0.131</td>
-<td style="text-align: right;">0.963</td>
-<td style="text-align: right;">0.336</td>
+<td style="text-align: right;">0.090</td>
+<td style="text-align: right;">0.130</td>
+<td style="text-align: right;">0.692</td>
+<td style="text-align: right;">0.489</td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">13.4</td>
+<td style="text-align: right;">9.5</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">Death Age</td>
 <td style="text-align: right;">-0.004</td>
 <td style="text-align: right;">0.002</td>
-<td style="text-align: right;">-1.918</td>
-<td style="text-align: right;">0.055</td>
+<td style="text-align: right;">-1.952</td>
+<td style="text-align: right;">0.051</td>
 <td style="text-align: right;">.</td>
 <td style="text-align: right;">-0.4</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">CO Present</td>
-<td style="text-align: right;">0.324</td>
+<td style="text-align: right;">0.330</td>
 <td style="text-align: right;">0.061</td>
-<td style="text-align: right;">5.330</td>
+<td style="text-align: right;">5.433</td>
 <td style="text-align: right;">&lt;0.001</td>
 <td style="text-align: right;">***</td>
-<td style="text-align: right;">38.2</td>
+<td style="text-align: right;">39.1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">LEH Present</td>
-<td style="text-align: right;">-0.037</td>
+<td style="text-align: right;">-0.046</td>
 <td style="text-align: right;">0.061</td>
-<td style="text-align: right;">-0.612</td>
-<td style="text-align: right;">0.541</td>
+<td style="text-align: right;">-0.746</td>
+<td style="text-align: right;">0.456</td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">-3.7</td>
+<td style="text-align: right;">-4.5</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">Short Femur Present</td>
-<td style="text-align: right;">-0.273</td>
+<td style="text-align: right;">-0.266</td>
 <td style="text-align: right;">0.094</td>
-<td style="text-align: right;">-2.895</td>
-<td style="text-align: right;">0.004</td>
+<td style="text-align: right;">-2.820</td>
+<td style="text-align: right;">0.005</td>
 <td style="text-align: right;">**</td>
-<td style="text-align: right;">-23.9</td>
+<td style="text-align: right;">-23.3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">Sex = Male: Nitrogen</td>
-<td style="text-align: right;">-0.338</td>
+<td style="text-align: right;">-0.342</td>
 <td style="text-align: right;">0.077</td>
-<td style="text-align: right;">-4.365</td>
+<td style="text-align: right;">-4.417</td>
 <td style="text-align: right;">&lt;0.001</td>
 <td style="text-align: right;">***</td>
-<td style="text-align: right;">-28.7</td>
+<td style="text-align: right;">-29</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">Sex = Male: 2nd Quartile Carbon</td>
-<td style="text-align: right;">0.359</td>
+<td style="text-align: right;">0.316</td>
 <td style="text-align: right;">0.179</td>
-<td style="text-align: right;">1.999</td>
-<td style="text-align: right;">0.046</td>
-<td style="text-align: right;">*</td>
-<td style="text-align: right;">43.2</td>
+<td style="text-align: right;">1.762</td>
+<td style="text-align: right;">0.078</td>
+<td style="text-align: right;">.</td>
+<td style="text-align: right;">37.1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">Sex = Male: 3rd Quartile Carbon</td>
-<td style="text-align: right;">0.916</td>
+<td style="text-align: right;">0.863</td>
 <td style="text-align: right;">0.177</td>
-<td style="text-align: right;">5.188</td>
+<td style="text-align: right;">4.882</td>
 <td style="text-align: right;">&lt;0.001</td>
 <td style="text-align: right;">***</td>
-<td style="text-align: right;">150</td>
+<td style="text-align: right;">137</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">Sex = Male: 4th Quartile Carbon</td>
-<td style="text-align: right;">0.634</td>
-<td style="text-align: right;">0.177</td>
-<td style="text-align: right;">3.590</td>
+<td style="text-align: right;">0.653</td>
+<td style="text-align: right;">0.176</td>
+<td style="text-align: right;">3.699</td>
 <td style="text-align: right;">&lt;0.001</td>
 <td style="text-align: right;">***</td>
-<td style="text-align: right;">88.5</td>
+<td style="text-align: right;">92</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">Intercept</td>
-<td style="text-align: right;">-5.917</td>
-<td style="text-align: right;">0.579</td>
-<td style="text-align: right;">-10.212</td>
+<td style="text-align: right;">-5.533</td>
+<td style="text-align: right;">0.537</td>
+<td style="text-align: right;">-10.308</td>
 <td style="text-align: right;">&lt;0.001</td>
 <td style="text-align: right;">***</td>
-<td style="text-align: right;">-99.7</td>
+<td style="text-align: right;">-99.6</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">Sex = Male</td>
-<td style="text-align: right;">0.253</td>
-<td style="text-align: right;">0.438</td>
-<td style="text-align: right;">0.577</td>
-<td style="text-align: right;">0.564</td>
+<td style="text-align: right;">-0.068</td>
+<td style="text-align: right;">0.388</td>
+<td style="text-align: right;">-0.175</td>
+<td style="text-align: right;">0.861</td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">28.8</td>
+<td style="text-align: right;">-6.6</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">Nitrogen</td>
-<td style="text-align: right;">-0.849</td>
+<td style="text-align: right;">-0.840</td>
 <td style="text-align: right;">0.094</td>
-<td style="text-align: right;">-9.028</td>
+<td style="text-align: right;">-8.904</td>
 <td style="text-align: right;">&lt;0.001</td>
 <td style="text-align: right;">***</td>
-<td style="text-align: right;">-57.2</td>
+<td style="text-align: right;">-56.8</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">2nd Quartile Carbon</td>
-<td style="text-align: right;">-0.120</td>
-<td style="text-align: right;">0.538</td>
-<td style="text-align: right;">-0.224</td>
-<td style="text-align: right;">0.823</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;">-11.3</td>
+<td style="text-align: right;">-0.956</td>
+<td style="text-align: right;">0.572</td>
+<td style="text-align: right;">-1.670</td>
+<td style="text-align: right;">0.095</td>
+<td style="text-align: right;">.</td>
+<td style="text-align: right;">-61.5</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">3rd Quartile Carbon</td>
-<td style="text-align: right;">0.193</td>
-<td style="text-align: right;">0.462</td>
-<td style="text-align: right;">0.419</td>
-<td style="text-align: right;">0.675</td>
+<td style="text-align: right;">-0.150</td>
+<td style="text-align: right;">0.424</td>
+<td style="text-align: right;">-0.354</td>
+<td style="text-align: right;">0.723</td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">21.3</td>
+<td style="text-align: right;">-13.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">4th Quartile Carbon</td>
-<td style="text-align: right;">-0.542</td>
-<td style="text-align: right;">0.525</td>
-<td style="text-align: right;">-1.032</td>
-<td style="text-align: right;">0.302</td>
+<td style="text-align: right;">-0.695</td>
+<td style="text-align: right;">0.463</td>
+<td style="text-align: right;">-1.502</td>
+<td style="text-align: right;">0.133</td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">-41.8</td>
+<td style="text-align: right;">-50.1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">Death Age</td>
-<td style="text-align: right;">0.033</td>
+<td style="text-align: right;">0.032</td>
 <td style="text-align: right;">0.007</td>
-<td style="text-align: right;">4.820</td>
+<td style="text-align: right;">4.653</td>
 <td style="text-align: right;">&lt;0.001</td>
 <td style="text-align: right;">***</td>
-<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">3.2</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">CO Present</td>
-<td style="text-align: right;">-0.317</td>
+<td style="text-align: right;">-0.354</td>
 <td style="text-align: right;">0.239</td>
-<td style="text-align: right;">-1.326</td>
-<td style="text-align: right;">0.185</td>
+<td style="text-align: right;">-1.478</td>
+<td style="text-align: right;">0.139</td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">-27.2</td>
+<td style="text-align: right;">-29.8</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">LEH Present</td>
-<td style="text-align: right;">1.579</td>
+<td style="text-align: right;">1.578</td>
 <td style="text-align: right;">0.265</td>
-<td style="text-align: right;">5.967</td>
+<td style="text-align: right;">5.964</td>
 <td style="text-align: right;">&lt;0.001</td>
 <td style="text-align: right;">***</td>
-<td style="text-align: right;">385</td>
+<td style="text-align: right;">384.6</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">Short Femur Present</td>
-<td style="text-align: right;">0.377</td>
+<td style="text-align: right;">0.365</td>
 <td style="text-align: right;">0.306</td>
-<td style="text-align: right;">1.232</td>
-<td style="text-align: right;">0.218</td>
+<td style="text-align: right;">1.193</td>
+<td style="text-align: right;">0.233</td>
 <td style="text-align: right;"></td>
-<td style="text-align: right;">45.7</td>
+<td style="text-align: right;">44</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">Sex = Male: Nitrogen</td>
-<td style="text-align: right;">-0.730</td>
+<td style="text-align: right;">-0.738</td>
 <td style="text-align: right;">0.155</td>
-<td style="text-align: right;">-4.721</td>
+<td style="text-align: right;">-4.759</td>
 <td style="text-align: right;">&lt;0.001</td>
 <td style="text-align: right;">***</td>
-<td style="text-align: right;">-51.8</td>
+<td style="text-align: right;">-52.2</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">Sex = Male: 2nd Quartile Carbon</td>
-<td style="text-align: right;">-1.592</td>
-<td style="text-align: right;">0.704</td>
-<td style="text-align: right;">-2.262</td>
-<td style="text-align: right;">0.024</td>
-<td style="text-align: right;">*</td>
-<td style="text-align: right;">-79.6</td>
+<td style="text-align: right;">-0.794</td>
+<td style="text-align: right;">0.730</td>
+<td style="text-align: right;">-1.088</td>
+<td style="text-align: right;">0.277</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">-54.8</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">Sex = Male: 3rd Quartile Carbon</td>
-<td style="text-align: right;">-1.734</td>
-<td style="text-align: right;">0.718</td>
-<td style="text-align: right;">-2.416</td>
-<td style="text-align: right;">0.016</td>
+<td style="text-align: right;">-1.398</td>
+<td style="text-align: right;">0.694</td>
+<td style="text-align: right;">-2.013</td>
+<td style="text-align: right;">0.044</td>
 <td style="text-align: right;">*</td>
-<td style="text-align: right;">-82.3</td>
+<td style="text-align: right;">-75.3</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">Sex = Male: 4th Quartile Carbon</td>
-<td style="text-align: right;">-1.356</td>
-<td style="text-align: right;">0.811</td>
-<td style="text-align: right;">-1.672</td>
-<td style="text-align: right;">0.094</td>
-<td style="text-align: right;">.</td>
-<td style="text-align: right;">-74.2</td>
+<td style="text-align: right;">-1.210</td>
+<td style="text-align: right;">0.774</td>
+<td style="text-align: right;">-1.563</td>
+<td style="text-align: right;">0.118</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">-70.2</td>
 </tr>
 </tbody>
 </table>
@@ -1449,38 +1450,38 @@ Table&nbsp;5: Contrast of Sex
 <tr class="odd">
 <td style="text-align: center;">Female - Male</td>
 <td style="text-align: center;">Other</td>
-<td style="text-align: right;">-0.084</td>
+<td style="text-align: right;">-0.085</td>
 <td style="text-align: right;">0.015</td>
-<td style="text-align: center;">-5.735</td>
+<td style="text-align: center;">-5.786</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: center;">&lt;0.001</td>
-<td style="text-align: center;">-8.040</td>
-<td style="text-align: right;">-10.752</td>
-<td style="text-align: right;">-5.245</td>
+<td style="text-align: center;">-8.104</td>
+<td style="text-align: right;">-10.812</td>
+<td style="text-align: right;">-5.313</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Female - Male</td>
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">0.078</td>
 <td style="text-align: right;">0.014</td>
-<td style="text-align: center;">5.364</td>
+<td style="text-align: center;">5.386</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: center;">&lt;0.001</td>
-<td style="text-align: center;">8.083</td>
-<td style="text-align: right;">4.922</td>
-<td style="text-align: right;">11.339</td>
+<td style="text-align: center;">8.109</td>
+<td style="text-align: right;">4.950</td>
+<td style="text-align: right;">11.362</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Female - Male</td>
 <td style="text-align: center;">Plague</td>
-<td style="text-align: right;">0.006</td>
+<td style="text-align: right;">0.007</td>
 <td style="text-align: right;">0.004</td>
-<td style="text-align: center;">1.675</td>
-<td style="text-align: center;">0.105</td>
-<td style="text-align: center;">0.105</td>
-<td style="text-align: center;">0.611</td>
-<td style="text-align: right;">-0.136</td>
-<td style="text-align: right;">1.363</td>
+<td style="text-align: center;">1.776</td>
+<td style="text-align: center;">0.087</td>
+<td style="text-align: center;">0.087</td>
+<td style="text-align: center;">0.657</td>
+<td style="text-align: right;">-0.100</td>
+<td style="text-align: right;">1.419</td>
 </tr>
 </tbody>
 </table>
@@ -1555,34 +1556,34 @@ Table&nbsp;6: Nitrogen Trends
 <td style="text-align: center;">Other</td>
 <td style="text-align: center;">0.129</td>
 <td style="text-align: right;">0.009</td>
-<td style="text-align: right;">14.310</td>
+<td style="text-align: right;">14.313</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: center;">&lt;0.001</td>
-<td style="text-align: center;">13.824</td>
-<td style="text-align: center;">11.734</td>
+<td style="text-align: center;">13.825</td>
+<td style="text-align: center;">11.735</td>
 <td style="text-align: right;">15.954</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Famine</td>
 <td style="text-align: center;">-0.117</td>
 <td style="text-align: right;">0.009</td>
-<td style="text-align: right;">-13.262</td>
+<td style="text-align: right;">-13.263</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: center;">&lt;0.001</td>
-<td style="text-align: center;">-11.025</td>
-<td style="text-align: center;">-12.616</td>
-<td style="text-align: right;">-9.405</td>
+<td style="text-align: center;">-11.026</td>
+<td style="text-align: center;">-12.617</td>
+<td style="text-align: right;">-9.406</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Plague</td>
 <td style="text-align: center;">-0.013</td>
 <td style="text-align: right;">0.002</td>
-<td style="text-align: right;">-6.004</td>
+<td style="text-align: right;">-6.029</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: center;">-1.259</td>
-<td style="text-align: center;">-1.685</td>
-<td style="text-align: right;">-0.831</td>
+<td style="text-align: center;">-1.683</td>
+<td style="text-align: right;">-0.833</td>
 </tr>
 </tbody>
 </table>
@@ -1670,218 +1671,218 @@ Table&nbsp;7: Contrast of Sex
 <tr class="odd">
 <td style="text-align: center;">1st - 2nd</td>
 <td style="text-align: center;">Other</td>
-<td style="text-align: right;">0.036</td>
+<td style="text-align: right;">0.027</td>
 <td style="text-align: right;">0.021</td>
-<td style="text-align: center;">1.732</td>
-<td style="text-align: center;">0.327</td>
-<td style="text-align: center;">0.490</td>
-<td style="text-align: center;">3.618</td>
-<td style="text-align: right;">-2.026</td>
-<td style="text-align: right;">9.589</td>
+<td style="text-align: center;">1.312</td>
+<td style="text-align: center;">0.563</td>
+<td style="text-align: center;">0.676</td>
+<td style="text-align: center;">2.729</td>
+<td style="text-align: right;">-2.868</td>
+<td style="text-align: right;">8.649</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">1st - 3rd</td>
 <td style="text-align: center;">Other</td>
-<td style="text-align: right;">0.067</td>
-<td style="text-align: right;">0.020</td>
-<td style="text-align: center;">3.286</td>
-<td style="text-align: center;">0.014</td>
-<td style="text-align: center;">0.062</td>
-<td style="text-align: center;">6.936</td>
-<td style="text-align: right;">1.140</td>
-<td style="text-align: right;">13.065</td>
+<td style="text-align: right;">0.068</td>
+<td style="text-align: right;">0.021</td>
+<td style="text-align: center;">3.298</td>
+<td style="text-align: center;">0.013</td>
+<td style="text-align: center;">0.048</td>
+<td style="text-align: center;">7.004</td>
+<td style="text-align: right;">1.172</td>
+<td style="text-align: right;">13.172</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">1st - 4th</td>
 <td style="text-align: center;">Other</td>
-<td style="text-align: right;">0.083</td>
+<td style="text-align: right;">0.076</td>
 <td style="text-align: right;">0.020</td>
-<td style="text-align: center;">4.038</td>
+<td style="text-align: center;">3.693</td>
+<td style="text-align: center;">0.005</td>
+<td style="text-align: center;">0.030</td>
+<td style="text-align: center;">7.852</td>
+<td style="text-align: right;">1.990</td>
+<td style="text-align: right;">14.051</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2nd - 3rd</td>
+<td style="text-align: center;">Other</td>
+<td style="text-align: right;">0.041</td>
+<td style="text-align: right;">0.021</td>
+<td style="text-align: center;">1.981</td>
+<td style="text-align: center;">0.219</td>
+<td style="text-align: center;">0.359</td>
+<td style="text-align: center;">4.161</td>
+<td style="text-align: right;">-1.531</td>
+<td style="text-align: right;">10.182</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2nd - 4th</td>
+<td style="text-align: center;">Other</td>
+<td style="text-align: right;">0.049</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: center;">2.376</td>
+<td style="text-align: center;">0.105</td>
+<td style="text-align: center;">0.234</td>
+<td style="text-align: center;">4.987</td>
+<td style="text-align: right;">-0.724</td>
+<td style="text-align: right;">11.026</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3rd - 4th</td>
+<td style="text-align: center;">Other</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: right;">0.021</td>
+<td style="text-align: center;">0.384</td>
+<td style="text-align: center;">0.98</td>
+<td style="text-align: center;">0.996</td>
+<td style="text-align: center;">0.793</td>
+<td style="text-align: right;">-4.710</td>
+<td style="text-align: right;">6.613</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1st - 2nd</td>
+<td style="text-align: center;">Famine</td>
+<td style="text-align: right;">-0.046</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: center;">-2.316</td>
+<td style="text-align: center;">0.119</td>
+<td style="text-align: center;">0.234</td>
+<td style="text-align: center;">-4.539</td>
+<td style="text-align: right;">-9.627</td>
+<td style="text-align: right;">0.835</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1st - 3rd</td>
+<td style="text-align: center;">Famine</td>
+<td style="text-align: right;">-0.081</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: center;">-4.028</td>
 <td style="text-align: center;">0.002</td>
-<td style="text-align: center;">0.018</td>
-<td style="text-align: center;">8.622</td>
-<td style="text-align: right;">2.714</td>
-<td style="text-align: right;">14.869</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">2nd - 3rd</td>
-<td style="text-align: center;">Other</td>
-<td style="text-align: right;">0.032</td>
-<td style="text-align: right;">0.021</td>
-<td style="text-align: center;">1.533</td>
-<td style="text-align: center;">0.432</td>
-<td style="text-align: center;">0.598</td>
-<td style="text-align: center;">3.202</td>
-<td style="text-align: right;">-2.433</td>
-<td style="text-align: right;">9.162</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">2nd - 4th</td>
-<td style="text-align: center;">Other</td>
-<td style="text-align: right;">0.047</td>
-<td style="text-align: right;">0.021</td>
-<td style="text-align: center;">2.290</td>
-<td style="text-align: center;">0.125</td>
-<td style="text-align: center;">0.249</td>
-<td style="text-align: center;">4.829</td>
-<td style="text-align: right;">-0.903</td>
-<td style="text-align: right;">10.892</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">3rd - 4th</td>
-<td style="text-align: center;">Other</td>
-<td style="text-align: right;">0.016</td>
-<td style="text-align: right;">0.021</td>
-<td style="text-align: center;">0.761</td>
-<td style="text-align: center;">0.871</td>
-<td style="text-align: center;">0.871</td>
-<td style="text-align: center;">1.576</td>
-<td style="text-align: right;">-3.965</td>
-<td style="text-align: right;">7.437</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">1st - 2nd</td>
-<td style="text-align: center;">Famine</td>
-<td style="text-align: right;">-0.049</td>
-<td style="text-align: right;">0.020</td>
-<td style="text-align: center;">-2.421</td>
-<td style="text-align: center;">0.096</td>
-<td style="text-align: center;">0.225</td>
-<td style="text-align: center;">-4.749</td>
-<td style="text-align: right;">-9.835</td>
-<td style="text-align: right;">0.624</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">1st - 3rd</td>
-<td style="text-align: center;">Famine</td>
-<td style="text-align: right;">-0.077</td>
-<td style="text-align: right;">0.020</td>
-<td style="text-align: center;">-3.827</td>
-<td style="text-align: center;">0.004</td>
-<td style="text-align: center;">0.021</td>
-<td style="text-align: center;">-7.382</td>
-<td style="text-align: right;">-12.312</td>
-<td style="text-align: right;">-2.173</td>
+<td style="text-align: center;">0.019</td>
+<td style="text-align: center;">-7.776</td>
+<td style="text-align: right;">-12.701</td>
+<td style="text-align: right;">-2.574</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">1st - 4th</td>
 <td style="text-align: center;">Famine</td>
-<td style="text-align: right;">-0.099</td>
+<td style="text-align: right;">-0.094</td>
 <td style="text-align: right;">0.020</td>
-<td style="text-align: center;">-4.940</td>
+<td style="text-align: center;">-4.714</td>
 <td style="text-align: center;">&lt;0.001</td>
-<td style="text-align: center;">0.003</td>
-<td style="text-align: center;">-9.451</td>
-<td style="text-align: right;">-14.286</td>
-<td style="text-align: right;">-4.343</td>
+<td style="text-align: center;">0.006</td>
+<td style="text-align: center;">-9.010</td>
+<td style="text-align: right;">-13.852</td>
+<td style="text-align: right;">-3.896</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">2nd - 3rd</td>
 <td style="text-align: center;">Famine</td>
-<td style="text-align: right;">-0.028</td>
+<td style="text-align: right;">-0.034</td>
 <td style="text-align: right;">0.020</td>
-<td style="text-align: center;">-1.378</td>
-<td style="text-align: center;">0.523</td>
-<td style="text-align: center;">0.673</td>
-<td style="text-align: center;">-2.764</td>
-<td style="text-align: right;">-8.017</td>
-<td style="text-align: right;">2.789</td>
+<td style="text-align: center;">-1.692</td>
+<td style="text-align: center;">0.347</td>
+<td style="text-align: center;">0.520</td>
+<td style="text-align: center;">-3.391</td>
+<td style="text-align: right;">-8.623</td>
+<td style="text-align: right;">2.141</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">2nd - 4th</td>
 <td style="text-align: center;">Famine</td>
-<td style="text-align: right;">-0.051</td>
+<td style="text-align: right;">-0.048</td>
 <td style="text-align: right;">0.020</td>
-<td style="text-align: center;">-2.478</td>
-<td style="text-align: center;">0.086</td>
-<td style="text-align: center;">0.225</td>
-<td style="text-align: center;">-4.936</td>
-<td style="text-align: right;">-10.093</td>
-<td style="text-align: right;">0.517</td>
+<td style="text-align: center;">-2.357</td>
+<td style="text-align: center;">0.109</td>
+<td style="text-align: center;">0.234</td>
+<td style="text-align: center;">-4.683</td>
+<td style="text-align: right;">-9.834</td>
+<td style="text-align: right;">0.762</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">3rd - 4th</td>
 <td style="text-align: center;">Famine</td>
-<td style="text-align: right;">-0.023</td>
+<td style="text-align: right;">-0.013</td>
 <td style="text-align: right;">0.020</td>
-<td style="text-align: center;">-1.109</td>
-<td style="text-align: center;">0.687</td>
-<td style="text-align: center;">0.825</td>
-<td style="text-align: center;">-2.234</td>
-<td style="text-align: right;">-7.525</td>
-<td style="text-align: right;">3.360</td>
+<td style="text-align: center;">-0.660</td>
+<td style="text-align: center;">0.911</td>
+<td style="text-align: center;">0.996</td>
+<td style="text-align: center;">-1.338</td>
+<td style="text-align: right;">-6.682</td>
+<td style="text-align: right;">4.313</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">1st - 2nd</td>
+<td style="text-align: center;">Plague</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">0.006</td>
+<td style="text-align: center;">3.294</td>
+<td style="text-align: center;">0.013</td>
+<td style="text-align: center;">0.048</td>
+<td style="text-align: center;">1.972</td>
+<td style="text-align: right;">0.335</td>
+<td style="text-align: right;">3.636</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1st - 3rd</td>
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">0.013</td>
-<td style="text-align: right;">0.005</td>
-<td style="text-align: center;">2.401</td>
-<td style="text-align: center;">0.1</td>
-<td style="text-align: center;">0.225</td>
-<td style="text-align: center;">1.319</td>
-<td style="text-align: right;">-0.180</td>
-<td style="text-align: right;">2.841</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">1st - 3rd</td>
-<td style="text-align: center;">Plague</td>
-<td style="text-align: right;">0.010</td>
-<td style="text-align: right;">0.005</td>
-<td style="text-align: center;">1.826</td>
-<td style="text-align: center;">0.283</td>
-<td style="text-align: center;">0.463</td>
-<td style="text-align: center;">0.966</td>
-<td style="text-align: right;">-0.475</td>
-<td style="text-align: right;">2.429</td>
+<td style="text-align: right;">0.006</td>
+<td style="text-align: center;">2.268</td>
+<td style="text-align: center;">0.13</td>
+<td style="text-align: center;">0.234</td>
+<td style="text-align: center;">1.335</td>
+<td style="text-align: right;">-0.270</td>
+<td style="text-align: right;">2.965</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">1st - 4th</td>
 <td style="text-align: center;">Plague</td>
-<td style="text-align: right;">0.017</td>
-<td style="text-align: right;">0.005</td>
-<td style="text-align: center;">3.093</td>
-<td style="text-align: center;">0.022</td>
-<td style="text-align: center;">0.079</td>
-<td style="text-align: center;">1.671</td>
-<td style="text-align: right;">0.194</td>
-<td style="text-align: right;">3.170</td>
+<td style="text-align: right;">0.019</td>
+<td style="text-align: right;">0.006</td>
+<td style="text-align: center;">3.178</td>
+<td style="text-align: center;">0.018</td>
+<td style="text-align: center;">0.053</td>
+<td style="text-align: center;">1.901</td>
+<td style="text-align: right;">0.266</td>
+<td style="text-align: right;">3.562</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">2nd - 3rd</td>
 <td style="text-align: center;">Plague</td>
-<td style="text-align: right;">-0.003</td>
+<td style="text-align: right;">-0.006</td>
 <td style="text-align: right;">0.004</td>
-<td style="text-align: center;">-0.823</td>
-<td style="text-align: center;">0.843</td>
-<td style="text-align: center;">0.871</td>
-<td style="text-align: center;">-0.348</td>
-<td style="text-align: right;">-1.495</td>
-<td style="text-align: right;">0.812</td>
+<td style="text-align: center;">-1.603</td>
+<td style="text-align: center;">0.393</td>
+<td style="text-align: center;">0.544</td>
+<td style="text-align: center;">-0.625</td>
+<td style="text-align: right;">-1.680</td>
+<td style="text-align: right;">0.442</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">2nd - 4th</td>
 <td style="text-align: center;">Plague</td>
+<td style="text-align: right;">-0.001</td>
 <td style="text-align: right;">0.003</td>
-<td style="text-align: right;">0.004</td>
-<td style="text-align: center;">0.930</td>
-<td style="text-align: center;">0.789</td>
-<td style="text-align: center;">0.871</td>
-<td style="text-align: center;">0.347</td>
-<td style="text-align: right;">-0.669</td>
-<td style="text-align: right;">1.374</td>
+<td style="text-align: center;">-0.217</td>
+<td style="text-align: center;">0.996</td>
+<td style="text-align: center;">0.996</td>
+<td style="text-align: center;">-0.070</td>
+<td style="text-align: right;">-0.944</td>
+<td style="text-align: right;">0.812</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">3rd - 4th</td>
 <td style="text-align: center;">Plague</td>
-<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.006</td>
 <td style="text-align: right;">0.004</td>
-<td style="text-align: center;">1.832</td>
-<td style="text-align: center;">0.28</td>
-<td style="text-align: center;">0.463</td>
-<td style="text-align: center;">0.698</td>
-<td style="text-align: right;">-0.340</td>
-<td style="text-align: right;">1.747</td>
+<td style="text-align: center;">1.453</td>
+<td style="text-align: center;">0.478</td>
+<td style="text-align: center;">0.615</td>
+<td style="text-align: center;">0.559</td>
+<td style="text-align: right;">-0.488</td>
+<td style="text-align: right;">1.617</td>
 </tr>
 </tbody>
 </table>
@@ -1960,38 +1961,38 @@ Table&nbsp;8: Nitrogen Trends by Sex
 <tr class="odd">
 <td style="text-align: center;">Female - Male</td>
 <td style="text-align: center;">Other</td>
-<td style="text-align: right;">-0.068</td>
+<td style="text-align: right;">-0.069</td>
 <td style="text-align: right;">0.018</td>
-<td style="text-align: center;">-3.858</td>
+<td style="text-align: center;">-3.899</td>
 <td style="text-align: center;">&lt;0.001</td>
-<td style="text-align: center;">0.001</td>
-<td style="text-align: right;">-6.577</td>
-<td style="text-align: right;">-9.892</td>
-<td style="text-align: right;">-3.141</td>
+<td style="text-align: center;">&lt;0.001</td>
+<td style="text-align: right;">-6.647</td>
+<td style="text-align: right;">-9.960</td>
+<td style="text-align: right;">-3.212</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Female - Male</td>
 <td style="text-align: center;">Famine</td>
-<td style="text-align: right;">0.065</td>
+<td style="text-align: right;">0.066</td>
 <td style="text-align: right;">0.017</td>
-<td style="text-align: center;">3.797</td>
+<td style="text-align: center;">3.851</td>
 <td style="text-align: center;">&lt;0.001</td>
-<td style="text-align: center;">0.001</td>
-<td style="text-align: right;">6.741</td>
-<td style="text-align: right;">3.050</td>
-<td style="text-align: right;">10.565</td>
+<td style="text-align: center;">&lt;0.001</td>
+<td style="text-align: right;">6.843</td>
+<td style="text-align: right;">3.147</td>
+<td style="text-align: right;">10.673</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Female - Male</td>
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">0.003</td>
 <td style="text-align: right;">0.003</td>
-<td style="text-align: center;">1.038</td>
-<td style="text-align: center;">0.308</td>
-<td style="text-align: center;">0.308</td>
-<td style="text-align: right;">0.280</td>
-<td style="text-align: right;">-0.272</td>
-<td style="text-align: right;">0.836</td>
+<td style="text-align: center;">0.958</td>
+<td style="text-align: center;">0.346</td>
+<td style="text-align: center;">0.346</td>
+<td style="text-align: right;">0.259</td>
+<td style="text-align: right;">-0.294</td>
+<td style="text-align: right;">0.814</td>
 </tr>
 </tbody>
 </table>
@@ -2082,378 +2083,378 @@ Table&nbsp;9: Contrast of Carbon by Sex
 <td style="text-align: center;">1st - 2nd</td>
 <td style="text-align: center;">Other</td>
 <td style="text-align: right;">Female</td>
-<td style="text-align: right;">0.010</td>
-<td style="text-align: center;">0.035</td>
-<td style="text-align: center;">0.285</td>
-<td style="text-align: center;">0.992</td>
-<td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">1.001</td>
-<td style="text-align: right;">-8.186</td>
-<td style="text-align: right;">11.107</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">1st - 3rd</td>
-<td style="text-align: center;">Other</td>
-<td style="text-align: right;">Female</td>
-<td style="text-align: right;">-0.020</td>
-<td style="text-align: center;">0.031</td>
-<td style="text-align: center;">-0.655</td>
-<td style="text-align: center;">0.913</td>
-<td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">-2.009</td>
-<td style="text-align: right;">-9.951</td>
-<td style="text-align: right;">6.634</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">1st - 4th</td>
-<td style="text-align: center;">Other</td>
-<td style="text-align: right;">Female</td>
-<td style="text-align: right;">0.025</td>
-<td style="text-align: center;">0.032</td>
-<td style="text-align: center;">0.805</td>
-<td style="text-align: center;">0.852</td>
-<td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">2.580</td>
-<td style="text-align: right;">-5.913</td>
-<td style="text-align: right;">11.840</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">2nd - 3rd</td>
-<td style="text-align: center;">Other</td>
-<td style="text-align: right;">Female</td>
-<td style="text-align: right;">-0.030</td>
-<td style="text-align: center;">0.030</td>
-<td style="text-align: center;">-1.022</td>
-<td style="text-align: center;">0.738</td>
-<td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">-2.980</td>
-<td style="text-align: right;">-10.512</td>
-<td style="text-align: right;">5.185</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">2nd - 4th</td>
-<td style="text-align: center;">Other</td>
-<td style="text-align: right;">Female</td>
-<td style="text-align: right;">0.016</td>
-<td style="text-align: center;">0.030</td>
-<td style="text-align: center;">0.513</td>
-<td style="text-align: center;">0.955</td>
-<td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">1.563</td>
-<td style="text-align: right;">-6.492</td>
-<td style="text-align: right;">10.313</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">3rd - 4th</td>
-<td style="text-align: center;">Other</td>
-<td style="text-align: right;">Female</td>
-<td style="text-align: right;">0.046</td>
-<td style="text-align: center;">0.026</td>
-<td style="text-align: center;">1.784</td>
-<td style="text-align: center;">0.302</td>
-<td style="text-align: center;">0.679</td>
-<td style="text-align: right;">4.683</td>
-<td style="text-align: right;">-2.398</td>
-<td style="text-align: right;">12.277</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">1st - 2nd</td>
-<td style="text-align: center;">Famine</td>
-<td style="text-align: right;">Female</td>
-<td style="text-align: right;">-0.012</td>
-<td style="text-align: center;">0.034</td>
-<td style="text-align: center;">-0.356</td>
-<td style="text-align: center;">0.984</td>
-<td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">-1.218</td>
-<td style="text-align: right;">-10.071</td>
-<td style="text-align: right;">8.506</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">1st - 3rd</td>
-<td style="text-align: center;">Famine</td>
-<td style="text-align: right;">Female</td>
-<td style="text-align: right;">0.025</td>
-<td style="text-align: center;">0.030</td>
-<td style="text-align: center;">0.817</td>
-<td style="text-align: center;">0.846</td>
-<td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">2.514</td>
-<td style="text-align: right;">-5.651</td>
-<td style="text-align: right;">11.386</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">1st - 4th</td>
-<td style="text-align: center;">Famine</td>
-<td style="text-align: right;">Female</td>
-<td style="text-align: right;">-0.033</td>
-<td style="text-align: center;">0.031</td>
-<td style="text-align: center;">-1.071</td>
-<td style="text-align: center;">0.709</td>
-<td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">-3.288</td>
-<td style="text-align: right;">-11.188</td>
-<td style="text-align: right;">5.314</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">2nd - 3rd</td>
-<td style="text-align: center;">Famine</td>
-<td style="text-align: right;">Female</td>
-<td style="text-align: right;">0.037</td>
-<td style="text-align: center;">0.029</td>
-<td style="text-align: center;">1.273</td>
-<td style="text-align: center;">0.587</td>
-<td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">3.779</td>
-<td style="text-align: right;">-4.159</td>
-<td style="text-align: right;">12.373</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">2nd - 4th</td>
-<td style="text-align: center;">Famine</td>
-<td style="text-align: right;">Female</td>
-<td style="text-align: right;">-0.021</td>
-<td style="text-align: center;">0.030</td>
-<td style="text-align: center;">-0.707</td>
-<td style="text-align: center;">0.893</td>
-<td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">-2.095</td>
-<td style="text-align: right;">-9.782</td>
-<td style="text-align: right;">6.247</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">3rd - 4th</td>
-<td style="text-align: center;">Famine</td>
-<td style="text-align: right;">Female</td>
-<td style="text-align: right;">-0.058</td>
-<td style="text-align: center;">0.025</td>
-<td style="text-align: center;">-2.303</td>
-<td style="text-align: center;">0.121</td>
-<td style="text-align: center;">0.312</td>
-<td style="text-align: right;">-5.660</td>
-<td style="text-align: right;">-11.956</td>
-<td style="text-align: right;">1.086</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">1st - 2nd</td>
-<td style="text-align: center;">Plague</td>
-<td style="text-align: right;">Female</td>
 <td style="text-align: right;">0.002</td>
-<td style="text-align: center;">0.009</td>
-<td style="text-align: center;">0.261</td>
-<td style="text-align: center;">0.994</td>
+<td style="text-align: center;">0.035</td>
+<td style="text-align: center;">0.048</td>
 <td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">0.230</td>
-<td style="text-align: right;">-2.154</td>
-<td style="text-align: right;">2.672</td>
+<td style="text-align: center;">&gt;0.999</td>
+<td style="text-align: right;">0.168</td>
+<td style="text-align: right;">-8.944</td>
+<td style="text-align: right;">10.191</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">1st - 3rd</td>
-<td style="text-align: center;">Plague</td>
+<td style="text-align: center;">Other</td>
 <td style="text-align: right;">Female</td>
-<td style="text-align: right;">-0.005</td>
-<td style="text-align: center;">0.009</td>
-<td style="text-align: center;">-0.526</td>
+<td style="text-align: right;">-0.016</td>
+<td style="text-align: center;">0.031</td>
+<td style="text-align: center;">-0.524</td>
 <td style="text-align: center;">0.952</td>
 <td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">-0.453</td>
-<td style="text-align: right;">-2.771</td>
-<td style="text-align: right;">1.921</td>
+<td style="text-align: right;">-1.618</td>
+<td style="text-align: right;">-9.626</td>
+<td style="text-align: right;">7.101</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1st - 4th</td>
+<td style="text-align: center;">Other</td>
+<td style="text-align: right;">Female</td>
+<td style="text-align: right;">0.014</td>
+<td style="text-align: center;">0.032</td>
+<td style="text-align: center;">0.445</td>
+<td style="text-align: center;">0.97</td>
+<td style="text-align: center;">&gt;0.999</td>
+<td style="text-align: right;">1.414</td>
+<td style="text-align: right;">-6.949</td>
+<td style="text-align: right;">10.528</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2nd - 3rd</td>
+<td style="text-align: center;">Other</td>
+<td style="text-align: right;">Female</td>
+<td style="text-align: right;">-0.018</td>
+<td style="text-align: center;">0.030</td>
+<td style="text-align: center;">-0.604</td>
+<td style="text-align: center;">0.93</td>
+<td style="text-align: center;">&gt;0.999</td>
+<td style="text-align: right;">-1.782</td>
+<td style="text-align: right;">-9.450</td>
+<td style="text-align: right;">6.535</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2nd - 4th</td>
+<td style="text-align: center;">Other</td>
+<td style="text-align: right;">Female</td>
+<td style="text-align: right;">0.012</td>
+<td style="text-align: center;">0.030</td>
+<td style="text-align: center;">0.411</td>
+<td style="text-align: center;">0.976</td>
+<td style="text-align: center;">&gt;0.999</td>
+<td style="text-align: right;">1.244</td>
+<td style="text-align: right;">-6.744</td>
+<td style="text-align: right;">9.917</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3rd - 4th</td>
+<td style="text-align: center;">Other</td>
+<td style="text-align: right;">Female</td>
+<td style="text-align: right;">0.030</td>
+<td style="text-align: center;">0.026</td>
+<td style="text-align: center;">1.182</td>
+<td style="text-align: center;">0.643</td>
+<td style="text-align: center;">&gt;0.999</td>
+<td style="text-align: right;">3.081</td>
+<td style="text-align: right;">-3.896</td>
+<td style="text-align: right;">10.565</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1st - 2nd</td>
+<td style="text-align: center;">Famine</td>
+<td style="text-align: right;">Female</td>
+<td style="text-align: right;">-0.017</td>
+<td style="text-align: center;">0.034</td>
+<td style="text-align: center;">-0.488</td>
+<td style="text-align: center;">0.961</td>
+<td style="text-align: center;">&gt;0.999</td>
+<td style="text-align: right;">-1.664</td>
+<td style="text-align: right;">-10.472</td>
+<td style="text-align: right;">8.011</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1st - 3rd</td>
+<td style="text-align: center;">Famine</td>
+<td style="text-align: right;">Female</td>
+<td style="text-align: right;">0.013</td>
+<td style="text-align: center;">0.030</td>
+<td style="text-align: center;">0.443</td>
+<td style="text-align: center;">0.97</td>
+<td style="text-align: center;">&gt;0.999</td>
+<td style="text-align: right;">1.359</td>
+<td style="text-align: right;">-6.729</td>
+<td style="text-align: right;">10.148</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1st - 4th</td>
+<td style="text-align: center;">Famine</td>
+<td style="text-align: right;">Female</td>
+<td style="text-align: right;">-0.027</td>
+<td style="text-align: center;">0.031</td>
+<td style="text-align: center;">-0.859</td>
+<td style="text-align: center;">0.826</td>
+<td style="text-align: center;">&gt;0.999</td>
+<td style="text-align: right;">-2.623</td>
+<td style="text-align: right;">-10.517</td>
+<td style="text-align: right;">5.966</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2nd - 3rd</td>
+<td style="text-align: center;">Famine</td>
+<td style="text-align: right;">Female</td>
+<td style="text-align: right;">0.030</td>
+<td style="text-align: center;">0.029</td>
+<td style="text-align: center;">1.030</td>
+<td style="text-align: center;">0.734</td>
+<td style="text-align: center;">&gt;0.999</td>
+<td style="text-align: right;">3.074</td>
+<td style="text-align: right;">-4.878</td>
+<td style="text-align: right;">11.690</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2nd - 4th</td>
+<td style="text-align: center;">Famine</td>
+<td style="text-align: right;">Female</td>
+<td style="text-align: right;">-0.010</td>
+<td style="text-align: center;">0.030</td>
+<td style="text-align: center;">-0.329</td>
+<td style="text-align: center;">0.987</td>
+<td style="text-align: center;">&gt;0.999</td>
+<td style="text-align: right;">-0.976</td>
+<td style="text-align: right;">-8.728</td>
+<td style="text-align: right;">7.434</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3rd - 4th</td>
+<td style="text-align: center;">Famine</td>
+<td style="text-align: right;">Female</td>
+<td style="text-align: right;">-0.040</td>
+<td style="text-align: center;">0.025</td>
+<td style="text-align: center;">-1.583</td>
+<td style="text-align: center;">0.404</td>
+<td style="text-align: center;">0.909</td>
+<td style="text-align: right;">-3.929</td>
+<td style="text-align: right;">-10.346</td>
+<td style="text-align: right;">2.948</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1st - 2nd</td>
+<td style="text-align: center;">Plague</td>
+<td style="text-align: right;">Female</td>
+<td style="text-align: right;">0.015</td>
+<td style="text-align: center;">0.009</td>
+<td style="text-align: center;">1.634</td>
+<td style="text-align: center;">0.376</td>
+<td style="text-align: center;">0.903</td>
+<td style="text-align: right;">1.522</td>
+<td style="text-align: right;">-1.007</td>
+<td style="text-align: right;">4.115</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1st - 3rd</td>
+<td style="text-align: center;">Plague</td>
+<td style="text-align: right;">Female</td>
+<td style="text-align: right;">0.003</td>
+<td style="text-align: center;">0.010</td>
+<td style="text-align: center;">0.294</td>
+<td style="text-align: center;">0.991</td>
+<td style="text-align: center;">&gt;0.999</td>
+<td style="text-align: right;">0.281</td>
+<td style="text-align: right;">-2.301</td>
+<td style="text-align: right;">2.932</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">1st - 4th</td>
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">Female</td>
-<td style="text-align: right;">0.008</td>
-<td style="text-align: center;">0.008</td>
-<td style="text-align: center;">1.026</td>
-<td style="text-align: center;">0.736</td>
+<td style="text-align: right;">0.013</td>
+<td style="text-align: center;">0.009</td>
+<td style="text-align: center;">1.396</td>
+<td style="text-align: center;">0.512</td>
 <td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">0.799</td>
-<td style="text-align: right;">-1.314</td>
-<td style="text-align: right;">2.958</td>
+<td style="text-align: right;">1.262</td>
+<td style="text-align: right;">-1.191</td>
+<td style="text-align: right;">3.777</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">2nd - 3rd</td>
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">Female</td>
-<td style="text-align: right;">-0.007</td>
-<td style="text-align: center;">0.008</td>
-<td style="text-align: center;">-0.869</td>
-<td style="text-align: center;">0.821</td>
-<td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">-0.681</td>
-<td style="text-align: right;">-2.793</td>
-<td style="text-align: right;">1.476</td>
+<td style="text-align: right;">-0.012</td>
+<td style="text-align: center;">0.007</td>
+<td style="text-align: center;">-1.712</td>
+<td style="text-align: center;">0.337</td>
+<td style="text-align: center;">0.866</td>
+<td style="text-align: right;">-1.221</td>
+<td style="text-align: right;">-3.139</td>
+<td style="text-align: right;">0.734</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">2nd - 4th</td>
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">Female</td>
-<td style="text-align: right;">0.006</td>
-<td style="text-align: center;">0.007</td>
-<td style="text-align: center;">0.829</td>
-<td style="text-align: center;">0.84</td>
+<td style="text-align: right;">-0.003</td>
+<td style="text-align: center;">0.006</td>
+<td style="text-align: center;">-0.442</td>
+<td style="text-align: center;">0.971</td>
 <td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">0.568</td>
-<td style="text-align: right;">-1.291</td>
-<td style="text-align: right;">2.462</td>
+<td style="text-align: right;">-0.255</td>
+<td style="text-align: right;">-1.819</td>
+<td style="text-align: right;">1.333</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">3rd - 4th</td>
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">Female</td>
-<td style="text-align: right;">0.012</td>
+<td style="text-align: right;">0.010</td>
 <td style="text-align: center;">0.007</td>
-<td style="text-align: center;">1.849</td>
-<td style="text-align: center;">0.273</td>
-<td style="text-align: center;">0.654</td>
-<td style="text-align: right;">1.258</td>
-<td style="text-align: right;">-0.594</td>
-<td style="text-align: right;">3.144</td>
+<td style="text-align: center;">1.417</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">&gt;0.999</td>
+<td style="text-align: right;">0.978</td>
+<td style="text-align: right;">-0.898</td>
+<td style="text-align: right;">2.890</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">1st - 2nd</td>
 <td style="text-align: center;">Other</td>
 <td style="text-align: right;">Male</td>
-<td style="text-align: right;">0.061</td>
-<td style="text-align: center;">0.022</td>
-<td style="text-align: center;">2.833</td>
-<td style="text-align: center;">0.04</td>
-<td style="text-align: center;">0.113</td>
-<td style="text-align: right;">6.304</td>
-<td style="text-align: right;">0.222</td>
-<td style="text-align: right;">12.754</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: center;">0.021</td>
+<td style="text-align: center;">2.435</td>
+<td style="text-align: center;">0.094</td>
+<td style="text-align: center;">0.259</td>
+<td style="text-align: right;">5.356</td>
+<td style="text-align: right;">-0.632</td>
+<td style="text-align: right;">11.705</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">1st - 3rd</td>
 <td style="text-align: center;">Other</td>
 <td style="text-align: right;">Male</td>
-<td style="text-align: right;">0.154</td>
+<td style="text-align: right;">0.152</td>
 <td style="text-align: center;">0.027</td>
-<td style="text-align: center;">5.782</td>
+<td style="text-align: center;">5.666</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: center;">0.001</td>
-<td style="text-align: right;">16.698</td>
-<td style="text-align: right;">8.492</td>
-<td style="text-align: right;">25.525</td>
+<td style="text-align: right;">16.381</td>
+<td style="text-align: right;">8.176</td>
+<td style="text-align: right;">25.207</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">1st - 4th</td>
 <td style="text-align: center;">Other</td>
 <td style="text-align: right;">Male</td>
-<td style="text-align: right;">0.140</td>
+<td style="text-align: right;">0.137</td>
 <td style="text-align: center;">0.026</td>
-<td style="text-align: center;">5.387</td>
+<td style="text-align: center;">5.264</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: center;">0.001</td>
-<td style="text-align: right;">15.019</td>
-<td style="text-align: right;">7.145</td>
-<td style="text-align: right;">23.472</td>
+<td style="text-align: right;">14.699</td>
+<td style="text-align: right;">6.823</td>
+<td style="text-align: right;">23.155</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">2nd - 3rd</td>
 <td style="text-align: center;">Other</td>
 <td style="text-align: right;">Male</td>
-<td style="text-align: right;">0.093</td>
+<td style="text-align: right;">0.100</td>
+<td style="text-align: center;">0.028</td>
+<td style="text-align: center;">3.498</td>
+<td style="text-align: center;">0.008</td>
 <td style="text-align: center;">0.029</td>
-<td style="text-align: center;">3.264</td>
-<td style="text-align: center;">0.014</td>
-<td style="text-align: center;">0.052</td>
-<td style="text-align: right;">9.778</td>
-<td style="text-align: right;">1.538</td>
-<td style="text-align: right;">18.687</td>
+<td style="text-align: right;">10.464</td>
+<td style="text-align: right;">2.208</td>
+<td style="text-align: right;">19.387</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">2nd - 4th</td>
 <td style="text-align: center;">Other</td>
 <td style="text-align: right;">Male</td>
-<td style="text-align: right;">0.079</td>
+<td style="text-align: right;">0.085</td>
 <td style="text-align: center;">0.028</td>
-<td style="text-align: center;">2.820</td>
-<td style="text-align: center;">0.041</td>
-<td style="text-align: center;">0.113</td>
-<td style="text-align: right;">8.199</td>
-<td style="text-align: right;">0.251</td>
-<td style="text-align: right;">16.777</td>
+<td style="text-align: center;">3.056</td>
+<td style="text-align: center;">0.024</td>
+<td style="text-align: center;">0.071</td>
+<td style="text-align: right;">8.868</td>
+<td style="text-align: right;">0.909</td>
+<td style="text-align: right;">17.454</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">3rd - 4th</td>
 <td style="text-align: center;">Other</td>
 <td style="text-align: right;">Male</td>
-<td style="text-align: right;">-0.014</td>
+<td style="text-align: right;">-0.015</td>
 <td style="text-align: center;">0.032</td>
-<td style="text-align: center;">-0.452</td>
-<td style="text-align: center;">0.969</td>
+<td style="text-align: center;">-0.453</td>
+<td style="text-align: center;">0.968</td>
 <td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">-1.439</td>
-<td style="text-align: right;">-9.705</td>
+<td style="text-align: right;">-1.445</td>
+<td style="text-align: right;">-9.717</td>
 <td style="text-align: right;">7.584</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">1st - 2nd</td>
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">Male</td>
-<td style="text-align: right;">-0.085</td>
+<td style="text-align: right;">-0.076</td>
 <td style="text-align: center;">0.021</td>
-<td style="text-align: center;">-4.069</td>
-<td style="text-align: center;">0.002</td>
-<td style="text-align: center;">0.013</td>
-<td style="text-align: right;">-8.153</td>
-<td style="text-align: right;">-13.247</td>
-<td style="text-align: right;">-2.760</td>
+<td style="text-align: center;">-3.668</td>
+<td style="text-align: center;">0.005</td>
+<td style="text-align: center;">0.027</td>
+<td style="text-align: right;">-7.331</td>
+<td style="text-align: right;">-12.436</td>
+<td style="text-align: right;">-1.927</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">1st - 3rd</td>
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">Male</td>
-<td style="text-align: right;">-0.178</td>
+<td style="text-align: right;">-0.175</td>
 <td style="text-align: center;">0.026</td>
-<td style="text-align: center;">-6.816</td>
+<td style="text-align: center;">-6.690</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: center;">0.001</td>
-<td style="text-align: right;">-16.322</td>
-<td style="text-align: right;">-22.087</td>
-<td style="text-align: right;">-10.130</td>
+<td style="text-align: right;">-16.088</td>
+<td style="text-align: right;">-21.885</td>
+<td style="text-align: right;">-9.861</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">1st - 4th</td>
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">Male</td>
-<td style="text-align: right;">-0.165</td>
+<td style="text-align: right;">-0.162</td>
 <td style="text-align: center;">0.025</td>
-<td style="text-align: center;">-6.504</td>
+<td style="text-align: center;">-6.369</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: center;">0.001</td>
-<td style="text-align: right;">-15.221</td>
-<td style="text-align: right;">-20.898</td>
-<td style="text-align: right;">-9.135</td>
+<td style="text-align: right;">-14.977</td>
+<td style="text-align: right;">-20.690</td>
+<td style="text-align: right;">-8.853</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">2nd - 3rd</td>
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">Male</td>
-<td style="text-align: right;">-0.093</td>
+<td style="text-align: right;">-0.099</td>
 <td style="text-align: center;">0.028</td>
-<td style="text-align: center;">-3.279</td>
-<td style="text-align: center;">0.014</td>
-<td style="text-align: center;">0.052</td>
-<td style="text-align: right;">-8.894</td>
-<td style="text-align: right;">-15.693</td>
-<td style="text-align: right;">-1.547</td>
+<td style="text-align: center;">-3.510</td>
+<td style="text-align: center;">0.008</td>
+<td style="text-align: center;">0.029</td>
+<td style="text-align: right;">-9.450</td>
+<td style="text-align: right;">-16.179</td>
+<td style="text-align: right;">-2.181</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">2nd - 4th</td>
 <td style="text-align: center;">Famine</td>
 <td style="text-align: right;">Male</td>
-<td style="text-align: right;">-0.080</td>
+<td style="text-align: right;">-0.086</td>
 <td style="text-align: center;">0.028</td>
-<td style="text-align: center;">-2.880</td>
-<td style="text-align: center;">0.036</td>
-<td style="text-align: center;">0.113</td>
-<td style="text-align: right;">-7.695</td>
-<td style="text-align: right;">-14.441</td>
-<td style="text-align: right;">-0.416</td>
+<td style="text-align: center;">-3.113</td>
+<td style="text-align: center;">0.021</td>
+<td style="text-align: center;">0.068</td>
+<td style="text-align: right;">-8.251</td>
+<td style="text-align: right;">-14.925</td>
+<td style="text-align: right;">-1.054</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">3rd - 4th</td>
@@ -2461,12 +2462,12 @@ Table&nbsp;9: Contrast of Carbon by Sex
 <td style="text-align: right;">Male</td>
 <td style="text-align: right;">0.013</td>
 <td style="text-align: center;">0.032</td>
-<td style="text-align: center;">0.409</td>
+<td style="text-align: center;">0.411</td>
 <td style="text-align: center;">0.976</td>
 <td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">1.316</td>
-<td style="text-align: right;">-7.146</td>
-<td style="text-align: right;">10.550</td>
+<td style="text-align: right;">1.324</td>
+<td style="text-align: right;">-7.145</td>
+<td style="text-align: right;">10.565</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">1st - 2nd</td>
@@ -2474,11 +2475,11 @@ Table&nbsp;9: Contrast of Carbon by Sex
 <td style="text-align: right;">Male</td>
 <td style="text-align: right;">0.024</td>
 <td style="text-align: center;">0.006</td>
-<td style="text-align: center;">3.814</td>
+<td style="text-align: center;">3.827</td>
 <td style="text-align: center;">0.004</td>
-<td style="text-align: center;">0.019</td>
-<td style="text-align: right;">2.421</td>
-<td style="text-align: right;">0.682</td>
+<td style="text-align: center;">0.021</td>
+<td style="text-align: right;">2.424</td>
+<td style="text-align: right;">0.689</td>
 <td style="text-align: right;">4.190</td>
 </tr>
 <tr class="even">
@@ -2487,12 +2488,12 @@ Table&nbsp;9: Contrast of Carbon by Sex
 <td style="text-align: right;">Male</td>
 <td style="text-align: right;">0.024</td>
 <td style="text-align: center;">0.007</td>
-<td style="text-align: center;">3.629</td>
+<td style="text-align: center;">3.623</td>
 <td style="text-align: center;">0.006</td>
-<td style="text-align: center;">0.026</td>
-<td style="text-align: right;">2.406</td>
-<td style="text-align: right;">0.590</td>
-<td style="text-align: right;">4.254</td>
+<td style="text-align: center;">0.027</td>
+<td style="text-align: right;">2.399</td>
+<td style="text-align: right;">0.586</td>
+<td style="text-align: right;">4.244</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">1st - 4th</td>
@@ -2500,12 +2501,12 @@ Table&nbsp;9: Contrast of Carbon by Sex
 <td style="text-align: right;">Male</td>
 <td style="text-align: right;">0.025</td>
 <td style="text-align: center;">0.007</td>
-<td style="text-align: center;">3.832</td>
-<td style="text-align: center;">0.003</td>
-<td style="text-align: center;">0.019</td>
-<td style="text-align: right;">2.551</td>
-<td style="text-align: right;">0.727</td>
-<td style="text-align: right;">4.408</td>
+<td style="text-align: center;">3.825</td>
+<td style="text-align: center;">0.004</td>
+<td style="text-align: center;">0.021</td>
+<td style="text-align: right;">2.543</td>
+<td style="text-align: right;">0.721</td>
+<td style="text-align: right;">4.397</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">2nd - 3rd</td>
@@ -2513,12 +2514,12 @@ Table&nbsp;9: Contrast of Carbon by Sex
 <td style="text-align: right;">Male</td>
 <td style="text-align: right;">0.000</td>
 <td style="text-align: center;">0.003</td>
-<td style="text-align: center;">-0.045</td>
+<td style="text-align: center;">-0.080</td>
 <td style="text-align: center;">&gt;0.999</td>
 <td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">-0.014</td>
-<td style="text-align: right;">-0.876</td>
-<td style="text-align: right;">0.855</td>
+<td style="text-align: right;">-0.025</td>
+<td style="text-align: right;">-0.874</td>
+<td style="text-align: right;">0.832</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">2nd - 4th</td>
@@ -2526,12 +2527,12 @@ Table&nbsp;9: Contrast of Carbon by Sex
 <td style="text-align: right;">Male</td>
 <td style="text-align: right;">0.001</td>
 <td style="text-align: center;">0.003</td>
-<td style="text-align: center;">0.442</td>
-<td style="text-align: center;">0.971</td>
+<td style="text-align: center;">0.410</td>
+<td style="text-align: center;">0.976</td>
 <td style="text-align: center;">&gt;0.999</td>
-<td style="text-align: right;">0.127</td>
-<td style="text-align: right;">-0.656</td>
-<td style="text-align: right;">0.916</td>
+<td style="text-align: right;">0.116</td>
+<td style="text-align: right;">-0.653</td>
+<td style="text-align: right;">0.891</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">3rd - 4th</td>
@@ -2539,12 +2540,12 @@ Table&nbsp;9: Contrast of Carbon by Sex
 <td style="text-align: right;">Male</td>
 <td style="text-align: right;">0.001</td>
 <td style="text-align: center;">0.003</td>
-<td style="text-align: center;">0.428</td>
+<td style="text-align: center;">0.429</td>
 <td style="text-align: center;">0.973</td>
 <td style="text-align: center;">&gt;0.999</td>
 <td style="text-align: right;">0.141</td>
-<td style="text-align: right;">-0.757</td>
-<td style="text-align: right;">1.048</td>
+<td style="text-align: right;">-0.753</td>
+<td style="text-align: right;">1.043</td>
 </tr>
 </tbody>
 </table>
@@ -2623,34 +2624,34 @@ Table&nbsp;10: Age at Death Trends
 <td style="text-align: center;">Other</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: right;">&lt;0.001</td>
-<td style="text-align: right;">1.227</td>
-<td style="text-align: center;">0.23</td>
-<td style="text-align: center;">0.23</td>
-<td style="text-align: center;">0.054</td>
-<td style="text-align: center;">-0.036</td>
-<td style="text-align: right;">0.145</td>
+<td style="text-align: right;">1.275</td>
+<td style="text-align: center;">0.213</td>
+<td style="text-align: center;">0.213</td>
+<td style="text-align: center;">0.056</td>
+<td style="text-align: center;">-0.034</td>
+<td style="text-align: right;">0.147</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Famine</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: right;">&lt;0.001</td>
-<td style="text-align: right;">-2.271</td>
-<td style="text-align: center;">0.031</td>
-<td style="text-align: center;">0.047</td>
-<td style="text-align: center;">-0.099</td>
-<td style="text-align: center;">-0.188</td>
-<td style="text-align: right;">-0.010</td>
+<td style="text-align: right;">-2.299</td>
+<td style="text-align: center;">0.029</td>
+<td style="text-align: center;">0.044</td>
+<td style="text-align: center;">-0.100</td>
+<td style="text-align: center;">-0.189</td>
+<td style="text-align: right;">-0.011</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Plague</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: right;">&lt;0.001</td>
-<td style="text-align: right;">4.209</td>
+<td style="text-align: right;">4.119</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: center;">&lt;0.001</td>
-<td style="text-align: center;">0.045</td>
-<td style="text-align: center;">0.023</td>
-<td style="text-align: right;">0.067</td>
+<td style="text-align: center;">0.044</td>
+<td style="text-align: center;">0.022</td>
+<td style="text-align: right;">0.066</td>
 </tr>
 </tbody>
 </table>
@@ -2726,38 +2727,38 @@ Table&nbsp;11: Contrast of Cribra Orbitalia
 <tr class="odd">
 <td style="text-align: center;">Absent - Present</td>
 <td style="text-align: center;">Other</td>
-<td style="text-align: right;">0.070</td>
+<td style="text-align: right;">0.071</td>
 <td style="text-align: right;">0.014</td>
-<td style="text-align: center;">4.989</td>
+<td style="text-align: center;">5.065</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: center;">&lt;0.001</td>
-<td style="text-align: center;">7.228</td>
-<td style="text-align: right;">4.199</td>
-<td style="text-align: right;">10.345</td>
+<td style="text-align: center;">7.345</td>
+<td style="text-align: right;">4.312</td>
+<td style="text-align: right;">10.467</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Absent - Present</td>
 <td style="text-align: center;">Famine</td>
-<td style="text-align: right;">-0.075</td>
+<td style="text-align: right;">-0.077</td>
 <td style="text-align: right;">0.014</td>
-<td style="text-align: center;">-5.466</td>
+<td style="text-align: center;">-5.585</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: center;">&lt;0.001</td>
-<td style="text-align: center;">-7.263</td>
-<td style="text-align: right;">-9.847</td>
-<td style="text-align: right;">-4.606</td>
+<td style="text-align: center;">-7.416</td>
+<td style="text-align: right;">-9.996</td>
+<td style="text-align: right;">-4.762</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Absent - Present</td>
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">0.006</td>
 <td style="text-align: right;">0.003</td>
-<td style="text-align: center;">1.780</td>
-<td style="text-align: center;">0.086</td>
-<td style="text-align: center;">0.086</td>
-<td style="text-align: center;">0.564</td>
-<td style="text-align: right;">-0.085</td>
-<td style="text-align: right;">1.216</td>
+<td style="text-align: center;">1.932</td>
+<td style="text-align: center;">0.064</td>
+<td style="text-align: center;">0.064</td>
+<td style="text-align: center;">0.620</td>
+<td style="text-align: right;">-0.037</td>
+<td style="text-align: right;">1.282</td>
 </tr>
 </tbody>
 </table>
@@ -2833,38 +2834,38 @@ Table&nbsp;12: Contrast of Linear Enamel Hypoplasia
 <tr class="odd">
 <td style="text-align: center;">Absent - Present</td>
 <td style="text-align: center;">Other</td>
-<td style="text-align: right;">0.003</td>
+<td style="text-align: right;">0.001</td>
 <td style="text-align: right;">0.014</td>
-<td style="text-align: center;">0.220</td>
-<td style="text-align: center;">0.827</td>
-<td style="text-align: center;">0.827</td>
-<td style="text-align: center;">0.312</td>
-<td style="text-align: right;">-2.547</td>
-<td style="text-align: right;">3.254</td>
+<td style="text-align: center;">0.096</td>
+<td style="text-align: center;">0.924</td>
+<td style="text-align: center;">0.924</td>
+<td style="text-align: center;">0.136</td>
+<td style="text-align: right;">-2.716</td>
+<td style="text-align: right;">3.071</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Absent - Present</td>
 <td style="text-align: center;">Famine</td>
-<td style="text-align: right;">0.015</td>
+<td style="text-align: right;">0.017</td>
 <td style="text-align: right;">0.014</td>
-<td style="text-align: center;">1.055</td>
-<td style="text-align: center;">0.3</td>
-<td style="text-align: center;">0.45</td>
-<td style="text-align: center;">1.478</td>
-<td style="text-align: right;">-1.371</td>
-<td style="text-align: right;">4.408</td>
+<td style="text-align: center;">1.198</td>
+<td style="text-align: center;">0.241</td>
+<td style="text-align: center;">0.362</td>
+<td style="text-align: center;">1.677</td>
+<td style="text-align: right;">-1.174</td>
+<td style="text-align: right;">4.610</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Absent - Present</td>
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">-0.018</td>
 <td style="text-align: right;">0.004</td>
-<td style="text-align: center;">-4.628</td>
+<td style="text-align: center;">-4.638</td>
 <td style="text-align: center;">&lt;0.001</td>
 <td style="text-align: center;">&lt;0.001</td>
-<td style="text-align: center;">-1.762</td>
-<td style="text-align: right;">-2.532</td>
-<td style="text-align: right;">-0.986</td>
+<td style="text-align: center;">-1.782</td>
+<td style="text-align: right;">-2.560</td>
+<td style="text-align: right;">-0.999</td>
 </tr>
 </tbody>
 </table>
@@ -2940,38 +2941,38 @@ Table&nbsp;13: Contrast of Short Femur
 <tr class="odd">
 <td style="text-align: center;">Absent - Present</td>
 <td style="text-align: center;">Other</td>
-<td style="text-align: right;">-0.058</td>
+<td style="text-align: right;">-0.056</td>
 <td style="text-align: right;">0.021</td>
-<td style="text-align: center;">-2.743</td>
-<td style="text-align: center;">0.011</td>
-<td style="text-align: center;">0.016</td>
-<td style="text-align: center;">-5.627</td>
-<td style="text-align: right;">-9.622</td>
-<td style="text-align: right;">-1.455</td>
+<td style="text-align: center;">-2.668</td>
+<td style="text-align: center;">0.013</td>
+<td style="text-align: center;">0.019</td>
+<td style="text-align: center;">-5.482</td>
+<td style="text-align: right;">-9.485</td>
+<td style="text-align: right;">-1.301</td>
 </tr>
 <tr class="even">
 <td style="text-align: center;">Absent - Present</td>
 <td style="text-align: center;">Famine</td>
-<td style="text-align: right;">0.064</td>
+<td style="text-align: right;">0.062</td>
 <td style="text-align: right;">0.021</td>
-<td style="text-align: center;">3.083</td>
-<td style="text-align: center;">0.005</td>
-<td style="text-align: center;">0.014</td>
-<td style="text-align: center;">6.615</td>
-<td style="text-align: right;">2.173</td>
-<td style="text-align: right;">11.250</td>
+<td style="text-align: center;">3.002</td>
+<td style="text-align: center;">0.006</td>
+<td style="text-align: center;">0.017</td>
+<td style="text-align: center;">6.439</td>
+<td style="text-align: right;">2.002</td>
+<td style="text-align: right;">11.069</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;">Absent - Present</td>
 <td style="text-align: center;">Plague</td>
 <td style="text-align: right;">-0.006</td>
 <td style="text-align: right;">0.005</td>
-<td style="text-align: center;">-1.318</td>
-<td style="text-align: center;">0.198</td>
-<td style="text-align: center;">0.198</td>
-<td style="text-align: center;">-0.612</td>
-<td style="text-align: right;">-1.556</td>
-<td style="text-align: right;">0.341</td>
+<td style="text-align: center;">-1.283</td>
+<td style="text-align: center;">0.210</td>
+<td style="text-align: center;">0.210</td>
+<td style="text-align: center;">-0.601</td>
+<td style="text-align: right;">-1.552</td>
+<td style="text-align: right;">0.360</td>
 </tr>
 </tbody>
 </table>
@@ -3024,21 +3025,21 @@ Truth
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Other</td>
-<td style="text-align: right;">2965</td>
-<td style="text-align: right;">1420</td>
+<td style="text-align: right;">2970</td>
+<td style="text-align: right;">1419</td>
 <td style="text-align: right;">56</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Famine</td>
-<td style="text-align: right;">322</td>
-<td style="text-align: right;">584</td>
-<td style="text-align: right;">44</td>
+<td style="text-align: right;">314</td>
+<td style="text-align: right;">585</td>
+<td style="text-align: right;">45</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Plague</td>
-<td style="text-align: right;">8</td>
+<td style="text-align: right;">11</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
 </tr>
 </tbody>
 </table>
@@ -3096,45 +3097,45 @@ Table&nbsp;15: Class Statistics
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Class: Other</td>
-<td style="text-align: right;">0.900</td>
-<td style="text-align: right;">0.300</td>
+<td style="text-align: right;">0.901</td>
+<td style="text-align: right;">0.301</td>
 <td style="text-align: right;">0.668</td>
-<td style="text-align: right;">0.658</td>
+<td style="text-align: right;">0.661</td>
 <td style="text-align: right;">0.668</td>
-<td style="text-align: right;">0.900</td>
+<td style="text-align: right;">0.901</td>
 <td style="text-align: right;">0.767</td>
 <td style="text-align: right;">0.610</td>
 <td style="text-align: right;">0.549</td>
 <td style="text-align: right;">0.822</td>
-<td style="text-align: right;">0.600</td>
+<td style="text-align: right;">0.601</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Class: Famine</td>
-<td style="text-align: right;">0.291</td>
-<td style="text-align: right;">0.892</td>
-<td style="text-align: right;">0.615</td>
-<td style="text-align: right;">0.681</td>
-<td style="text-align: right;">0.615</td>
-<td style="text-align: right;">0.291</td>
-<td style="text-align: right;">0.395</td>
+<td style="text-align: right;">0.292</td>
+<td style="text-align: right;">0.894</td>
+<td style="text-align: right;">0.620</td>
+<td style="text-align: right;">0.682</td>
+<td style="text-align: right;">0.620</td>
+<td style="text-align: right;">0.292</td>
+<td style="text-align: right;">0.397</td>
 <td style="text-align: right;">0.371</td>
 <td style="text-align: right;">0.108</td>
-<td style="text-align: right;">0.176</td>
-<td style="text-align: right;">0.592</td>
+<td style="text-align: right;">0.175</td>
+<td style="text-align: right;">0.593</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Class: Plague</td>
-<td style="text-align: right;">0.048</td>
+<td style="text-align: right;">0.038</td>
 <td style="text-align: right;">0.998</td>
-<td style="text-align: right;">0.357</td>
+<td style="text-align: right;">0.250</td>
 <td style="text-align: right;">0.981</td>
-<td style="text-align: right;">0.357</td>
-<td style="text-align: right;">0.048</td>
-<td style="text-align: right;">0.084</td>
+<td style="text-align: right;">0.250</td>
+<td style="text-align: right;">0.038</td>
+<td style="text-align: right;">0.066</td>
 <td style="text-align: right;">0.019</td>
 <td style="text-align: right;">0.001</td>
 <td style="text-align: right;">0.003</td>
-<td style="text-align: right;">0.523</td>
+<td style="text-align: right;">0.518</td>
 </tr>
 </tbody>
 </table>
@@ -3147,7 +3148,7 @@ Table&nbsp;15: Class Statistics
 <p>A few things to note:</p>
 <ul>
 <li>The model is poor at correctly predicting a death from the plague when that’s the truth (5.7%).</li>
-<li>The model is also poor at correctly predicting a death from famine when that’s the truth (29/2%).</li>
+<li>The model is also poor at correctly predicting a death from famine when that’s the truth (29.2%).</li>
 <li>The model does well at correctly predicting other when that’s the truth (90.0%), though struggles to tell when it’s not in the other category (30.0%).</li>
 <li>All three classes have a similar balanced accuracy between 50-60%.</li>
 </ul>
@@ -3223,6 +3224,22 @@ Figure&nbsp;13: Model ROC Curve
 <p>“…females who died of famine were more likely to have… higher <span class="math inline">\(δ^{15}N\)</span>.”</p>
 </blockquote>
 <p>I can’t be certain that the authors observed the same non-linear pattern as I did (<a href="#fig-emtrend_nitrogen" class="quarto-xref">Figure&nbsp;5</a>; <a href="#fig-emtrend_nitrogen_sex" class="quarto-xref">Figure&nbsp;7</a>), though if they did, I think pointing that out with a little more detail would be a more truthful analysis of the effect of nitrogen on the model.</p>
+<p>For the plague model, once again, the direction of the coefficient for sex is reversed. The authors note that women are less likely to die of the plague, whereas in our model women were discernibly <em>more</em> likely to die of the plague (<a href="#tbl-emm_sex" class="quarto-xref">Table&nbsp;5</a>).</p>
+<p>For the effect of carbon in the plague model, the authors say:</p>
+<blockquote class="blockquote">
+<p>“… individuals who died of plague were… less likely to have <span class="math inline">\(δ^{13}C\)</span> in the second and third quartiles as opposed to the first quartile, higher fourth quartile <span class="math inline">\(δ^{13}C\)</span> values…”</p>
+</blockquote>
+<p>This implies that the direction switches for the fourth quantile versus the second and third quantiles, which is not the case in our model, where the direction stays the same (<a href="#tbl-emm_carbon" class="quarto-xref">Table&nbsp;7</a>).</p>
+<p>A small difference is that the authors note a significant difference in fourth quartile vs.&nbsp;1st quartile carbon in females who died of the plague, which we don’t see a discernible difference in our model (<a href="#tbl-emm_carbon_sex" class="quarto-xref">Table&nbsp;9</a>). They note a similar significant difference between men and women in nitrogen levels for those who died of the plague, which is not a discernible difference we notice in our model (<a href="#tbl-emt_nitrogen_sex" class="quarto-xref">Table&nbsp;8</a>).</p>
+<p>Surprisingly, the authors don’t mention anything about the model’s ability to predict and discriminate between classes. I don’t know if their results were very similar to mine, but we’re left to speculate about the reasons why these are left out. It could be true that displaying that the accuracy is in-fact lower than the no-information-rate would do a lot to invalidate some of the claims they make later in the discussion.</p>
+</section>
+<section id="discussion" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="discussion"><span class="header-section-number">3.2</span> Discussion</h2>
+<p>The first sentence in the discussion reads:</p>
+<blockquote class="blockquote">
+<p>“The profiles of individuals who died of famine, plague of 1361, and other causes of death are very different.”</p>
+</blockquote>
+<p>I think this bold statement is directly related to the authors not showing any prediction results from the model. If their statement is true, then you’d expect the model to be able to more easily discriminate between the classes, which simply isn’t true, at least in the case of our standard multinomial model. Earlier in the article, the authors mention using the specific version of multinomial regression because, partly, its ability to detect statistical significance. While I don’t necessarily disagree with their findings of statistical significance, I do really wish those findings were put in context with the magnitude of the observed effects. Take a look at almost all of the plots I displayed earlier, and you will see almost entirely miniscule or neglible effects, which could be part of the reason the model struggles so much in predictions. It remains my conclusion that while the effects <em>are</em> discernibly there, if they are so small that a model combining all of them struggles to tell each data point apart so much, as a researcher it behooves you to at least mention that.</p>
 </section>
 </section>
 <section id="acknowledgement" class="level1" data-number="4">
@@ -3241,6 +3258,7 @@ Figure&nbsp;13: Model ROC Curve
 <li><em>GGally</em> for <em>ggpairs()</em> plot <span class="citation" data-cites="GGally">(<a href="#ref-GGally" role="doc-biblioref">Schloerke et al. 2025</a>)</span></li>
 <li><em>ggthemes</em> for <em>theme_clean()</em> <span class="citation" data-cites="ggthemes">(<a href="#ref-ggthemes" role="doc-biblioref">Arnold 2024</a>)</span></li>
 <li><em>patchwork</em> for combined plots <span class="citation" data-cites="patchwork">(<a href="#ref-patchwork" role="doc-biblioref">Pedersen 2025</a>)</span></li>
+<li><em>nnet</em> for multinomial model fitting <span class="citation" data-cites="nnet">(<a href="#ref-nnet" role="doc-biblioref">Venables and Ripley 2002</a>)</span></li>
 <li><em>car</em> for the ANOVA test <span class="citation" data-cites="car">(<a href="#ref-car" role="doc-biblioref">Fox and Weisberg 2019</a>)</span></li>
 <li><em>performance</em> for model fit statistics <span class="citation" data-cites="performance">(<a href="#ref-performance" role="doc-biblioref">Lüdecke et al. 2021</a>)</span></li>
 <li><em>emmeans</em> for estimated marginal means and trends <span class="citation" data-cites="emmeans">(<a href="#ref-emmeans" role="doc-biblioref">Lenth 2025</a>)</span></li>
@@ -3279,6 +3297,9 @@ Robin, Xavier, Natacha Turck, Alexandre Hainard, et al. 2011. <span>“pROC: An 
 </div>
 <div id="ref-GGally" class="csl-entry" role="listitem">
 Schloerke, Barret, Di Cook, Joseph Larmarange, et al. 2025. <em>GGally: Extension to ’Ggplot2’</em>. <a href="https://CRAN.R-project.org/package=GGally">https://CRAN.R-project.org/package=GGally</a>.
+</div>
+<div id="ref-nnet" class="csl-entry" role="listitem">
+Venables, W. N., and B. D. Ripley. 2002. <em>Modern Applied Statistics with s</em>. Fourth. Springer. <a href="https://www.stats.ox.ac.uk/pub/MASS4/">https://www.stats.ox.ac.uk/pub/MASS4/</a>.
 </div>
 <div id="ref-ggplot2" class="csl-entry" role="listitem">
 Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. Springer-Verlag New York. <a href="https://ggplot2.tidyverse.org">https://ggplot2.tidyverse.org</a>.
