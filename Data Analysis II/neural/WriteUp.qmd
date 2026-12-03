@@ -1,0 +1,675 @@
+---
+title: Neural Networks Article           # Title of the document
+
+# Bibliography Details
+bibliography: bib.bib
+bibliographystyle: apa
+
+filters:
+  - diagram
+
+execute:
+  warning: false
+  message: false
+
+format:
+  html:
+    number-sections: TRUE
+    code-fold: TRUE
+    code-line-numbers: TRUE
+    cap-location: top
+  pdf:
+    fig-pos: "H"
+    documentclass: article
+    number-sections: TRUE
+    reference-section-title: "References"
+    code-fold: TRUE
+    code-line-numbers: TRUE
+    cap-location: top
+    keep-tex: true
+    include-in-header:
+      - text: |
+          \usepackage{amsmath}
+          \usepackage[dvipsnames]{xcolor}
+          \usepackage[shortlabels]{enumitem}
+          \usepackage{parskip}
+          \usepackage{hyperref}
+          \usepackage{geometry}
+          \usepackage{bm}
+          \usepackage{float}
+          \let\origfigure\figure
+          \let\endorigfigure\endfigure
+          \renewenvironment{figure}[1][2]{%
+            \expandafter\origfigure\expandafter[H]
+          }{%
+            \endorigfigure
+          }
+    geometry:
+      - top=0.75in
+      - left=0.75in
+      - bottom=0.75in
+      - right=0.75in
+format-links: [pdf]
+---
+```{r}
+#| label: load-packages
+#| include: false
+library(tidyverse)
+library(ggthemes)
+library(ggplot2)
+library(patchwork)
+library(emmeans)
+library(car)
+library(performance)
+library(stats)
+library(knitr)
+library(GGally)
+library(caret)
+library(pROC)
+library(missForest)
+library(nnet)
+library(ggmosaic)
+library(yardstick)
+library(kableExtra)
+library(pdftools)
+reticulate::use_virtualenv("r-keras", required = TRUE)
+library(keras3)
+library(tidymodels)
+library(tensorflow)
+library(NeuralNetTools)
+py_require()
+```
+```{r}
+#| echo: false
+
+default_chunk_hook  <- knitr::knit_hooks$get("chunk")
+
+latex_font_size <- c("Huge", "huge", "LARGE", "Large", 
+                     "large", "normalsize", "small", 
+                     "footnotesize", "scriptsize", "tiny")
+
+knitr::knit_hooks$set(chunk = function(x, options) {
+  x <- default_chunk_hook(x, options)
+  if(options$size %in% latex_font_size) {
+    paste0("\n \\", options$size, "\n\n", 
+      x, 
+      "\n\n \\normalsize"
+    )
+  } else {
+    x
+  }
+})
+
+```
+
+
+# Background
+
+![Source: Jose-Luis Olivares/MIT](painting.jpg){width=80%}
+
+## Neural Network Models
+
+Neural networks are predictive algorithms that use multiple layers of overlapping computations to transform input data into an output(s). The models can be highly complex and perhaps better at capturing trends and patterns than any other comparable prediction model, with the added cost of intensive computation and a black box effect. The power these types of models can achieve is shown by the capabilities of current LLMs like ChatGPT and Claude, which are, at their core, built on neural networks. 
+
+For each data point, the architecture of the neural network model (binary) can be viewed as such: 
+
+```{tikz}
+%| label: fig-network_diagram
+%| fig-cap: "Neural Network Architecture"
+%| echo: false
+
+\begin{tikzpicture}[scale=0.5]
+% Define styles for neatness
+\tikzset{
+  neuron/.style={circle, draw=black, minimum size=1cm, inner sep=0pt},
+  input/.style={neuron, fill=gray!20},
+  hidden/.style={neuron, fill=blue!20},
+  output/.style={neuron, fill=red!20},
+  dots/.style={inner sep=2pt, font=\large}
+}
+\useasboundingbox (-7,-5) rectangle (10,7.5);
+% INPUT LAYER:
+\node[input] (x0) at (-5, 6) {bias};
+\node[input] (x1) at (-5, 4) {$x_1$};
+\node[input] (x2) at (-5, 2) {$x_2$};
+\node[input] (x3) at (-5, 0) {$x_3$};
+\node[input] (x4) at (-5, -2) {$x_4$};
+\node[input] (x5) at (-5, -4) {$x_5$};
+\node[left=0.7cm, font=\bfseries, rotate=90] at (x1) {Input Layer};
+% HIDDEN LAYER 1:
+\node[input] (h10) at (-1, 5) {bias};
+\node[input] (h11) at (-1, 3) {$h^{(1)}_1$};
+\node[input] (h12) at (-1, 1) {$h^{(1)}_2$};
+\node[input] (h13) at (-1, -1) {$\vdots$};
+\node[input] (h14) at (-1, -3) {$h^{(1)}_{n_1}$};
+\node[above=.9cm, right=-0.75cm, font=\bfseries] at (h10) {Hidden Layer(s)};
+% Connect Input to Hidden 1
+\foreach \i in {0,...,5} {
+  \foreach \j in {1,...,4} {
+    \draw[->, thin, gray] (x\i) -- (h1\j);
+  }
+}
+\node[right=1cm, below=0.2cm, font=\bfseries\Large] at (h12) {$\cdots$};
+
+% HIDDEN LAYER k:
+\node[input] (h20) at (3, 5) {bias};
+\node[input] (h21) at (3, 3) {$h^{(k)}_1$};
+\node[input] (h22) at (3, 1) {$h^{(k)}_2$};
+\node[input] (h23) at (3, -1) {$\vdots$};
+\node[input] (h24) at (3, -3) {$h^{(k)}_{n_2}$};
+% Connect Input to Hidden 1
+\foreach \i in {0,...,4} {
+  \foreach \j in {1,...,4} {
+    \draw[->, thin, gray] (h1\i) -- (h2\j);
+  }
+}
+% Output LAYER:
+\node[input] (out) at (7, 0) {\tiny$P(Y=1)$};
+\foreach \i in {0,...,4} {
+  \draw[->, thin, gray] (h2\i) -- (out);
+}
+\node[above=1cm, font=\bfseries] at (out) {Output};
+
+\end{tikzpicture}
+```
+
+Where:
+
+- The **Input Layer** is just the vector of all the predictor variables for that data point. 
+- The **Hidden Layer(s)** are the extra computation added for capturing more complex patterns. The choice of how many layers is key to the success of the model. 
+- The **bias** is a constant added at each step to nudge the output of each layer. This is repeatedly tuned across building the model. 
+- The **h**'s are the nodes that each take information from all the $x$'s or nodes feeding into it, eventually combining that information and transforming it with a non-linear function. The number of nodes per layer is a choice we can control.
+- The **Output** is the vector of final predicted probabilities of each data point belonging to the specified category. The outputs from the previous layer must be transformed into probabilities first. 
+
+### Activation Functions
+
+Activation functions are applied to the inputs at each nodes to give a correctly formatted output. What's fed into the functions are just linear combinations of the outputs, weights, and the added bias of each of the other nodes feeding into that node. 
+
+![Source: AI Wiki](activations.jpg){width=80%}
+
+The choice of function is a parameter that is modified to obtain better accuracy. 
+
+### Output Functions
+
+Depending on the type of classification, i.e. binary or multinomial, the overall output of the model has to be transformed to fit the prediction we're looking for. 
+
+For a binary prediction model, the usual choice is the sigmoid function, pictured above. This takes in any real number and outputs a number between 0 and 1, so as the inputs approach $-\infty$, the output approaches 0, and as the inputs approach $+\infty$, the outputs approach 1. 
+
+For a nominal prediction model, the sigmoid function can be adapted to the Softmax function:
+
+\begin{align*}
+f(\eta_i) &= \frac{e^{\eta_i}}{\sum_{j}e^{\eta_j}}
+\end{align*}
+
+where $f(\eta_i)$ is the predicted probability of $x_i$ belonging to group $i$ out of all $j$ groups. 
+
+And for a regression model, the output doesn't need to be transformed at all since regression assumes the output can take values from $(-\infty, +\infty)$. 
+
+### Iterative Training \& Loss Functions
+
+Neural networks function like many other numerical models that use optimization functions to find solutions to equations, find mininimums, or find the best fit. Like the numerical models, a neural network starts with an initial guess and slowly adjusts its parameters until the predictions eventually stop getting much better. 
+
+The **Loss Function** is the function that tells the model how wrong its predictions are. The most common choice for binary prediction models is **Cross-Entropy Loss** function:
+
+\begin{align*}
+\text{Loss} &= -\frac{1}{n}\sum_{i=1}^{n}(I(y_i=1)\text{log}(\mu_i) + I(y_i\neq 1)\text{log}(1-\mu_i))
+\end{align*}
+
+For nominal prediction models this adapted to the loss for each class:
+
+\begin{align*}
+\text{Loss} &= -\frac{1}{n}\sum_{i=1}^{n}\sum_{j=1}^{g}I(y_{ij} = j)\text{log}(\mu_{ij})
+\end{align*}
+
+Where $\mu{i}$ and $\mu_{ij}$ are the predicted probabilities of each data point belonging to different groups. 
+
+### Connection To Other Models
+
+Neural networks share many characteristics with linear and generalized linear models. For example:
+
+A neural network with no hidden layers, a linear activation function, and no transformation of the output is the same as a standard linear regression. 
+
+![Source: Applied Linear Statistical Models (5th Edition)](linear_comp.png){width=100%}
+
+The weights and bias are equivalent to the $\beta$'s and the intercept $\beta_0$. 
+
+For other forms of generalized linear model, the only thing that changes is how the output is transformed. 
+
+## The Study
+
+For a more detailed explanation of the study, see my [multinomial regression article](../multinomial/WriteUp.qmd). In short, this study by Godde et al. use data from medieval skeletal remains to predict whether the person died from famine, the plague, or another cause.
+
+![Title. Source: Nature](title.png){width=80%}
+
+## Goal of Statistical Analysis
+
+In the article, they use a standard neural-network based multinomial regression model for their predictions. This makes sense in their case as they were focused on statistical interpretation of each of the factors, but I found that this caused their cross-validation accuracy to be quite poor. For the purposes of this article, I will be attempting to convert their model into a more complex neural network to see if I can improve the accuracy of their model. 
+
+## Data Cleaning
+
+Most of the cleaning is decoding variables and specifying factors:
+
+```{r}
+
+#dat <- read_csv('Data Analysis II/multinomial/deaths.csv')
+dat <- read_csv('deaths.csv')
+
+dat <- dat[, 3:10] |>
+  mutate(death_cause = case_when(death_cause == 0 ~ "Other", 
+                                 death_cause == 1 ~ "Famine", 
+                                 death_cause == 2 ~ "Plague"), 
+         sex = case_when(sex == "MALE" ~ "Male", 
+                         sex == "FEMALE" ~ "Female"), 
+         CO = ifelse(CO == 0, "Absent", "Present"), 
+         LEH = ifelse(LEH == 0, "Absent", "Present"), 
+         short_femur = ifelse(short_femur == 0, "Absent", "Present"))
+
+dat$carbon_quart <- factor(dat$carbon_quart, 
+                          levels = c("firstquartile", "secondquartile", "thirdquartile", "fourthquartile"), 
+                          labels = c("1st", "2nd", "3rd", "4th"))
+
+dat$death_cause <- factor(dat$death_cause, levels = c("Other", "Famine", "Plague"))
+
+dat$sex <- as.factor(dat$sex)
+
+dat$CO <- factor(dat$CO, levels = c("Absent", "Present"))
+dat$LEH <- factor(dat$LEH, levels = c("Absent", "Present"))
+dat$short_femur <- factor(dat$short_femur, levels = c("Absent", "Present"))
+
+dat$nitrogen <- as.vector(scale(dat$nitrogen))
+
+```
+
+## Data Imputation
+
+For more comments on this imputation, see the [multinomial article](../multinomial/WriteUp.qmd). 
+
+```{r}
+
+dat <- missForest(as.data.frame(dat))
+dat <- dat$ximp
+
+```
+
+
+## Data Summary
+
+```{r}
+#| echo: false
+#| label: fig-sum
+#| fig-cap: "Pairwise Summaries"
+#| warning: false
+#| message: false
+#| fig-width: 10
+#| fig-height: 8
+
+upper <- list(
+  continuous = wrap("points", alpha = 0.3, size = 0.5),
+  discrete = wrap("colbar", size = 0), combo = "box_no_facet",
+  na = "na", 
+  combo = wrap("dot",alpha = 0.3, size = 0.5)
+)
+lower <- list(
+  continuous = "cor",
+  discrete = wrap("colbar", size = 0), combo = "box_no_facet",
+  na = "na", 
+  combo = wrap("dot",alpha = 0.3, size = 0.5)
+)
+
+ggpairs(data = dat, upper = upper, lower = lower, 
+        columnLabels = c("Death Cause", "Sex", "Death Age", "CO", "LEH", "Short Femur", "Nitrogen", "Carbon Quartile")) + 
+  theme_clean() + 
+  theme(strip.text = element_text(size = 8), 
+        axis.text.x = element_text(size = 7))
+
+
+```
+
+
+Overall, while class differences seem somewhat noticeable, they are very faint. We'll see if the neural network is able to parse those small differences well. 
+
+## Neural Network Results
+
+### Recall Multinomial Results
+
+Let's remind ourselves of our results from the multinomial model. Here's the cross validation table:
+
+```{r}
+#| echo: false
+#| label: tbl-multinomial_cm
+#| tbl-cap: "Multinomial Model Confusion Matrix"
+
+#cm_table <- readRDS("Data Analysis II/neural/multinomial_cm.rds")
+cm_table <- readRDS("multinomial_cm.rds")
+
+cm_table |>
+  as.data.frame.matrix() |>
+  tibble::rownames_to_column("Prediction") |>
+  kable(booktabs = TRUE) |>
+  add_header_above(c(" " = 1, "Truth" = ncol(cm_table)))
+
+```
+
+::: {#multinomial_acc}
+That model had an overall accuracy of 65.75\%. 
+:::
+
+And had by class statistics of:
+
+```{r}
+#| label: tbl-multinomial_class
+#| echo: false
+
+
+stats <- readRDS("multinomial_class.RDS")
+
+knitr::kable(stats$byClass, digits = 3, label = "multinomial_class", caption = "Multinomial Model Class Statistics", include.rownames = T)
+```
+
+Now to the new neural network models.
+
+### 1 Hidden Layer
+
+For each neural network model, I used the *keras3* package framework. Like the other prediction models I've analyzed, I'll be evaluating the model on its accuracy across 10-fold cross-validation
+
+My first attempt was a model with one hidden layer with 10 nodes. 
+
+The structure of the one layer model follows as such:
+
+```{r}
+#| eval: false
+
+set.seed(13)
+
+k <- 10
+folds <- sample(rep(1:k, length.out = nrow(dat)))
+
+predicted_class <- factor(rep(NA, nrow(dat)), levels = levels(dat$death_cause))
+predictions <- matrix(NA, ncol = 3, nrow = nrow(dat))
+
+for (i in 1:k) {
+  clear_session()   # fresh model and optimizer each fold
+
+  train <- dat[folds != i, ]
+  test  <- dat[folds == i, ]
+
+  # Recipe is fit on the training fold only
+  transform <- recipe(death_cause ~ ., data = train) %>%
+    step_normalize(all_numeric_predictors()) %>%         # mean 0, sd 1
+    step_dummy(all_nominal_predictors(), one_hot = TRUE) %>%
+    prep(training = train)
+
+  X_train <- as.matrix(bake(transform, new_data = train, all_predictors()))
+  X_test  <- as.matrix(bake(transform, new_data = test,  all_predictors()))
+
+  y_train <- to_categorical(as.integer(train$death_cause) - 1L, num_classes = 3)
+
+  mod <- keras_model_sequential(input_shape = ncol(X_train),
+    layers = list(
+      # Hidden Layer: 10 nodes
+      layer_dense(units = 10,
+                  activation = "sigmoid",
+                  kernel_initializer = initializer_random_uniform(minval = -1, maxval = 1),
+                  bias_initializer = initializer_random_uniform(minval = 0, maxval = 1)),
+      # Output Layer: 3 nodes
+      layer_dense(units = 3,
+                  activation = "softmax",
+                  kernel_initializer = initializer_random_uniform(minval = -1, maxval = 1),
+                  bias_initializer = initializer_random_uniform(minval = 0, maxval = 1))))
+
+  mod$compile(optimizer = optimizer_sgd(learning_rate = 0.1),
+              loss = "categorical_crossentropy",
+              metrics = list("accuracy"))
+
+  mod$fit(x = X_train,
+          y = y_train,
+          batch_size = as.integer(nrow(dat)),
+          epochs = 5000L,
+          verbose = 0L)
+  
+  predictions[folds == i,] <- mod$predict(X_test, verbose = 0L)
+  predictions_temp <- mod$predict(X_test, verbose = 0L)
+  predicted_class[folds == i] <- levels(dat$death_cause)[max.col(predictions_temp)]
+}
+
+predicted_class <- factor(predicted_class, levels = levels(dat$death_cause))
+
+saveRDS(predictions, file = "Data Analysis II/neural/one_layer_preds.RDS")
+save_model(mod, "Data Analysis II/neural/one_layer_mod.keras")
+
+```
+
+And, a diagram of the last fold of the model looks like this:
+
+```{r}
+#| echo: false
+#| label: fig-one_layer
+#| fig-cap: "One Hidden Layer Diagram"
+#| warning: false
+#| message: false
+#| fig-width: 18
+#| fig-height: 10
+
+#mod <- load_model("Data Analysis II/neural/one_layer_mod.keras")
+mod1 <- load_model("one_layer_mod.keras")
+
+w  <- get_weights(mod1)
+W1 <- w[[1]]
+b1 <- w[[2]]
+W2 <- w[[3]]
+b2 <- w[[4]]
+
+wts <- c(unlist(lapply(1:10, function(j) c(b1[j], W1[, j]))),   # hidden nodes
+         unlist(lapply(1:3, function(k) c(b2[k], W2[, k]))))
+
+
+plotnet(wts,
+        struct  = c(14, 10, 3),
+        x_names = c("Death Age", "Nitrogen", "Sex = Female", "Sex = Male", "CO = Absent", "CO = Present", "LEH = Absent", "LEH = Present", "Short Femur = Absent", "Short Femur = Present", "1st Carbon Quartile", "2nd Carbon Quartile", "3rd Carbon Quartile", "4th Carbon Quartile"),               
+        y_names = levels(dat$death_cause),
+        pos_col = "steelblue", neg_col = "firebrick")
+
+```
+
+Where red lines indicate positive weights and blue lines indicate negative weights. Also, thicker lines indicate greater magnitudes of the weights. 
+
+The confusion matrix for this model gives us:
+
+
+```{r}
+#| label: tbl-mod1_cm
+#| echo: false
+
+#mod1_results <- readRDS('Data Analysis II/neural/one_layer_preds.RDS')
+mod1_results <- readRDS('one_layer_preds.RDS')
+
+predicted_class <- levels(dat$death_cause)[max.col(mod1_results)]
+predicted_class <- factor(predicted_class, levels = levels(dat$death_cause))
+
+cm <- table(Prediction = predicted_class, Truth = dat$death_cause)
+
+cm |>
+  as.data.frame.matrix() |>
+  tibble::rownames_to_column("Prediction") |>
+  kable(caption = "1 Hidden Layer Model Confusion Matrix") |>
+  add_header_above(c(" " = 1, "Truth" = ncol(cm)))
+
+
+```
+
+::: {#mod1_acc}
+This model had an overall accuracy of 72.97\%. 
+:::
+
+```{r}
+#| label: tbl-mod1_classes
+#| echo: false
+
+
+stats <- caret::confusionMatrix(table(predicted_class, dat$death_cause))
+
+knitr::kable(stats$byClass, digits = 3, label = "mod1_classes", caption = "1 Hidden Layer Model Class Statistics", include.rownames = T)
+```
+
+
+### 2 Hidden Layers
+
+To see if 2 hidden layers would improve model performance, I added an additional hidden layer with 6 nodes to the previous model. The diagram of the last fold goes as such:
+
+```{r}
+#| eval: false
+
+set.seed(13)
+
+k <- 10
+folds <- sample(rep(1:k, length.out = nrow(dat)))
+
+predicted_class <- factor(rep(NA, nrow(dat)), levels = levels(dat$death_cause))
+predictions <- matrix(NA, ncol = 3, nrow = nrow(dat))
+
+for (i in 1:k) {
+  clear_session()   # fresh model and optimizer each fold
+
+  train <- dat[folds != i, ]
+  test  <- dat[folds == i, ]
+
+  # Recipe is fit on the training fold only
+  transform <- recipe(death_cause ~ ., data = train) %>%
+    step_normalize(all_numeric_predictors()) %>%         # mean 0, sd 1
+    step_dummy(all_nominal_predictors(), one_hot = TRUE) %>%
+    prep(training = train)
+
+  X_train <- as.matrix(bake(transform, new_data = train, all_predictors()))
+  X_test  <- as.matrix(bake(transform, new_data = test,  all_predictors()))
+
+  y_train <- to_categorical(as.integer(train$death_cause) - 1L, num_classes = 3)
+
+  mod <- keras_model_sequential(input_shape = ncol(X_train),
+    layers = list(
+      # Hidden Layer: 10 nodes
+      layer_dense(units = 10,
+                  activation = "sigmoid",
+                  kernel_initializer = initializer_random_uniform(minval = -1, maxval = 1),
+                  bias_initializer = initializer_random_uniform(minval = 0, maxval = 1)),
+      # Hidden Layer: 6 nodes
+      layer_dense(units = 6,
+                  activation = "sigmoid",
+                  kernel_initializer = initializer_random_uniform(minval = -1, maxval = 1),
+                  bias_initializer = initializer_random_uniform(minval = 0, maxval = 1)),
+      # Output Layer: 3 nodes
+      layer_dense(units = 3,
+                  activation = "softmax",
+                  kernel_initializer = initializer_random_uniform(minval = -1, maxval = 1),
+                  bias_initializer = initializer_random_uniform(minval = 0, maxval = 1))))
+
+  mod$compile(optimizer = optimizer_sgd(learning_rate = 0.1),
+              loss = "categorical_crossentropy",
+              metrics = list("accuracy"))
+
+  mod$fit(x = X_train,
+          y = y_train,
+          batch_size = as.integer(nrow(dat)),
+          epochs = 5000L,
+          verbose = 0L)
+  
+  predictions[folds == i,] <- mod$predict(X_test, verbose = 0L)
+  predictions_temp <- mod$predict(X_test, verbose = 0L)
+  predicted_class[folds == i] <- levels(dat$death_cause)[max.col(predictions_temp)]
+}
+
+```
+
+And, a diagram of the last fold of the model looks like this:
+
+```{r}
+#| echo: false
+#| label: fig-two_layer
+#| fig-cap: "Two Hidden Layers Diagram"
+#| warning: false
+#| message: false
+#| fig-width: 18
+#| fig-height: 10
+
+#mod2 <- load_model("Data Analysis II/neural/two_layer_mod.keras")
+mod2 <- load_model("two_layer_mod.keras")
+
+w  <- get_weights(mod2)
+W1 <- w[[1]]
+b1 <- w[[2]]
+W2 <- w[[3]]
+b2 <- w[[4]]
+W3 <- w[[5]]
+b3 <- w[[6]]
+
+wts <- c(unlist(lapply(1:10, function(j) c(b1[j], W1[, j]))),
+         unlist(lapply(1:6, function(l) c(b2[l], W2[, l]))),
+         unlist(lapply(1:3, function(k) c(b3[k], W3[, k]))))
+
+
+plotnet(wts,
+        struct  = c(14, 10, 6, 3),
+        x_names = c("Death Age", "Nitrogen", "Sex = Female", "Sex = Male", "CO = Absent", "CO = Present", "LEH = Absent", "LEH = Present", "Short Femur = Absent", "Short Femur = Present", "1st Carbon Quartile", "2nd Carbon Quartile", "3rd Carbon Quartile", "4th Carbon Quartile"),               
+        y_names = levels(dat$death_cause),
+        pos_col = "steelblue", neg_col = "firebrick")
+
+```
+
+We can look at the confusion matrix for this model:
+
+```{r}
+#| label: tbl-mod2_cm
+#| echo: false
+
+#mod2_results <- readRDS('Data Analysis II/neural/two_layer_preds.RDS')
+mod2_results <- readRDS('two_layer_preds.RDS')
+
+predicted_class <- levels(dat$death_cause)[max.col(mod2_results)]
+predicted_class <- factor(predicted_class, levels = levels(dat$death_cause))
+
+cm <- table(Prediction = predicted_class, Truth = dat$death_cause)
+
+cm |>
+  as.data.frame.matrix() |>
+  tibble::rownames_to_column("Prediction") |>
+  kable(caption = "2 Hidden Layers Confusion Matrix") |>
+  add_header_above(c(" " = 1, "Truth" = ncol(cm)))
+
+
+```
+
+::: {#mod2_acc}
+This model had an overall accuracy of 73.88\%. 
+:::
+
+```{r}
+#| label: tbl-mod2_classes
+#| echo: false
+
+
+stats <- caret::confusionMatrix(table(predicted_class, dat$death_cause))
+
+knitr::kable(stats$byClass, digits = 3, label = "mod2_classes", caption = "2 Hidden Layers Model Class Statistics", include.rownames = T)
+```
+
+
+## ROC
+
+## Conclusions
+
+
+# AI Use
+
+All of the guidance given by generative AI for this article can be found in [this conversation](https://claude.ai/share/37007f99-2a10-4f4f-b939-b7124ed477a9). 
+
+# Statistical Packages Used
+
+- *tidyverse* for... everything it's *tidyverse* [@tidyverse]
+- *ggplot2* for plotting [@ggplot2]
+- *GGally* for *ggpairs()* plot [@GGally]
+- *ggthemes* for *theme_clean()* [@ggthemes]
+- *caret* for cross-validation [@caret]
+- *pROC* for ROC curve and AUC analysis [@pROC]
+- *keras3* for Neural Network Model
+- *tidymodels* for neural network Python Environment
+- *tensorflow* for Python implementation
+- *NeuralNetTools* for plot of neural network diagrams

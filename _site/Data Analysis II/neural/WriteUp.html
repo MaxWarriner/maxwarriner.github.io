@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Neural Networks Article – Max Warriner</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-6622afbb6a93371a7f6aaa1c40799739.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="../../site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="../../site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">
+      Max Warriner
+      </li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Max Warriner</a> 
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link"><i class="bi bi-person" role="img">
+</i> 
+ <span class="menu-text">About Me</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../resume.html" class="sidebar-item-text sidebar-link"><i class="bi bi-filetype-pdf" role="img">
+</i> 
+ <span class="menu-text">CV</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false"><i class="bi bi-book" role="img">
+</i> 
+ <span class="menu-text">Coursework</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../transcript.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Transcript</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Biostatistics</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Biostatistics/overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Biostatistics/hypothesis_tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hypothesis Tests</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Data Analysis I</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis I/overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis I/HW1/HW1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis I/HW2/HW2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis I/HW3/HW3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis I/HW4/HW4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 4</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis I/HW5/HW5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 5</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis I/HW6/HW6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 6</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis I/HW7/HW7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 7</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Data Analysis II</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/HW1/HW1WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/HW2/HW2WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/HW3/HW3WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/mixed_effects/WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Linear Mixed Effects Regression Article</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/poisson/WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Poisson Regression Article</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/negative_binomial/WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Negative Binomial Regression Article</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/zero_inflated/WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Zero Inflated Count Regression Article</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/logistic/WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Logistic Regression Article</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/multinomial/WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Multinomial Regression Article</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Geoinformatics</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Geoinformatics/overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Geoinformatics/Practical 1/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Practical 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Geoinformatics/Practical 2/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Practical 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Geoinformatics/Practical 3/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Practical 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Geoinformatics/Practical 4/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Practical 4</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Bioinformatics</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Bioinformatics/overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Bioinformatics/report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gene Locus Report</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">Multivariate Data Analysis</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Multivariate Data Analysis/overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Multivariate Data Analysis/Assignment1/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Assignment 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Multivariate Data Analysis/Assignment2/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Assignment 2</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statement on AI Use</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false"><i class="bi bi-bar-chart" role="img">
+</i> 
+ <span class="menu-text">Research</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../dog_research.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dog Mitochondria (Published)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Taye_Lab/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Socioeconomic Factor Effects on Gut Microbiome Composition of Ethiopian Schoolchildren</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../MATH481_Max_Alta/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dietary Factor Machine Learning on Gut Microbiome/Metabolome Composition of Ethiopian Schoolchildren</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../sleep_study.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Circadian Rhythym Model/Sleep Deprivation Research</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false"><i class="bi bi-briefcase" role="img">
+</i> 
+ <span class="menu-text">Internships</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ionia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Public Health Report on Ionia County, MI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../dsc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Colgate Data Science Collaboratory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../voting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">County Voting Data for Michigan</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#background" id="toc-background" class="nav-link active" data-scroll-target="#background"><span class="header-section-number">1</span> Background</a>
+  <ul class="collapse">
+  <li><a href="#neural-network-models" id="toc-neural-network-models" class="nav-link" data-scroll-target="#neural-network-models"><span class="header-section-number">1.1</span> Neural Network Models</a>
+  <ul class="collapse">
+  <li><a href="#activation-functions" id="toc-activation-functions" class="nav-link" data-scroll-target="#activation-functions"><span class="header-section-number">1.1.1</span> Activation Functions</a></li>
+  <li><a href="#output-functions" id="toc-output-functions" class="nav-link" data-scroll-target="#output-functions"><span class="header-section-number">1.1.2</span> Output Functions</a></li>
+  <li><a href="#iterative-training-loss-functions" id="toc-iterative-training-loss-functions" class="nav-link" data-scroll-target="#iterative-training-loss-functions"><span class="header-section-number">1.1.3</span> Iterative Training &amp; Loss Functions</a></li>
+  <li><a href="#connection-to-other-models" id="toc-connection-to-other-models" class="nav-link" data-scroll-target="#connection-to-other-models"><span class="header-section-number">1.1.4</span> Connection To Other Models</a></li>
+  </ul></li>
+  <li><a href="#the-study" id="toc-the-study" class="nav-link" data-scroll-target="#the-study"><span class="header-section-number">1.2</span> The Study</a></li>
+  <li><a href="#goal-of-statistical-analysis" id="toc-goal-of-statistical-analysis" class="nav-link" data-scroll-target="#goal-of-statistical-analysis"><span class="header-section-number">1.3</span> Goal of Statistical Analysis</a></li>
+  <li><a href="#data-cleaning" id="toc-data-cleaning" class="nav-link" data-scroll-target="#data-cleaning"><span class="header-section-number">1.4</span> Data Cleaning</a></li>
+  <li><a href="#data-imputation" id="toc-data-imputation" class="nav-link" data-scroll-target="#data-imputation"><span class="header-section-number">1.5</span> Data Imputation</a></li>
+  <li><a href="#data-summary" id="toc-data-summary" class="nav-link" data-scroll-target="#data-summary"><span class="header-section-number">1.6</span> Data Summary</a></li>
+  <li><a href="#neural-network-results" id="toc-neural-network-results" class="nav-link" data-scroll-target="#neural-network-results"><span class="header-section-number">1.7</span> Neural Network Results</a>
+  <ul class="collapse">
+  <li><a href="#recall-multinomial-results" id="toc-recall-multinomial-results" class="nav-link" data-scroll-target="#recall-multinomial-results"><span class="header-section-number">1.7.1</span> Recall Multinomial Results</a></li>
+  <li><a href="#hidden-layer" id="toc-hidden-layer" class="nav-link" data-scroll-target="#hidden-layer"><span class="header-section-number">1.7.2</span> 1 Hidden Layer</a></li>
+  <li><a href="#hidden-layers" id="toc-hidden-layers" class="nav-link" data-scroll-target="#hidden-layers"><span class="header-section-number">1.7.3</span> 2 Hidden Layers</a></li>
+  </ul></li>
+  <li><a href="#roc" id="toc-roc" class="nav-link" data-scroll-target="#roc"><span class="header-section-number">1.8</span> ROC</a></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions"><span class="header-section-number">1.9</span> Conclusions</a></li>
+  </ul></li>
+  <li><a href="#ai-use" id="toc-ai-use" class="nav-link" data-scroll-target="#ai-use"><span class="header-section-number">2</span> AI Use</a></li>
+  <li><a href="#statistical-packages-used" id="toc-statistical-packages-used" class="nav-link" data-scroll-target="#statistical-packages-used"><span class="header-section-number">3</span> Statistical Packages Used</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="WriteUp.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Neural Networks Article</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p></p>
+<p></p>
+<section id="background" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Background</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Source: Jose-Luis Olivares/MIT</figcaption>
+<p><img src="painting.jpg" class="img-fluid figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+<section id="neural-network-models" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="neural-network-models"><span class="header-section-number">1.1</span> Neural Network Models</h2>
+<p>Neural networks are predictive algorithms that use multiple layers of overlapping computations to transform input data into an output(s). The models can be highly complex and perhaps better at capturing trends and patterns than any other comparable prediction model, with the added cost of intensive computation and a black box effect. The power these types of models can achieve is shown by the capabilities of current LLMs like ChatGPT and Claude, which are, at their core, built on neural networks.</p>
+<p>For each data point, the architecture of the neural network model (binary) can be viewed as such:</p>
+<p></p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-network_diagram" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-network_diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Neural Network Architecture
+</figcaption>
+<div aria-describedby="fig-network_diagram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="WriteUp_files/figure-html/fig-network_diagram-1.png" class="img-fluid figure-img" width="672">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p></p>
+<p>Where:</p>
+<ul>
+<li>The <strong>Input Layer</strong> is just the vector of all the predictor variables for that data point.</li>
+<li>The <strong>Hidden Layer(s)</strong> are the extra computation added for capturing more complex patterns. The choice of how many layers is key to the success of the model.</li>
+<li>The <strong>bias</strong> is a constant added at each step to nudge the output of each layer. This is repeatedly tuned across building the model.</li>
+<li>The <strong>h</strong>’s are the nodes that each take information from all the <span class="math inline">\(x\)</span>’s or nodes feeding into it, eventually combining that information and transforming it with a non-linear function. The number of nodes per layer is a choice we can control.</li>
+<li>The <strong>Output</strong> is the vector of final predicted probabilities of each data point belonging to the specified category. The outputs from the previous layer must be transformed into probabilities first.</li>
+</ul>
+<section id="activation-functions" class="level3" data-number="1.1.1">
+<h3 data-number="1.1.1" class="anchored" data-anchor-id="activation-functions"><span class="header-section-number">1.1.1</span> Activation Functions</h3>
+<p>Activation functions are applied to the inputs at each nodes to give a correctly formatted output. What’s fed into the functions are just linear combinations of the outputs, weights, and the added bias of each of the other nodes feeding into that node.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Source: AI Wiki</figcaption>
+<p><img src="activations.jpg" class="img-fluid figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+<p>The choice of function is a parameter that is modified to obtain better accuracy.</p>
+</section>
+<section id="output-functions" class="level3" data-number="1.1.2">
+<h3 data-number="1.1.2" class="anchored" data-anchor-id="output-functions"><span class="header-section-number">1.1.2</span> Output Functions</h3>
+<p>Depending on the type of classification, i.e.&nbsp;binary or multinomial, the overall output of the model has to be transformed to fit the prediction we’re looking for.</p>
+<p>For a binary prediction model, the usual choice is the sigmoid function, pictured above. This takes in any real number and outputs a number between 0 and 1, so as the inputs approach <span class="math inline">\(-\infty\)</span>, the output approaches 0, and as the inputs approach <span class="math inline">\(+\infty\)</span>, the outputs approach 1.</p>
+<p>For a nominal prediction model, the sigmoid function can be adapted to the Softmax function:</p>
+<p><span class="math display">\[\begin{align*}
+f(\eta_i) &amp;= \frac{e^{\eta_i}}{\sum_{j}e^{\eta_j}}
+\end{align*}\]</span></p>
+<p>where <span class="math inline">\(f(\eta_i)\)</span> is the predicted probability of <span class="math inline">\(x_i\)</span> belonging to group <span class="math inline">\(i\)</span> out of all <span class="math inline">\(j\)</span> groups.</p>
+<p>And for a regression model, the output doesn’t need to be transformed at all since regression assumes the output can take values from <span class="math inline">\((-\infty, +\infty)\)</span>.</p>
+</section>
+<section id="iterative-training-loss-functions" class="level3" data-number="1.1.3">
+<h3 data-number="1.1.3" class="anchored" data-anchor-id="iterative-training-loss-functions"><span class="header-section-number">1.1.3</span> Iterative Training &amp; Loss Functions</h3>
+<p>Neural networks function like many other numerical models that use optimization functions to find solutions to equations, find mininimums, or find the best fit. Like the numerical models, a neural network starts with an initial guess and slowly adjusts its parameters until the predictions eventually stop getting much better.</p>
+<p>The <strong>Loss Function</strong> is the function that tells the model how wrong its predictions are. The most common choice for binary prediction models is <strong>Cross-Entropy Loss</strong> function:</p>
+<p><span class="math display">\[\begin{align*}
+\text{Loss} &amp;= -\frac{1}{n}\sum_{i=1}^{n}(I(y_i=1)\text{log}(\mu_i) + I(y_i\neq 1)\text{log}(1-\mu_i))
+\end{align*}\]</span></p>
+<p>For nominal prediction models this adapted to the loss for each class:</p>
+<p><span class="math display">\[\begin{align*}
+\text{Loss} &amp;= -\frac{1}{n}\sum_{i=1}^{n}\sum_{j=1}^{g}I(y_{ij} = j)\text{log}(\mu_{ij})
+\end{align*}\]</span></p>
+<p>Where <span class="math inline">\(\mu{i}\)</span> and <span class="math inline">\(\mu_{ij}\)</span> are the predicted probabilities of each data point belonging to different groups.</p>
+</section>
+<section id="connection-to-other-models" class="level3" data-number="1.1.4">
+<h3 data-number="1.1.4" class="anchored" data-anchor-id="connection-to-other-models"><span class="header-section-number">1.1.4</span> Connection To Other Models</h3>
+<p>Neural networks share many characteristics with linear and generalized linear models. For example:</p>
+<p>A neural network with no hidden layers, a linear activation function, and no transformation of the output is the same as a standard linear regression.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Source: Applied Linear Statistical Models (5th Edition)</figcaption>
+<p><img src="linear_comp.png" class="img-fluid figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p>The weights and bias are equivalent to the <span class="math inline">\(\beta\)</span>’s and the intercept <span class="math inline">\(\beta_0\)</span>.</p>
+<p>For other forms of generalized linear model, the only thing that changes is how the output is transformed.</p>
+</section>
+</section>
+<section id="the-study" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="the-study"><span class="header-section-number">1.2</span> The Study</h2>
+<p>For a more detailed explanation of the study, see my <a href="../../Data Analysis II/multinomial/WriteUp.html">multinomial regression article</a>. In short, this study by Godde et al.&nbsp;use data from medieval skeletal remains to predict whether the person died from famine, the plague, or another cause.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Title. Source: Nature</figcaption>
+<p><img src="title.png" class="img-fluid figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</section>
+<section id="goal-of-statistical-analysis" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="goal-of-statistical-analysis"><span class="header-section-number">1.3</span> Goal of Statistical Analysis</h2>
+<p>In the article, they use a standard neural-network based multinomial regression model for their predictions. This makes sense in their case as they were focused on statistical interpretation of each of the factors, but I found that this caused their cross-validation accuracy to be quite poor. For the purposes of this article, I will be attempting to convert their model into a more complex neural network to see if I can improve the accuracy of their model.</p>
+</section>
+<section id="data-cleaning" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="data-cleaning"><span class="header-section-number">1.4</span> Data Cleaning</h2>
+<p>Most of the cleaning is decoding variables and specifying factors:</p>
+<p></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co">#dat &lt;- read_csv('Data Analysis II/multinomial/deaths.csv')</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>dat <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'deaths.csv'</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a>dat <span class="ot">&lt;-</span> dat[, <span class="dv">3</span><span class="sc">:</span><span class="dv">10</span>] <span class="sc">|&gt;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a>  <span class="fu">mutate</span>(<span class="at">death_cause =</span> <span class="fu">case_when</span>(death_cause <span class="sc">==</span> <span class="dv">0</span> <span class="sc">~</span> <span class="st">"Other"</span>, </span>
+<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a>                                 death_cause <span class="sc">==</span> <span class="dv">1</span> <span class="sc">~</span> <span class="st">"Famine"</span>, </span>
+<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>                                 death_cause <span class="sc">==</span> <span class="dv">2</span> <span class="sc">~</span> <span class="st">"Plague"</span>), </span>
+<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a>         <span class="at">sex =</span> <span class="fu">case_when</span>(sex <span class="sc">==</span> <span class="st">"MALE"</span> <span class="sc">~</span> <span class="st">"Male"</span>, </span>
+<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a>                         sex <span class="sc">==</span> <span class="st">"FEMALE"</span> <span class="sc">~</span> <span class="st">"Female"</span>), </span>
+<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a>         <span class="at">CO =</span> <span class="fu">ifelse</span>(CO <span class="sc">==</span> <span class="dv">0</span>, <span class="st">"Absent"</span>, <span class="st">"Present"</span>), </span>
+<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a>         <span class="at">LEH =</span> <span class="fu">ifelse</span>(LEH <span class="sc">==</span> <span class="dv">0</span>, <span class="st">"Absent"</span>, <span class="st">"Present"</span>), </span>
+<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a>         <span class="at">short_femur =</span> <span class="fu">ifelse</span>(short_femur <span class="sc">==</span> <span class="dv">0</span>, <span class="st">"Absent"</span>, <span class="st">"Present"</span>))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a>dat<span class="sc">$</span>carbon_quart <span class="ot">&lt;-</span> <span class="fu">factor</span>(dat<span class="sc">$</span>carbon_quart, </span>
+<span id="cb1-15"><a href="#cb1-15" aria-label="15"></a>                          <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"firstquartile"</span>, <span class="st">"secondquartile"</span>, <span class="st">"thirdquartile"</span>, <span class="st">"fourthquartile"</span>), </span>
+<span id="cb1-16"><a href="#cb1-16" aria-label="16"></a>                          <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"1st"</span>, <span class="st">"2nd"</span>, <span class="st">"3rd"</span>, <span class="st">"4th"</span>))</span>
+<span id="cb1-17"><a href="#cb1-17" aria-label="17"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-label="18"></a>dat<span class="sc">$</span>death_cause <span class="ot">&lt;-</span> <span class="fu">factor</span>(dat<span class="sc">$</span>death_cause, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Other"</span>, <span class="st">"Famine"</span>, <span class="st">"Plague"</span>))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-label="19"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-label="20"></a>dat<span class="sc">$</span>sex <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(dat<span class="sc">$</span>sex)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-label="21"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-label="22"></a>dat<span class="sc">$</span>CO <span class="ot">&lt;-</span> <span class="fu">factor</span>(dat<span class="sc">$</span>CO, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Absent"</span>, <span class="st">"Present"</span>))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-label="23"></a>dat<span class="sc">$</span>LEH <span class="ot">&lt;-</span> <span class="fu">factor</span>(dat<span class="sc">$</span>LEH, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Absent"</span>, <span class="st">"Present"</span>))</span>
+<span id="cb1-24"><a href="#cb1-24" aria-label="24"></a>dat<span class="sc">$</span>short_femur <span class="ot">&lt;-</span> <span class="fu">factor</span>(dat<span class="sc">$</span>short_femur, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Absent"</span>, <span class="st">"Present"</span>))</span>
+<span id="cb1-25"><a href="#cb1-25" aria-label="25"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-label="26"></a>dat<span class="sc">$</span>nitrogen <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(<span class="fu">scale</span>(dat<span class="sc">$</span>nitrogen))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p></p>
+</section>
+<section id="data-imputation" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="data-imputation"><span class="header-section-number">1.5</span> Data Imputation</h2>
+<p>For more comments on this imputation, see the <a href="../../Data Analysis II/multinomial/WriteUp.html">multinomial article</a>.</p>
+<p></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a>dat <span class="ot">&lt;-</span> <span class="fu">missForest</span>(<span class="fu">as.data.frame</span>(dat))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>dat <span class="ot">&lt;-</span> dat<span class="sc">$</span>ximp</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p></p>
+</section>
+<section id="data-summary" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="data-summary"><span class="header-section-number">1.6</span> Data Summary</h2>
+<p></p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-sum" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-sum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Pairwise Summaries
+</figcaption>
+<div aria-describedby="fig-sum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="WriteUp_files/figure-html/fig-sum-1.png" class="img-fluid figure-img" width="960">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p></p>
+<p>Overall, while class differences seem somewhat noticeable, they are very faint. We’ll see if the neural network is able to parse those small differences well.</p>
+</section>
+<section id="neural-network-results" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="neural-network-results"><span class="header-section-number">1.7</span> Neural Network Results</h2>
+<section id="recall-multinomial-results" class="level3" data-number="1.7.1">
+<h3 data-number="1.7.1" class="anchored" data-anchor-id="recall-multinomial-results"><span class="header-section-number">1.7.1</span> Recall Multinomial Results</h3>
+<p>Let’s remind ourselves of our results from the multinomial model. Here’s the cross validation table:</p>
+<p></p>
+<div class="cell">
+<div id="tbl-multinomial_cm" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-multinomial_cm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Cross Validation Confusion Matrix
+</figcaption>
+<div aria-describedby="tbl-multinomial_cm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="3" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Truth
+</div></th>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Prediction</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Other</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Famine</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Plague</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Other</td>
+<td style="text-align: right;">2962</td>
+<td style="text-align: right;">1421</td>
+<td style="text-align: right;">58</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Famine</td>
+<td style="text-align: right;">324</td>
+<td style="text-align: right;">583</td>
+<td style="text-align: right;">43</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plague</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+<div id="multinomial_acc">
+<p>That model had an overall accuracy of 65.75%.</p>
+</div>
+<p>And had by class statistics of:</p>
+<p></p>
+<div class="cell">
+<div id="tbl-multinomial_class" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-multinomial_class-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Multinomial Model Class Statistics
+</figcaption>
+<div aria-describedby="tbl-multinomial_class-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 6%">
+<col style="width: 4%">
+<col style="width: 3%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 13%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Sensitivity</th>
+<th style="text-align: right;">Specificity</th>
+<th style="text-align: right;">Pos Pred Value</th>
+<th style="text-align: right;">Neg Pred Value</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">Prevalence</th>
+<th style="text-align: right;">Detection Rate</th>
+<th style="text-align: right;">Detection Prevalence</th>
+<th style="text-align: right;">Balanced Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Class: Other</td>
+<td style="text-align: right;">0.899</td>
+<td style="text-align: right;">0.299</td>
+<td style="text-align: right;">0.667</td>
+<td style="text-align: right;">0.655</td>
+<td style="text-align: right;">0.667</td>
+<td style="text-align: right;">0.899</td>
+<td style="text-align: right;">0.766</td>
+<td style="text-align: right;">0.610</td>
+<td style="text-align: right;">0.548</td>
+<td style="text-align: right;">0.822</td>
+<td style="text-align: right;">0.599</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Class: Famine</td>
+<td style="text-align: right;">0.291</td>
+<td style="text-align: right;">0.892</td>
+<td style="text-align: right;">0.614</td>
+<td style="text-align: right;">0.681</td>
+<td style="text-align: right;">0.614</td>
+<td style="text-align: right;">0.291</td>
+<td style="text-align: right;">0.395</td>
+<td style="text-align: right;">0.371</td>
+<td style="text-align: right;">0.108</td>
+<td style="text-align: right;">0.176</td>
+<td style="text-align: right;">0.591</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Class: Plague</td>
+<td style="text-align: right;">0.038</td>
+<td style="text-align: right;">0.998</td>
+<td style="text-align: right;">0.286</td>
+<td style="text-align: right;">0.981</td>
+<td style="text-align: right;">0.286</td>
+<td style="text-align: right;">0.038</td>
+<td style="text-align: right;">0.067</td>
+<td style="text-align: right;">0.019</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.003</td>
+<td style="text-align: right;">0.518</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+<p>Now to the new neural network models.</p>
+</section>
+<section id="hidden-layer" class="level3" data-number="1.7.2">
+<h3 data-number="1.7.2" class="anchored" data-anchor-id="hidden-layer"><span class="header-section-number">1.7.2</span> 1 Hidden Layer</h3>
+<p>For each neural network model, I used the <em>keras3</em> package framework. Like the other prediction models I’ve analyzed, I’ll be evaluating the model on its accuracy across 10-fold cross-validation</p>
+<p>My first attempt was a model with one hidden layer with 10 nodes.</p>
+<p>The structure of the one layer model follows as such:</p>
+<p></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">13</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a>k <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a>folds <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>k, <span class="at">length.out =</span> <span class="fu">nrow</span>(dat)))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a>predicted_class <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="cn">NA</span>, <span class="fu">nrow</span>(dat)), <span class="at">levels =</span> <span class="fu">levels</span>(dat<span class="sc">$</span>death_cause))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a>predictions <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA</span>, <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">nrow =</span> <span class="fu">nrow</span>(dat))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>k) {</span>
+<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a>  <span class="fu">clear_session</span>()   <span class="co"># fresh model and optimizer each fold</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-label="11"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-label="12"></a>  train <span class="ot">&lt;-</span> dat[folds <span class="sc">!=</span> i, ]</span>
+<span id="cb3-13"><a href="#cb3-13" aria-label="13"></a>  test  <span class="ot">&lt;-</span> dat[folds <span class="sc">==</span> i, ]</span>
+<span id="cb3-14"><a href="#cb3-14" aria-label="14"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-label="15"></a>  <span class="co"># Recipe is fit on the training fold only</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-label="16"></a>  transform <span class="ot">&lt;-</span> <span class="fu">recipe</span>(death_cause <span class="sc">~</span> ., <span class="at">data =</span> train) <span class="sc">%&gt;%</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-label="17"></a>    <span class="fu">step_normalize</span>(<span class="fu">all_numeric_predictors</span>()) <span class="sc">%&gt;%</span>         <span class="co"># mean 0, sd 1</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-label="18"></a>    <span class="fu">step_dummy</span>(<span class="fu">all_nominal_predictors</span>(), <span class="at">one_hot =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-label="19"></a>    <span class="fu">prep</span>(<span class="at">training =</span> train)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-label="20"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-label="21"></a>  X_train <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">bake</span>(transform, <span class="at">new_data =</span> train, <span class="fu">all_predictors</span>()))</span>
+<span id="cb3-22"><a href="#cb3-22" aria-label="22"></a>  X_test  <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">bake</span>(transform, <span class="at">new_data =</span> test,  <span class="fu">all_predictors</span>()))</span>
+<span id="cb3-23"><a href="#cb3-23" aria-label="23"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-label="24"></a>  y_train <span class="ot">&lt;-</span> <span class="fu">to_categorical</span>(<span class="fu">as.integer</span>(train<span class="sc">$</span>death_cause) <span class="sc">-</span> <span class="dv">1</span>L, <span class="at">num_classes =</span> <span class="dv">3</span>)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-label="25"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-label="26"></a>  mod <span class="ot">&lt;-</span> <span class="fu">keras_model_sequential</span>(<span class="at">input_shape =</span> <span class="fu">ncol</span>(X_train),</span>
+<span id="cb3-27"><a href="#cb3-27" aria-label="27"></a>    <span class="at">layers =</span> <span class="fu">list</span>(</span>
+<span id="cb3-28"><a href="#cb3-28" aria-label="28"></a>      <span class="co"># Hidden Layer: 10 nodes</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-label="29"></a>      <span class="fu">layer_dense</span>(<span class="at">units =</span> <span class="dv">10</span>,</span>
+<span id="cb3-30"><a href="#cb3-30" aria-label="30"></a>                  <span class="at">activation =</span> <span class="st">"sigmoid"</span>,</span>
+<span id="cb3-31"><a href="#cb3-31" aria-label="31"></a>                  <span class="at">kernel_initializer =</span> <span class="fu">initializer_random_uniform</span>(<span class="at">minval =</span> <span class="sc">-</span><span class="dv">1</span>, <span class="at">maxval =</span> <span class="dv">1</span>),</span>
+<span id="cb3-32"><a href="#cb3-32" aria-label="32"></a>                  <span class="at">bias_initializer =</span> <span class="fu">initializer_random_uniform</span>(<span class="at">minval =</span> <span class="dv">0</span>, <span class="at">maxval =</span> <span class="dv">1</span>)),</span>
+<span id="cb3-33"><a href="#cb3-33" aria-label="33"></a>      <span class="co"># Output Layer: 3 nodes</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-label="34"></a>      <span class="fu">layer_dense</span>(<span class="at">units =</span> <span class="dv">3</span>,</span>
+<span id="cb3-35"><a href="#cb3-35" aria-label="35"></a>                  <span class="at">activation =</span> <span class="st">"softmax"</span>,</span>
+<span id="cb3-36"><a href="#cb3-36" aria-label="36"></a>                  <span class="at">kernel_initializer =</span> <span class="fu">initializer_random_uniform</span>(<span class="at">minval =</span> <span class="sc">-</span><span class="dv">1</span>, <span class="at">maxval =</span> <span class="dv">1</span>),</span>
+<span id="cb3-37"><a href="#cb3-37" aria-label="37"></a>                  <span class="at">bias_initializer =</span> <span class="fu">initializer_random_uniform</span>(<span class="at">minval =</span> <span class="dv">0</span>, <span class="at">maxval =</span> <span class="dv">1</span>))))</span>
+<span id="cb3-38"><a href="#cb3-38" aria-label="38"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-label="39"></a>  mod<span class="sc">$</span><span class="fu">compile</span>(<span class="at">optimizer =</span> <span class="fu">optimizer_sgd</span>(<span class="at">learning_rate =</span> <span class="fl">0.1</span>),</span>
+<span id="cb3-40"><a href="#cb3-40" aria-label="40"></a>              <span class="at">loss =</span> <span class="st">"categorical_crossentropy"</span>,</span>
+<span id="cb3-41"><a href="#cb3-41" aria-label="41"></a>              <span class="at">metrics =</span> <span class="fu">list</span>(<span class="st">"accuracy"</span>))</span>
+<span id="cb3-42"><a href="#cb3-42" aria-label="42"></a></span>
+<span id="cb3-43"><a href="#cb3-43" aria-label="43"></a>  mod<span class="sc">$</span><span class="fu">fit</span>(<span class="at">x =</span> X_train,</span>
+<span id="cb3-44"><a href="#cb3-44" aria-label="44"></a>          <span class="at">y =</span> y_train,</span>
+<span id="cb3-45"><a href="#cb3-45" aria-label="45"></a>          <span class="at">batch_size =</span> <span class="fu">as.integer</span>(<span class="fu">nrow</span>(dat)),</span>
+<span id="cb3-46"><a href="#cb3-46" aria-label="46"></a>          <span class="at">epochs =</span> <span class="dv">5000</span>L,</span>
+<span id="cb3-47"><a href="#cb3-47" aria-label="47"></a>          <span class="at">verbose =</span> <span class="dv">0</span>L)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-label="48"></a>  </span>
+<span id="cb3-49"><a href="#cb3-49" aria-label="49"></a>  predictions[folds <span class="sc">==</span> i,] <span class="ot">&lt;-</span> mod<span class="sc">$</span><span class="fu">predict</span>(X_test, <span class="at">verbose =</span> <span class="dv">0</span>L)</span>
+<span id="cb3-50"><a href="#cb3-50" aria-label="50"></a>  predictions_temp <span class="ot">&lt;-</span> mod<span class="sc">$</span><span class="fu">predict</span>(X_test, <span class="at">verbose =</span> <span class="dv">0</span>L)</span>
+<span id="cb3-51"><a href="#cb3-51" aria-label="51"></a>  predicted_class[folds <span class="sc">==</span> i] <span class="ot">&lt;-</span> <span class="fu">levels</span>(dat<span class="sc">$</span>death_cause)[<span class="fu">max.col</span>(predictions_temp)]</span>
+<span id="cb3-52"><a href="#cb3-52" aria-label="52"></a>}</span>
+<span id="cb3-53"><a href="#cb3-53" aria-label="53"></a></span>
+<span id="cb3-54"><a href="#cb3-54" aria-label="54"></a>predicted_class <span class="ot">&lt;-</span> <span class="fu">factor</span>(predicted_class, <span class="at">levels =</span> <span class="fu">levels</span>(dat<span class="sc">$</span>death_cause))</span>
+<span id="cb3-55"><a href="#cb3-55" aria-label="55"></a></span>
+<span id="cb3-56"><a href="#cb3-56" aria-label="56"></a><span class="fu">saveRDS</span>(predictions, <span class="at">file =</span> <span class="st">"Data Analysis II/neural/one_layer_preds.RDS"</span>)</span>
+<span id="cb3-57"><a href="#cb3-57" aria-label="57"></a><span class="fu">save_model</span>(mod, <span class="st">"Data Analysis II/neural/one_layer_mod.keras"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p></p>
+<p>And, a diagram of the last fold of the model looks like this:</p>
+<p></p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-one_layer" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-one_layer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: One Hidden Layer Diagram
+</figcaption>
+<div aria-describedby="fig-one_layer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="WriteUp_files/figure-html/fig-one_layer-1.png" class="img-fluid figure-img" width="1344">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p></p>
+<p>Where red lines indicate positive weights and blue lines indicate negative weights. Also, thicker lines indicate greater magnitudes of the weights.</p>
+<p>The confusion matrix for this model gives us:</p>
+<p></p>
+<div class="cell">
+<div id="tbl-mod1_cm" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mod1_cm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Cross Validation Confusion Matrix
+</figcaption>
+<div aria-describedby="tbl-mod1_cm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="3" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Truth
+</div></th>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Prediction</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Other</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Famine</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Plague</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Other</td>
+<td style="text-align: right;">2795</td>
+<td style="text-align: right;">856</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Famine</td>
+<td style="text-align: right;">499</td>
+<td style="text-align: right;">1149</td>
+<td style="text-align: right;">69</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plague</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+<div id="mod1_acc">
+<p>This model had an overall accuracy of 72.97%.</p>
+</div>
+<p></p>
+<div class="cell">
+<div id="tbl-mod1_classes" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mod1_classes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: 1 Hidden Layer Model Class Statistics
+</figcaption>
+<div aria-describedby="tbl-mod1_classes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 6%">
+<col style="width: 4%">
+<col style="width: 3%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 13%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Sensitivity</th>
+<th style="text-align: right;">Specificity</th>
+<th style="text-align: right;">Pos Pred Value</th>
+<th style="text-align: right;">Neg Pred Value</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">Prevalence</th>
+<th style="text-align: right;">Detection Rate</th>
+<th style="text-align: right;">Detection Prevalence</th>
+<th style="text-align: right;">Balanced Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Class: Other</td>
+<td style="text-align: right;">0.848</td>
+<td style="text-align: right;">0.577</td>
+<td style="text-align: right;">0.758</td>
+<td style="text-align: right;">0.709</td>
+<td style="text-align: right;">0.758</td>
+<td style="text-align: right;">0.848</td>
+<td style="text-align: right;">0.801</td>
+<td style="text-align: right;">0.610</td>
+<td style="text-align: right;">0.517</td>
+<td style="text-align: right;">0.682</td>
+<td style="text-align: right;">0.713</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Class: Famine</td>
+<td style="text-align: right;">0.573</td>
+<td style="text-align: right;">0.833</td>
+<td style="text-align: right;">0.669</td>
+<td style="text-align: right;">0.768</td>
+<td style="text-align: right;">0.669</td>
+<td style="text-align: right;">0.573</td>
+<td style="text-align: right;">0.617</td>
+<td style="text-align: right;">0.371</td>
+<td style="text-align: right;">0.213</td>
+<td style="text-align: right;">0.318</td>
+<td style="text-align: right;">0.703</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Class: Plague</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.981</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">NaN</td>
+<td style="text-align: right;">0.019</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.500</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+</section>
+<section id="hidden-layers" class="level3" data-number="1.7.3">
+<h3 data-number="1.7.3" class="anchored" data-anchor-id="hidden-layers"><span class="header-section-number">1.7.3</span> 2 Hidden Layers</h3>
+<p>To see if 2 hidden layers would improve model performance, I added an additional hidden layer with 6 nodes to the previous model. The diagram of the last fold goes as such:</p>
+<p></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">13</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>k <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a>folds <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span>k, <span class="at">length.out =</span> <span class="fu">nrow</span>(dat)))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-label="5"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-label="6"></a>predicted_class <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="cn">NA</span>, <span class="fu">nrow</span>(dat)), <span class="at">levels =</span> <span class="fu">levels</span>(dat<span class="sc">$</span>death_cause))</span>
+<span id="cb4-7"><a href="#cb4-7" aria-label="7"></a>predictions <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA</span>, <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">nrow =</span> <span class="fu">nrow</span>(dat))</span>
+<span id="cb4-8"><a href="#cb4-8" aria-label="8"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-label="9"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>k) {</span>
+<span id="cb4-10"><a href="#cb4-10" aria-label="10"></a>  <span class="fu">clear_session</span>()   <span class="co"># fresh model and optimizer each fold</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-label="11"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-label="12"></a>  train <span class="ot">&lt;-</span> dat[folds <span class="sc">!=</span> i, ]</span>
+<span id="cb4-13"><a href="#cb4-13" aria-label="13"></a>  test  <span class="ot">&lt;-</span> dat[folds <span class="sc">==</span> i, ]</span>
+<span id="cb4-14"><a href="#cb4-14" aria-label="14"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-label="15"></a>  <span class="co"># Recipe is fit on the training fold only</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-label="16"></a>  transform <span class="ot">&lt;-</span> <span class="fu">recipe</span>(death_cause <span class="sc">~</span> ., <span class="at">data =</span> train) <span class="sc">%&gt;%</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-label="17"></a>    <span class="fu">step_normalize</span>(<span class="fu">all_numeric_predictors</span>()) <span class="sc">%&gt;%</span>         <span class="co"># mean 0, sd 1</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-label="18"></a>    <span class="fu">step_dummy</span>(<span class="fu">all_nominal_predictors</span>(), <span class="at">one_hot =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-label="19"></a>    <span class="fu">prep</span>(<span class="at">training =</span> train)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-label="20"></a></span>
+<span id="cb4-21"><a href="#cb4-21" aria-label="21"></a>  X_train <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">bake</span>(transform, <span class="at">new_data =</span> train, <span class="fu">all_predictors</span>()))</span>
+<span id="cb4-22"><a href="#cb4-22" aria-label="22"></a>  X_test  <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">bake</span>(transform, <span class="at">new_data =</span> test,  <span class="fu">all_predictors</span>()))</span>
+<span id="cb4-23"><a href="#cb4-23" aria-label="23"></a></span>
+<span id="cb4-24"><a href="#cb4-24" aria-label="24"></a>  y_train <span class="ot">&lt;-</span> <span class="fu">to_categorical</span>(<span class="fu">as.integer</span>(train<span class="sc">$</span>death_cause) <span class="sc">-</span> <span class="dv">1</span>L, <span class="at">num_classes =</span> <span class="dv">3</span>)</span>
+<span id="cb4-25"><a href="#cb4-25" aria-label="25"></a></span>
+<span id="cb4-26"><a href="#cb4-26" aria-label="26"></a>  mod <span class="ot">&lt;-</span> <span class="fu">keras_model_sequential</span>(<span class="at">input_shape =</span> <span class="fu">ncol</span>(X_train),</span>
+<span id="cb4-27"><a href="#cb4-27" aria-label="27"></a>    <span class="at">layers =</span> <span class="fu">list</span>(</span>
+<span id="cb4-28"><a href="#cb4-28" aria-label="28"></a>      <span class="co"># Hidden Layer: 10 nodes</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-label="29"></a>      <span class="fu">layer_dense</span>(<span class="at">units =</span> <span class="dv">10</span>,</span>
+<span id="cb4-30"><a href="#cb4-30" aria-label="30"></a>                  <span class="at">activation =</span> <span class="st">"sigmoid"</span>,</span>
+<span id="cb4-31"><a href="#cb4-31" aria-label="31"></a>                  <span class="at">kernel_initializer =</span> <span class="fu">initializer_random_uniform</span>(<span class="at">minval =</span> <span class="sc">-</span><span class="dv">1</span>, <span class="at">maxval =</span> <span class="dv">1</span>),</span>
+<span id="cb4-32"><a href="#cb4-32" aria-label="32"></a>                  <span class="at">bias_initializer =</span> <span class="fu">initializer_random_uniform</span>(<span class="at">minval =</span> <span class="dv">0</span>, <span class="at">maxval =</span> <span class="dv">1</span>)),</span>
+<span id="cb4-33"><a href="#cb4-33" aria-label="33"></a>      <span class="co"># Hidden Layer: 6 nodes</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-label="34"></a>      <span class="fu">layer_dense</span>(<span class="at">units =</span> <span class="dv">6</span>,</span>
+<span id="cb4-35"><a href="#cb4-35" aria-label="35"></a>                  <span class="at">activation =</span> <span class="st">"sigmoid"</span>,</span>
+<span id="cb4-36"><a href="#cb4-36" aria-label="36"></a>                  <span class="at">kernel_initializer =</span> <span class="fu">initializer_random_uniform</span>(<span class="at">minval =</span> <span class="sc">-</span><span class="dv">1</span>, <span class="at">maxval =</span> <span class="dv">1</span>),</span>
+<span id="cb4-37"><a href="#cb4-37" aria-label="37"></a>                  <span class="at">bias_initializer =</span> <span class="fu">initializer_random_uniform</span>(<span class="at">minval =</span> <span class="dv">0</span>, <span class="at">maxval =</span> <span class="dv">1</span>)),</span>
+<span id="cb4-38"><a href="#cb4-38" aria-label="38"></a>      <span class="co"># Output Layer: 3 nodes</span></span>
+<span id="cb4-39"><a href="#cb4-39" aria-label="39"></a>      <span class="fu">layer_dense</span>(<span class="at">units =</span> <span class="dv">3</span>,</span>
+<span id="cb4-40"><a href="#cb4-40" aria-label="40"></a>                  <span class="at">activation =</span> <span class="st">"softmax"</span>,</span>
+<span id="cb4-41"><a href="#cb4-41" aria-label="41"></a>                  <span class="at">kernel_initializer =</span> <span class="fu">initializer_random_uniform</span>(<span class="at">minval =</span> <span class="sc">-</span><span class="dv">1</span>, <span class="at">maxval =</span> <span class="dv">1</span>),</span>
+<span id="cb4-42"><a href="#cb4-42" aria-label="42"></a>                  <span class="at">bias_initializer =</span> <span class="fu">initializer_random_uniform</span>(<span class="at">minval =</span> <span class="dv">0</span>, <span class="at">maxval =</span> <span class="dv">1</span>))))</span>
+<span id="cb4-43"><a href="#cb4-43" aria-label="43"></a></span>
+<span id="cb4-44"><a href="#cb4-44" aria-label="44"></a>  mod<span class="sc">$</span><span class="fu">compile</span>(<span class="at">optimizer =</span> <span class="fu">optimizer_sgd</span>(<span class="at">learning_rate =</span> <span class="fl">0.1</span>),</span>
+<span id="cb4-45"><a href="#cb4-45" aria-label="45"></a>              <span class="at">loss =</span> <span class="st">"categorical_crossentropy"</span>,</span>
+<span id="cb4-46"><a href="#cb4-46" aria-label="46"></a>              <span class="at">metrics =</span> <span class="fu">list</span>(<span class="st">"accuracy"</span>))</span>
+<span id="cb4-47"><a href="#cb4-47" aria-label="47"></a></span>
+<span id="cb4-48"><a href="#cb4-48" aria-label="48"></a>  mod<span class="sc">$</span><span class="fu">fit</span>(<span class="at">x =</span> X_train,</span>
+<span id="cb4-49"><a href="#cb4-49" aria-label="49"></a>          <span class="at">y =</span> y_train,</span>
+<span id="cb4-50"><a href="#cb4-50" aria-label="50"></a>          <span class="at">batch_size =</span> <span class="fu">as.integer</span>(<span class="fu">nrow</span>(dat)),</span>
+<span id="cb4-51"><a href="#cb4-51" aria-label="51"></a>          <span class="at">epochs =</span> <span class="dv">5000</span>L,</span>
+<span id="cb4-52"><a href="#cb4-52" aria-label="52"></a>          <span class="at">verbose =</span> <span class="dv">0</span>L)</span>
+<span id="cb4-53"><a href="#cb4-53" aria-label="53"></a>  </span>
+<span id="cb4-54"><a href="#cb4-54" aria-label="54"></a>  predictions[folds <span class="sc">==</span> i,] <span class="ot">&lt;-</span> mod<span class="sc">$</span><span class="fu">predict</span>(X_test, <span class="at">verbose =</span> <span class="dv">0</span>L)</span>
+<span id="cb4-55"><a href="#cb4-55" aria-label="55"></a>  predictions_temp <span class="ot">&lt;-</span> mod<span class="sc">$</span><span class="fu">predict</span>(X_test, <span class="at">verbose =</span> <span class="dv">0</span>L)</span>
+<span id="cb4-56"><a href="#cb4-56" aria-label="56"></a>  predicted_class[folds <span class="sc">==</span> i] <span class="ot">&lt;-</span> <span class="fu">levels</span>(dat<span class="sc">$</span>death_cause)[<span class="fu">max.col</span>(predictions_temp)]</span>
+<span id="cb4-57"><a href="#cb4-57" aria-label="57"></a>}</span>
+<span id="cb4-58"><a href="#cb4-58" aria-label="58"></a></span>
+<span id="cb4-59"><a href="#cb4-59" aria-label="59"></a>predicted_class <span class="ot">&lt;-</span> <span class="fu">factor</span>(predicted_class, <span class="at">levels =</span> <span class="fu">levels</span>(dat<span class="sc">$</span>death_cause))</span>
+<span id="cb4-60"><a href="#cb4-60" aria-label="60"></a></span>
+<span id="cb4-61"><a href="#cb4-61" aria-label="61"></a><span class="fu">saveRDS</span>(predictions, <span class="at">file =</span> <span class="st">"Data Analysis II/neural/two_layer_preds.RDS"</span>)</span>
+<span id="cb4-62"><a href="#cb4-62" aria-label="62"></a><span class="fu">save_model</span>(mod, <span class="st">"Data Analysis II/neural/two_layer_mod.keras"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p></p>
+<p>And, a diagram of the last fold of the model looks like this:</p>
+<p></p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-two_layer" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-two_layer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Two Hidden Layers Diagram
+</figcaption>
+<div aria-describedby="fig-two_layer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="WriteUp_files/figure-html/fig-two_layer-1.png" class="img-fluid figure-img" width="1344">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p></p>
+<p>We can look at the confusion matrix for this model:</p>
+<p></p>
+<div class="cell">
+<div id="tbl-mod2_cm" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mod2_cm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Cross Validation Confusion Matrix
+</figcaption>
+<div aria-describedby="tbl-mod2_cm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="3" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Truth
+</div></th>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Prediction</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Other</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Famine</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Plague</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Other</td>
+<td style="text-align: right;">2740</td>
+<td style="text-align: right;">752</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Famine</td>
+<td style="text-align: right;">555</td>
+<td style="text-align: right;">1253</td>
+<td style="text-align: right;">77</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Plague</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+<div id="mod2_acc">
+<p>This model had an overall accuracy of 73.88%.</p>
+</div>
+<p></p>
+<div class="cell">
+<div id="tbl-mod2_classes" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mod2_classes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: 2 Hidden Layers Model Class Statistics
+</figcaption>
+<div aria-describedby="tbl-mod2_classes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 6%">
+<col style="width: 4%">
+<col style="width: 3%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 13%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Sensitivity</th>
+<th style="text-align: right;">Specificity</th>
+<th style="text-align: right;">Pos Pred Value</th>
+<th style="text-align: right;">Neg Pred Value</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">Prevalence</th>
+<th style="text-align: right;">Detection Rate</th>
+<th style="text-align: right;">Detection Prevalence</th>
+<th style="text-align: right;">Balanced Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Class: Other</td>
+<td style="text-align: right;">0.832</td>
+<td style="text-align: right;">0.630</td>
+<td style="text-align: right;">0.778</td>
+<td style="text-align: right;">0.706</td>
+<td style="text-align: right;">0.778</td>
+<td style="text-align: right;">0.832</td>
+<td style="text-align: right;">0.804</td>
+<td style="text-align: right;">0.610</td>
+<td style="text-align: right;">0.507</td>
+<td style="text-align: right;">0.651</td>
+<td style="text-align: right;">0.731</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Class: Famine</td>
+<td style="text-align: right;">0.625</td>
+<td style="text-align: right;">0.814</td>
+<td style="text-align: right;">0.665</td>
+<td style="text-align: right;">0.786</td>
+<td style="text-align: right;">0.665</td>
+<td style="text-align: right;">0.625</td>
+<td style="text-align: right;">0.644</td>
+<td style="text-align: right;">0.371</td>
+<td style="text-align: right;">0.232</td>
+<td style="text-align: right;">0.349</td>
+<td style="text-align: right;">0.720</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Class: Plague</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">NaN</td>
+<td style="text-align: right;">0.981</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.019</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.500</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+</section>
+</section>
+<section id="roc" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="roc"><span class="header-section-number">1.8</span> ROC</h2>
+</section>
+<section id="conclusions" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="conclusions"><span class="header-section-number">1.9</span> Conclusions</h2>
+</section>
+</section>
+<section id="ai-use" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> AI Use</h1>
+<p>All of the guidance given by generative AI for this article can be found in <a href="https://claude.ai/share/37007f99-2a10-4f4f-b939-b7124ed477a9">this conversation</a>.</p>
+</section>
+<section id="statistical-packages-used" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Statistical Packages Used</h1>
+<ul>
+<li><em>tidyverse</em> for… everything it’s <em>tidyverse</em> <span class="citation" data-cites="tidyverse">(<a href="#ref-tidyverse" role="doc-biblioref">Wickham et al. 2019</a>)</span></li>
+<li><em>ggplot2</em> for plotting <span class="citation" data-cites="ggplot2">(<a href="#ref-ggplot2" role="doc-biblioref">Wickham 2016</a>)</span></li>
+<li><em>GGally</em> for <em>ggpairs()</em> plot <span class="citation" data-cites="GGally">(<a href="#ref-GGally" role="doc-biblioref">Schloerke et al. 2025</a>)</span></li>
+<li><em>ggthemes</em> for <em>theme_clean()</em> <span class="citation" data-cites="ggthemes">(<a href="#ref-ggthemes" role="doc-biblioref">Arnold 2024</a>)</span></li>
+<li><em>caret</em> for cross-validation <span class="citation" data-cites="caret">(<a href="#ref-caret" role="doc-biblioref">Kuhn and Max 2008</a>)</span></li>
+<li><em>pROC</em> for ROC curve and AUC analysis <span class="citation" data-cites="pROC">(<a href="#ref-pROC" role="doc-biblioref">Robin et al. 2011</a>)</span></li>
+<li><em>keras3</em> for Neural Network Model</li>
+<li><em>tidymodels</em> for neural network Python Environment</li>
+<li><em>tensorflow</em> for Python implementation</li>
+<li><em>NeuralNetTools</em> for plot of neural network diagrams</li>
+</ul>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-ggthemes" class="csl-entry" role="listitem">
+Arnold, Jeffrey B. 2024. <em>Ggthemes: Extra Themes, Scales and Geoms for ’Ggplot2’</em>. <a href="https://CRAN.R-project.org/package=ggthemes">https://CRAN.R-project.org/package=ggthemes</a>.
+</div>
+<div id="ref-caret" class="csl-entry" role="listitem">
+Kuhn, and Max. 2008. <span>“Building Predictive Models in r Using the Caret Package.”</span> <em>Journal of Statistical Software</em> 28 (5): 1–26. <a href="https://doi.org/10.18637/jss.v028.i05">https://doi.org/10.18637/jss.v028.i05</a>.
+</div>
+<div id="ref-pROC" class="csl-entry" role="listitem">
+Robin, Xavier, Natacha Turck, Alexandre Hainard, et al. 2011. <span>“pROC: An Open-Source Package for r and s+ to Analyze and Compare ROC Curves.”</span> <em>BMC Bioinformatics</em> 12: 77.
+</div>
+<div id="ref-GGally" class="csl-entry" role="listitem">
+Schloerke, Barret, Di Cook, Joseph Larmarange, et al. 2025. <em>GGally: Extension to ’Ggplot2’</em>. <a href="https://CRAN.R-project.org/package=GGally">https://CRAN.R-project.org/package=GGally</a>.
+</div>
+<div id="ref-ggplot2" class="csl-entry" role="listitem">
+Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. Springer-Verlag New York. <a href="https://ggplot2.tidyverse.org">https://ggplot2.tidyverse.org</a>.
+</div>
+<div id="ref-tidyverse" class="csl-entry" role="listitem">
+Wickham, Hadley, Mara Averick, Jennifer Bryan, et al. 2019. <span>“Welcome to the <span class="nocase">tidyverse</span>.”</span> <em>Journal of Open Source Software</em> 4 (43): 1686. <a href="https://doi.org/10.21105/joss.01686">https://doi.org/10.21105/joss.01686</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Colgate University Student Portfolio</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/MaxWarriner">GitHub Source</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

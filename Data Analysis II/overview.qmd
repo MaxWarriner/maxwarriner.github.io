@@ -22,7 +22,7 @@ The premise of the portfolio is to take these specific topics:
 - [Negative Binomial (usual and mixed effects)](negative_binomial/WriteUp.qmd)
 - [Zero-Inflated Models](zero_inflated/WriteUp.qmd)
 - [Logistic Regression (usual and mixed effects)](logistic/WriteUp.qmd)
-- Multinomial Regression
+- [Multinomial Regression](multinomial/WriteUp.qmd)
 - Neural Networks
 - Random Forests
 

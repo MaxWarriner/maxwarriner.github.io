@@ -400,7 +400,7 @@ a short femur, indicating stunted growth or a generally short stature.
 Chemical data collected included measurements of the isotopes
 \(δ^{13}C\) and \(δ^{15}N\) in bone collagen, which are theorized to be
 linked to dietary differences potentially caused by famine. Lastly, the
-age-at-death was also included in the model ((Godde et al. 2025)).
+age-at-death was also included in the model (Godde et al. 2025).
 
 \subsection{Goal of Statistical
 Analysis}\label{goal-of-statistical-analysis}
@@ -516,12 +516,13 @@ categorical variables based on the other variables available in the
 dataset. The authors say that this imputation is due to many of the
 skeletons examined being too damaged or incomplete to be usable. Still,
 much of the data for nitrogen and carbon is missing in the dataset I was
-able to download. Because the class imbalance is very large, and there
-are very few samples for skeletons indicating death by plague, I decided
-to impute the data again, also using the \emph{missForest()} package, so
-I didn't have to filter off nearly half of the plague samples. It's not
-ideal, but I think the benefits of imputing those two variables outweigh
-the cons of missing information.
+able to download, presumably due to the inability to measure those
+isotopes for specific cemeteries. Because the class imbalance is very
+large, and there are very few samples for skeletons indicating death by
+plague, I decided to impute the data again, also using the
+\emph{missForest()} package, so I didn't have to filter off nearly half
+of the plague samples. It's not ideal, but I think the benefits of
+imputing those two variables outweigh the cons of missing information.
 
 \normalsize
 
@@ -604,12 +605,12 @@ Term & VIF & Lower CI & Upper CI \\
 \bottomrule\noalign{}
 \endlastfoot
 Sex & 1.137 & 1.116 & 1.157 \\
-Nitrogen & 1.052 & 1.039 & 1.063 \\
-Carbon Quartile & 1.192 & 1.167 & 1.216 \\
-Death Age & 1.114 & 1.094 & 1.131 \\
+Nitrogen & 1.052 & 1.039 & 1.064 \\
+Carbon Quartile & 1.191 & 1.167 & 1.215 \\
+Death Age & 1.113 & 1.093 & 1.130 \\
 CO & 1.035 & 1.024 & 1.044 \\
-LEG & 1.056 & 1.043 & 1.068 \\
-Short Femur & 1.035 & 1.025 & 1.045 \\
+LEG & 1.055 & 1.042 & 1.067 \\
+Short Femur & 1.036 & 1.025 & 1.045 \\
 
 \end{longtable}
 
@@ -686,7 +687,7 @@ AIC & AICc & BIC & RMSE & Sigma & R2\_Tjur \\
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-7409.398 & 7409.7 & 7594.06 & 0.384 & 1.169 & 0.093 \\
+7413.658 & 7413.961 & 7598.321 & 0.384 & 1.17 & 0.093 \\
 
 \end{longtable}
 
@@ -694,7 +695,7 @@ AIC & AICc & BIC & RMSE & Sigma & R2\_Tjur \\
 
 \normalsize
 
-The Tjur's \(R^2 = 0.093\), which is very weak.
+The Tjur's \(R^2 = 0.092\), which is very weak.
 
 Later we'll see an (arguably) more reliable testing of model fit with
 cross validation.
@@ -737,15 +738,15 @@ Cohen's W
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Sex & 29.822 & 2 & \textless0.001 & *** & 0.074 \\
-Nitrogen & 338.695 & 2 & \textless0.001 & *** & 0.250 \\
-Carbon Quartile & 88.842 & 6 & \textless0.001 & *** & 0.128 \\
-Death Age & 30.342 & 2 & \textless0.001 & *** & 0.075 \\
-CO & 33.822 & 2 & \textless0.001 & *** & 0.079 \\
-LEH & 44.828 & 2 & \textless0.001 & *** & 0.091 \\
-Short Femur & 10.790 & 2 & 0.005 & ** & 0.045 \\
-Sex : Nitrogen & 30.595 & 2 & \textless0.001 & *** & 0.075 \\
-Sex : Carbon Quartile & 34.598 & 6 & \textless0.001 & *** & 0.080 \\
+Sex & 30.148 & 2 & \textless0.001 & *** & 0.075 \\
+Nitrogen & 338.303 & 2 & \textless0.001 & *** & 0.250 \\
+Carbon Quartile & 85.026 & 6 & \textless0.001 & *** & 0.125 \\
+Death Age & 29.965 & 2 & \textless0.001 & *** & 0.074 \\
+CO & 33.413 & 2 & \textless0.001 & *** & 0.079 \\
+LEH & 45.667 & 2 & \textless0.001 & *** & 0.092 \\
+Short Femur & 10.946 & 2 & 0.004 & ** & 0.045 \\
+Sex : Nitrogen & 29.835 & 2 & \textless0.001 & *** & 0.074 \\
+Sex : Carbon Quartile & 35.191 & 6 & \textless0.001 & *** & 0.081 \\
 
 \end{longtable}
 
@@ -760,26 +761,33 @@ Testing the coefficients:
 
 \normalsize
 
+\normalsize
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(sum[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{14}\NormalTok{, }\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{], }\AttributeTok{digits =} \DecValTok{3}\NormalTok{, }\AttributeTok{align =} \FunctionTok{c}\NormalTok{(}\StringTok{"c"}\NormalTok{, }\StringTok{"r"}\NormalTok{, }\StringTok{"r"}\NormalTok{, }\StringTok{"r"}\NormalTok{, }\StringTok{"r"}\NormalTok{, }\StringTok{"r"}\NormalTok{, }\StringTok{"r"}\NormalTok{, }\StringTok{"r"}\NormalTok{), }\AttributeTok{label =} \StringTok{"model\_sum\_famine"}\NormalTok{, }\AttributeTok{caption =} \StringTok{"Famine Model Summary"}\NormalTok{, }\AttributeTok{include.rownames =}\NormalTok{ F)}
+\end{Highlighting}
+\end{Shaded}
+
 {
 
 \begin{longtable}[]{@{}
-  >{\centering\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1010}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.3232}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0909}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0606}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0808}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0707}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1313}}
-  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1414}}@{}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.3708}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1011}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0674}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0787}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0787}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1461}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1573}}@{}}
 
-\caption{\label{tbl-model_sum}Model Summary}
+\caption{\label{tbl-model_sum_famine}Famine Model Summary}
 
 \tabularnewline
 
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\centering
-Response
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Term
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
 Estimate
@@ -798,54 +806,24 @@ Odds \% Change
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Famine & Intercept & -0.186 & 0.140 & -1.331 & 0.183 & & \\
-Famine & Sex = Male & -0.844 & 0.127 & -6.637 & \textless0.001 & *** &
--57 \\
-Famine & Nitrogen & -0.372 & 0.052 & -7.171 & \textless0.001 & *** &
--31.1 \\
-Famine & 2nd Quartile Carbon & 0.053 & 0.145 & 0.368 & 0.713 & & 5.5 \\
-Famine & 3rd Quartile Carbon & -0.044 & 0.130 & -0.335 & 0.737 & &
--4.3 \\
-Famine & 4th Quartile Carbon & 0.067 & 0.130 & 0.516 & 0.606 & & 6.9 \\
-Famine & Death Age & -0.004 & 0.002 & -1.926 & 0.054 & . & -0.4 \\
-Famine & CO Present & 0.328 & 0.061 & 5.400 & \textless0.001 & *** &
-38.8 \\
-Famine & LEH Present & -0.036 & 0.061 & -0.587 & 0.557 & & -3.5 \\
-Famine & Short Femur Present & -0.267 & 0.094 & -2.833 & 0.005 & ** &
--23.4 \\
-Famine & Sex = Male: Nitrogen & -0.337 & 0.077 & -4.351 & \textless0.001
-& *** & -28.6 \\
-Famine & Sex = Male: 2nd Quartile Carbon & 0.387 & 0.179 & 2.158 & 0.031
-& * & 47.3 \\
-Famine & Sex = Male: 3rd Quartile Carbon & 0.877 & 0.177 & 4.965 &
-\textless0.001 & *** & 140.5 \\
-Famine & Sex = Male: 4th Quartile Carbon & 0.707 & 0.176 & 4.015 &
-\textless0.001 & *** & 102.8 \\
-Plague & Intercept & -5.244 & 0.510 & -10.274 & \textless0.001 & *** &
--99.5 \\
-Plague & Sex = Male & -0.400 & 0.347 & -1.153 & 0.249 & & -33 \\
-Plague & Nitrogen & -0.830 & 0.095 & -8.731 & \textless0.001 & *** &
--56.4 \\
-Plague & 2nd Quartile Carbon & -1.751 & 0.660 & -2.652 & 0.008 & ** &
--82.6 \\
-Plague & 3rd Quartile Carbon & -0.574 & 0.401 & -1.433 & 0.152 & &
--43.7 \\
-Plague & 4th Quartile Carbon & -1.047 & 0.432 & -2.422 & 0.015 & * &
--64.9 \\
-Plague & Death Age & 0.032 & 0.007 & 4.758 & \textless0.001 & *** &
-3.3 \\
-Plague & CO Present & -0.354 & 0.240 & -1.476 & 0.14 & & -29.8 \\
-Plague & LEH Present & 1.565 & 0.265 & 5.906 & \textless0.001 & *** &
-378.5 \\
-Plague & Short Femur Present & 0.391 & 0.307 & 1.276 & 0.202 & & 47.9 \\
-Plague & Sex = Male: Nitrogen & -0.752 & 0.156 & -4.831 & \textless0.001
-& *** & -52.8 \\
-Plague & Sex = Male: 2nd Quartile Carbon & -0.099 & 0.816 & -0.121 &
-0.904 & & -9.4 \\
-Plague & Sex = Male: 3rd Quartile Carbon & -0.965 & 0.680 & -1.420 &
-0.156 & & -61.9 \\
-Plague & Sex = Male: 4th Quartile Carbon & -0.853 & 0.755 & -1.130 &
-0.258 & & -57.4 \\
+Intercept & -0.185 & 0.140 & -1.323 & 0.186 & & \\
+Sex = Male & -0.837 & 0.127 & -6.593 & \textless0.001 & *** & -56.7 \\
+Nitrogen & -0.372 & 0.052 & -7.172 & \textless0.001 & *** & -31.1 \\
+2nd Quartile Carbon & 0.058 & 0.145 & 0.398 & 0.69 & & 5.9 \\
+3rd Quartile Carbon & -0.082 & 0.129 & -0.636 & 0.525 & & -7.9 \\
+4th Quartile Carbon & 0.120 & 0.131 & 0.920 & 0.358 & & 12.8 \\
+Death Age & -0.004 & 0.002 & -1.964 & 0.05 & . & -0.4 \\
+CO Present & 0.325 & 0.061 & 5.358 & \textless0.001 & *** & 38.5 \\
+LEH Present & -0.038 & 0.061 & -0.621 & 0.535 & & -3.7 \\
+Short Femur Present & -0.271 & 0.094 & -2.877 & 0.004 & ** & -23.8 \\
+Sex = Male: Nitrogen & -0.335 & 0.077 & -4.324 & \textless0.001 & *** &
+-28.4 \\
+Sex = Male: 2nd Quartile Carbon & 0.377 & 0.179 & 2.102 & 0.036 & * &
+45.8 \\
+Sex = Male: 3rd Quartile Carbon & 0.912 & 0.176 & 5.169 & \textless0.001
+& *** & 148.9 \\
+Sex = Male: 4th Quartile Carbon & 0.652 & 0.176 & 3.696 & \textless0.001
+& *** & 91.9 \\
 
 \end{longtable}
 
@@ -872,6 +850,145 @@ death:
   Having a short femur was associated with a 24\% decrease in the odds
   of dying of famine (\(Z = -2.906, p = 0.004\))
 \end{itemize}
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(sum[}\DecValTok{115}\SpecialCharTok{:}\DecValTok{28}\NormalTok{, }\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{], }\AttributeTok{digits =} \DecValTok{3}\NormalTok{, }\AttributeTok{align =} \FunctionTok{c}\NormalTok{(}\StringTok{"c"}\NormalTok{, }\StringTok{"r"}\NormalTok{, }\StringTok{"r"}\NormalTok{, }\StringTok{"r"}\NormalTok{, }\StringTok{"r"}\NormalTok{, }\StringTok{"r"}\NormalTok{, }\StringTok{"r"}\NormalTok{, }\StringTok{"r"}\NormalTok{), }\AttributeTok{label =} \StringTok{"model\_sum\_plague"}\NormalTok{, }\AttributeTok{caption =} \StringTok{"Plague Model Summary"}\NormalTok{, }\AttributeTok{include.rownames =}\NormalTok{ F)}
+\end{Highlighting}
+\end{Shaded}
+
+{
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.3750}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1023}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0682}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0795}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.0682}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1477}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1591}}@{}}
+
+\caption{\label{tbl-model_sum_plague}Plague Model Summary}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+Term
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Estimate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+SE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Z
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+significance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Odds \% Change
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+NA & NA & NA & NA & NA & NA & NA \\
+Sex = Male: 4th Quartile Carbon & -0.85 & 0.765 & -1.111 & 0.266 & &
+-57.3 \\
+
+\end{longtable}
+
+}
+
+\normalsize
 
 Comparing the likelihood of dying to the plague against another type of
 death:
@@ -962,12 +1079,12 @@ Upper CI
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Female - Male & Other & -0.084 & 0.015 & -5.712 & \textless0.001 &
-\textless0.001 & -8.016 & -10.732 & -5.218 \\
-Female - Male & Famine & 0.076 & 0.014 & 5.248 & \textless0.001 &
-\textless0.001 & 7.903 & 4.746 & 11.154 \\
-Female - Male & Plague & 0.007 & 0.004 & 1.954 & 0.061 & 0.061 & 0.753 &
--0.036 & 1.548 \\
+Female - Male & Other & -0.084 & 0.015 & -5.735 & \textless0.001 &
+\textless0.001 & -8.041 & -10.754 & -5.246 \\
+Female - Male & Famine & 0.077 & 0.014 & 5.284 & \textless0.001 &
+\textless0.001 & 7.952 & 4.797 & 11.202 \\
+Female - Male & Plague & 0.007 & 0.004 & 1.910 & 0.066 & 0.066 & 0.735 &
+-0.053 & 1.529 \\
 
 \end{longtable}
 
@@ -1055,12 +1172,12 @@ Upper CI
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Other & 0.129 & 0.009 & 14.248 & \textless0.001 & \textless0.001 &
-13.765 & 11.675 & 15.894 \\
-Famine & -0.116 & 0.009 & -13.189 & \textless0.001 & \textless0.001 &
--10.968 & -12.560 & -9.347 \\
-Plague & -0.013 & 0.002 & -6.013 & \textless0.001 & \textless0.001 &
--1.271 & -1.700 & -0.840 \\
+Other & 0.129 & 0.009 & 14.234 & \textless0.001 & \textless0.001 &
+13.738 & 11.650 & 15.864 \\
+Famine & -0.116 & 0.009 & -13.173 & \textless0.001 & \textless0.001 &
+-10.944 & -12.534 & -9.324 \\
+Plague & -0.013 & 0.002 & -6.017 & \textless0.001 & \textless0.001 &
+-1.274 & -1.704 & -0.842 \\
 
 \end{longtable}
 
@@ -1158,42 +1275,42 @@ Upper CI
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-1st - 2nd & Other & 0.032 & 0.021 & 1.539 & 0.429 & 0.594 & 3.231 &
--2.432 & 9.223 \\
-1st - 3rd & Other & 0.069 & 0.021 & 3.378 & 0.011 & 0.033 & 7.195 &
-1.340 & 13.387 \\
-1st - 4th & Other & 0.073 & 0.020 & 3.560 & 0.007 & 0.031 & 7.546 &
-1.711 & 13.716 \\
-2nd - 3rd & Other & 0.038 & 0.021 & 1.818 & 0.286 & 0.429 & 3.840 &
--1.872 & 9.884 \\
-2nd - 4th & Other & 0.041 & 0.021 & 1.992 & 0.215 & 0.391 & 4.180 &
--1.507 & 10.195 \\
-3rd - 4th & Other & 0.003 & 0.021 & 0.159 & 0.999 & 0.999 & 0.327 &
--5.150 & 6.121 \\
-1st - 2nd & Famine & -0.058 & 0.020 & -2.880 & 0.036 & 0.086 & -5.633 &
--10.680 & -0.301 \\
-1st - 3rd & Famine & -0.088 & 0.020 & -4.405 & \textless0.001 & 0.007 &
--8.457 & -13.336 & -3.303 \\
-1st - 4th & Famine & -0.096 & 0.020 & -4.837 & \textless0.001 & 0.004 &
--9.177 & -13.981 & -4.105 \\
-2nd - 3rd & Famine & -0.030 & 0.021 & -1.478 & 0.464 & 0.596 & -2.993 &
--8.288 & 2.608 \\
-2nd - 4th & Famine & -0.038 & 0.020 & -1.873 & 0.262 & 0.429 & -3.756 &
--8.981 & 1.769 \\
-3rd - 4th & Famine & -0.008 & 0.020 & -0.387 & 0.98 & 0.999 & -0.787 &
--6.163 & 4.897 \\
-1st - 2nd & Plague & 0.026 & 0.007 & 3.839 & 0.003 & 0.020 & 2.652 &
-0.759 & 4.581 \\
-1st - 3rd & Plague & 0.019 & 0.007 & 2.852 & 0.038 & 0.086 & 1.906 &
-0.081 & 3.765 \\
-1st - 4th & Plague & 0.024 & 0.007 & 3.480 & 0.009 & 0.031 & 2.379 &
-0.508 & 4.286 \\
-2nd - 3rd & Plague & -0.007 & 0.004 & -1.986 & 0.217 & 0.391 & -0.727 &
--1.717 & 0.274 \\
-2nd - 4th & Plague & -0.003 & 0.003 & -0.911 & 0.799 & 0.899 & -0.266 &
--1.059 & 0.533 \\
-3rd - 4th & Plague & 0.005 & 0.004 & 1.241 & 0.607 & 0.728 & 0.464 &
--0.554 & 1.493 \\
+1st - 2nd & Other & 0.033 & 0.021 & 1.606 & 0.392 & 0.585 & 3.365 &
+-2.292 & 9.350 \\
+1st - 3rd & Other & 0.065 & 0.020 & 3.182 & 0.018 & 0.053 & 6.724 &
+0.927 & 12.854 \\
+1st - 4th & Other & 0.079 & 0.020 & 3.868 & 0.003 & 0.019 & 8.247 &
+2.358 & 14.474 \\
+2nd - 3rd & Other & 0.032 & 0.021 & 1.550 & 0.422 & 0.585 & 3.250 &
+-2.405 & 9.232 \\
+2nd - 4th & Other & 0.046 & 0.021 & 2.238 & 0.138 & 0.265 & 4.722 &
+-1.010 & 10.786 \\
+3rd - 4th & Other & 0.014 & 0.021 & 0.689 & 0.9 & 0.953 & 1.426 & -4.107
+& 7.279 \\
+1st - 2nd & Famine & -0.057 & 0.020 & -2.838 & 0.039 & 0.098 & -5.542 &
+-10.584 & -0.215 \\
+1st - 3rd & Famine & -0.083 & 0.020 & -4.160 & 0.001 & 0.013 & -7.971 &
+-12.853 & -2.815 \\
+1st - 4th & Famine & -0.102 & 0.020 & -5.114 & \textless0.001 & 0.002 &
+-9.708 & -14.500 & -4.648 \\
+2nd - 3rd & Famine & -0.026 & 0.020 & -1.274 & 0.587 & 0.704 & -2.571 &
+-7.863 & 3.024 \\
+2nd - 4th & Famine & -0.045 & 0.020 & -2.202 & 0.147 & 0.265 & -4.411 &
+-9.612 & 1.089 \\
+3rd - 4th & Famine & -0.019 & 0.020 & -0.935 & 0.786 & 0.885 & -1.888 &
+-7.201 & 3.728 \\
+1st - 2nd & Plague & 0.024 & 0.007 & 3.607 & 0.006 & 0.028 & 2.420 &
+0.583 & 4.291 \\
+1st - 3rd & Plague & 0.018 & 0.006 & 2.791 & 0.044 & 0.098 & 1.815 &
+0.039 & 3.622 \\
+1st - 4th & Plague & 0.023 & 0.007 & 3.450 & 0.009 & 0.033 & 2.315 &
+0.478 & 4.185 \\
+2nd - 3rd & Plague & -0.006 & 0.004 & -1.603 & 0.393 & 0.585 & -0.591 &
+-1.590 & 0.418 \\
+2nd - 4th & Plague & -0.001 & 0.003 & -0.333 & 0.987 & 0.987 & -0.103 &
+-0.944 & 0.745 \\
+3rd - 4th & Plague & 0.005 & 0.004 & 1.337 & 0.548 & 0.704 & 0.491 &
+-0.509 & 1.502 \\
 
 \end{longtable}
 
@@ -1286,12 +1403,12 @@ Upper CI
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Female - Male & Other & -0.068 & 0.018 & -3.838 & \textless0.001 & 0.001
-& -6.548 & -9.865 & -3.108 \\
-Female - Male & Famine & 0.066 & 0.017 & 3.812 & \textless0.001 & 0.001
-& 6.771 & 3.077 & 10.597 \\
-Female - Male & Plague & 0.002 & 0.003 & 0.808 & 0.426 & 0.426 & 0.221 &
--0.338 & 0.782 \\
+Female - Male & Other & -0.067 & 0.018 & -3.810 & \textless0.001 & 0.001
+& -6.496 & -9.813 & -3.058 \\
+Female - Male & Famine & 0.065 & 0.017 & 3.785 & \textless0.001 & 0.001
+& 6.715 & 3.027 & 10.535 \\
+Female - Male & Plague & 0.002 & 0.003 & 0.795 & 0.433 & 0.433 & 0.218 &
+-0.343 & 0.782 \\
 
 \end{longtable}
 
@@ -1387,77 +1504,77 @@ Upper CI
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-1st - 2nd & Other & Female & -0.004 & 0.035 & -0.112 & \textgreater0.999
-& \textgreater0.999 & -0.393 & -9.470 & 9.595 \\
-1st - 3rd & Other & Female & -0.019 & 0.031 & -0.598 & 0.932 &
-\textgreater0.999 & -1.847 & -9.856 & 6.873 \\
-1st - 4th & Other & Female & 0.003 & 0.031 & 0.092 & \textgreater0.999 &
-\textgreater0.999 & 0.290 & -7.958 & 9.278 \\
-2nd - 3rd & Other & Female & -0.015 & 0.030 & -0.492 & 0.96 &
-\textgreater0.999 & -1.460 & -9.188 & 6.924 \\
-2nd - 4th & Other & Female & 0.007 & 0.030 & 0.227 & 0.996 &
-\textgreater0.999 & 0.686 & -7.246 & 9.295 \\
-3rd - 4th & Other & Female & 0.022 & 0.026 & 0.839 & 0.835 &
-\textgreater0.999 & 2.178 & -4.738 & 9.596 \\
-1st - 2nd & Famine & Female & -0.024 & 0.034 & -0.694 & 0.899 &
-\textgreater0.999 & -2.355 & -11.097 & 7.246 \\
-1st - 3rd & Famine & Female & 0.005 & 0.030 & 0.154 & 0.999 &
-\textgreater0.999 & 0.468 & -7.537 & 9.167 \\
-1st - 4th & Famine & Female & -0.025 & 0.031 & -0.804 & 0.852 &
-\textgreater0.999 & -2.441 & -10.293 & 6.098 \\
-2nd - 3rd & Famine & Female & 0.029 & 0.030 & 0.963 & 0.771 &
-\textgreater0.999 & 2.892 & -5.099 & 11.555 \\
-2nd - 4th & Famine & Female & -0.001 & 0.030 & -0.029 &
-\textgreater0.999 & \textgreater0.999 & -0.088 & -7.910 & 8.399 \\
-3rd - 4th & Famine & Female & -0.029 & 0.025 & -1.160 & 0.657 &
-\textgreater0.999 & -2.896 & -9.387 & 4.061 \\
-1st - 2nd & Plague & Female & 0.028 & 0.011 & 2.590 & 0.068 & 0.174 &
-2.816 & -0.151 & 5.870 \\
-1st - 3rd & Plague & Female & 0.014 & 0.011 & 1.294 & 0.575 &
-\textgreater0.999 & 1.407 & -1.540 & 4.443 \\
-1st - 4th & Plague & Female & 0.022 & 0.011 & 2.069 & 0.188 & 0.423 &
-2.205 & -0.695 & 5.190 \\
-2nd - 3rd & Plague & Female & -0.014 & 0.007 & -2.070 & 0.188 & 0.423 &
--1.370 & -3.148 & 0.441 \\
-2nd - 4th & Plague & Female & -0.006 & 0.005 & -1.149 & 0.663 &
-\textgreater0.999 & -0.594 & -1.991 & 0.823 \\
-3rd - 4th & Plague & Female & 0.008 & 0.007 & 1.179 & 0.645 &
-\textgreater0.999 & 0.787 & -1.026 & 2.633 \\
-1st - 2nd & Other & Male & 0.068 & 0.022 & 3.114 & 0.021 & 0.068 & 6.987
-& 0.836 & 13.512 \\
-1st - 3rd & Other & Male & 0.158 & 0.027 & 5.907 & \textless0.001 &
-0.001 & 17.070 & 8.846 & 25.916 \\
-1st - 4th & Other & Male & 0.143 & 0.026 & 5.497 & \textless0.001 &
-0.001 & 15.326 & 7.441 & 23.790 \\
-2nd - 3rd & Other & Male & 0.090 & 0.029 & 3.137 & 0.02 & 0.068 & 9.425
-& 1.175 & 18.348 \\
-2nd - 4th & Other & Male & 0.075 & 0.028 & 2.674 & 0.057 & 0.157 & 7.795
-& -0.159 & 16.382 \\
-3rd - 4th & Other & Male & -0.015 & 0.032 & -0.467 & 0.966 &
-\textgreater0.999 & -1.490 & -9.757 & 7.535 \\
-1st - 2nd & Famine & Male & -0.092 & 0.021 & -4.384 & \textless0.001 &
-0.006 & -8.801 & -13.886 & -3.415 \\
-1st - 3rd & Famine & Male & -0.181 & 0.026 & -6.947 & \textless0.001 &
-0.001 & -16.590 & -22.329 & -10.426 \\
-1st - 4th & Famine & Male & -0.168 & 0.025 & -6.620 & \textless0.001 &
-0.001 & -15.449 & -21.102 & -9.390 \\
-2nd - 3rd & Famine & Male & -0.089 & 0.029 & -3.127 & 0.02 & 0.068 &
--8.541 & -15.398 & -1.127 \\
-2nd - 4th & Famine & Male & -0.076 & 0.028 & -2.709 & 0.052 & 0.157 &
--7.290 & -14.099 & 0.059 \\
-3rd - 4th & Famine & Male & 0.014 & 0.032 & 0.425 & 0.974 &
-\textgreater0.999 & 1.368 & -7.104 & 10.612 \\
-1st - 2nd & Plague & Male & 0.025 & 0.006 & 3.906 & 0.003 & 0.017 &
-2.489 & 0.743 & 4.266 \\
-1st - 3rd & Plague & Male & 0.024 & 0.007 & 3.625 & 0.006 & 0.027 &
-2.408 & 0.589 & 4.260 \\
-1st - 4th & Plague & Male & 0.025 & 0.007 & 3.827 & 0.004 & 0.018 &
-2.554 & 0.725 & 4.416 \\
-2nd - 3rd & Plague & Male & -0.001 & 0.003 & -0.258 & 0.994 &
-\textgreater0.999 & -0.079 & -0.915 & 0.763 \\
-2nd - 4th & Plague & Male & 0.001 & 0.003 & 0.229 & 0.996 &
-\textgreater0.999 & 0.063 & -0.686 & 0.818 \\
-3rd - 4th & Plague & Male & 0.001 & 0.003 & 0.432 & 0.972 &
+1st - 2nd & Other & Female & -0.001 & 0.035 & -0.026 & \textgreater0.999
+& \textgreater0.999 & -0.090 & -9.181 & 9.911 \\
+1st - 3rd & Other & Female & -0.027 & 0.031 & -0.867 & 0.822 &
+\textgreater0.999 & -2.646 & -10.533 & 5.936 \\
+1st - 4th & Other & Female & 0.016 & 0.032 & 0.510 & 0.956 &
+\textgreater0.999 & 1.626 & -6.772 & 10.780 \\
+2nd - 3rd & Other & Female & -0.026 & 0.030 & -0.873 & 0.819 &
+\textgreater0.999 & -2.558 & -10.144 & 5.668 \\
+2nd - 4th & Other & Female & 0.017 & 0.030 & 0.563 & 0.942 &
+\textgreater0.999 & 1.717 & -6.343 & 10.472 \\
+3rd - 4th & Other & Female & 0.043 & 0.026 & 1.674 & 0.356 & 0.712 &
+4.388 & -2.674 & 11.961 \\
+1st - 2nd & Famine & Female & -0.023 & 0.034 & -0.683 & 0.903 &
+\textgreater0.999 & -2.316 & -11.045 & 7.270 \\
+1st - 3rd & Famine & Female & 0.014 & 0.030 & 0.471 & 0.965 &
+\textgreater0.999 & 1.434 & -6.594 & 10.153 \\
+1st - 4th & Famine & Female & -0.037 & 0.031 & -1.200 & 0.632 &
+\textgreater0.999 & -3.640 & -11.437 & 4.842 \\
+2nd - 3rd & Famine & Female & 0.038 & 0.029 & 1.283 & 0.581 &
+\textgreater0.999 & 3.839 & -4.160 & 12.506 \\
+2nd - 4th & Famine & Female & -0.014 & 0.030 & -0.455 & 0.968 &
+\textgreater0.999 & -1.356 & -9.119 & 7.071 \\
+3rd - 4th & Famine & Female & -0.051 & 0.025 & -2.026 & 0.203 & 0.459 &
+-5.003 & -11.351 & 1.800 \\
+1st - 2nd & Plague & Female & 0.024 & 0.011 & 2.302 & 0.122 & 0.313 &
+2.463 & -0.452 & 5.464 \\
+1st - 3rd & Plague & Female & 0.013 & 0.011 & 1.190 & 0.638 &
+\textgreater0.999 & 1.266 & -1.615 & 4.231 \\
+1st - 4th & Plague & Female & 0.021 & 0.010 & 2.022 & 0.204 & 0.459 &
+2.118 & -0.732 & 5.049 \\
+2nd - 3rd & Plague & Female & -0.012 & 0.007 & -1.755 & 0.315 & 0.668 &
+-1.169 & -2.960 & 0.655 \\
+2nd - 4th & Plague & Female & -0.003 & 0.005 & -0.615 & 0.926 &
+\textgreater0.999 & -0.337 & -1.819 & 1.167 \\
+3rd - 4th & Plague & Female & 0.008 & 0.006 & 1.291 & 0.576 &
+\textgreater0.999 & 0.842 & -0.930 & 2.645 \\
+1st - 2nd & Other & Male & 0.067 & 0.022 & 3.100 & 0.021 & 0.07 & 6.940
+& 0.803 & 13.451 \\
+1st - 3rd & Other & Male & 0.157 & 0.027 & 5.888 & \textless0.001 &
+0.001 & 16.996 & 8.783 & 25.829 \\
+1st - 4th & Other & Male & 0.142 & 0.026 & 5.492 & \textless0.001 &
+0.001 & 15.299 & 7.421 & 23.755 \\
+2nd - 3rd & Other & Male & 0.090 & 0.029 & 3.134 & 0.02 & 0.07 & 9.403 &
+1.165 & 18.313 \\
+2nd - 4th & Other & Male & 0.075 & 0.028 & 2.684 & 0.055 & 0.153 & 7.816
+& -0.131 & 16.396 \\
+3rd - 4th & Other & Male & -0.015 & 0.032 & -0.456 & 0.968 &
+\textgreater0.999 & -1.451 & -9.715 & 7.570 \\
+1st - 2nd & Famine & Male & -0.091 & 0.021 & -4.318 & \textless0.001 &
+0.007 & -8.661 & -13.746 & -3.275 \\
+1st - 3rd & Famine & Male & -0.180 & 0.026 & -6.909 & \textless0.001 &
+0.001 & -16.503 & -22.247 & -10.335 \\
+1st - 4th & Famine & Male & -0.167 & 0.025 & -6.596 & \textless0.001 &
+0.001 & -15.394 & -21.050 & -9.333 \\
+2nd - 3rd & Famine & Male & -0.090 & 0.028 & -3.150 & 0.019 & 0.07 &
+-8.586 & -15.430 & -1.189 \\
+2nd - 4th & Famine & Male & -0.077 & 0.028 & -2.745 & 0.048 & 0.145 &
+-7.372 & -14.165 & -0.041 \\
+3rd - 4th & Famine & Male & 0.013 & 0.032 & 0.413 & 0.976 &
+\textgreater0.999 & 1.328 & -7.134 & 10.562 \\
+1st - 2nd & Plague & Male & 0.023 & 0.006 & 3.783 & 0.004 & 0.02 & 2.377
+& 0.656 & 4.127 \\
+1st - 3rd & Plague & Male & 0.023 & 0.006 & 3.602 & 0.006 & 0.028 &
+2.367 & 0.568 & 4.198 \\
+1st - 4th & Plague & Male & 0.025 & 0.007 & 3.809 & 0.004 & 0.02 & 2.512
+& 0.705 & 4.351 \\
+2nd - 3rd & Plague & Male & 0.000 & 0.003 & -0.032 & \textgreater0.999 &
+\textgreater0.999 & -0.010 & -0.873 & 0.860 \\
+2nd - 4th & Plague & Male & 0.001 & 0.003 & 0.458 & 0.968 &
+\textgreater0.999 & 0.132 & -0.652 & 0.922 \\
+3rd - 4th & Plague & Male & 0.001 & 0.003 & 0.431 & 0.973 &
 \textgreater0.999 & 0.142 & -0.754 & 1.047 \\
 
 \end{longtable}
@@ -1483,7 +1600,7 @@ Based on the model (see table for statistics):
   men but indiscernible for women.
 \end{itemize}
 
-\subsection{Effect of Age at Death}\label{effect-of-age-at-death}
+\subsubsection{Effect of Age at Death}\label{effect-of-age-at-death}
 
 Next, we'll see how the age at death affects the probability of each
 death type:
@@ -1547,12 +1664,12 @@ Upper CI
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Other & \textless0.001 & \textless0.001 & 1.219 & 0.233 & 0.233 & 0.054
-& -0.037 & 0.145 \\
-Famine & \textless0.001 & \textless0.001 & -2.291 & 0.03 & 0.045 &
--0.100 & -0.189 & -0.011 \\
-Plague & \textless0.001 & \textless0.001 & 4.176 & \textless0.001 &
-\textless0.001 & 0.046 & 0.023 & 0.069 \\
+Other & \textless0.001 & \textless0.001 & 1.264 & 0.217 & 0.217 & 0.056
+& -0.035 & 0.146 \\
+Famine & \textless0.001 & \textless0.001 & -2.322 & 0.028 & 0.042 &
+-0.101 & -0.190 & -0.012 \\
+Plague & \textless0.001 & \textless0.001 & 4.152 & \textless0.001 &
+\textless0.001 & 0.045 & 0.023 & 0.068 \\
 
 \end{longtable}
 
@@ -1578,7 +1695,7 @@ Plague & \textless0.001 & \textless0.001 & 4.176 & \textless0.001 &
 
 \textbf{Note: All the effects are very minor.}
 
-\subsection{Effect of Cribra
+\subsubsection{Effect of Cribra
 Orbitalia}\label{effect-of-cribra-orbitalia}
 
 Testing the effect of Cribra Orbitalia on each death type:
@@ -1645,12 +1762,12 @@ Upper CI
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Absent - Present & Other & 0.070 & 0.014 & 5.023 & \textless0.001 &
-\textless0.001 & 7.289 & 4.255 & 10.412 \\
-Absent - Present & Famine & -0.077 & 0.014 & -5.555 & \textless0.001 &
-\textless0.001 & -7.382 & -9.964 & -4.726 \\
-Absent - Present & Plague & 0.006 & 0.003 & 1.924 & 0.065 & 0.065 &
-0.635 & -0.041 & 1.315 \\
+Absent - Present & Other & 0.070 & 0.014 & 4.979 & \textless0.001 &
+\textless0.001 & 7.221 & 4.189 & 10.341 \\
+Absent - Present & Famine & -0.076 & 0.014 & -5.513 & \textless0.001 &
+\textless0.001 & -7.326 & -9.909 & -4.669 \\
+Absent - Present & Plague & 0.006 & 0.003 & 1.934 & 0.063 & 0.063 &
+0.638 & -0.038 & 1.319 \\
 
 \end{longtable}
 
@@ -1674,7 +1791,7 @@ Based on the model:
   by 0.061 (non-statistically-significant).
 \end{itemize}
 
-\subsection{Effect of Linear Enamel
+\subsubsection{Effect of Linear Enamel
 Hypoplasia}\label{effect-of-linear-enamel-hypoplasia}
 
 Testing the effect of Linear Enamel Hypoplasia on each death type:
@@ -1742,12 +1859,12 @@ Upper CI
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Absent - Present & Other & 0.004 & 0.014 & 0.264 & 0.793 & 0.793 & 0.375
-& -2.493 & 3.328 \\
-Absent - Present & Famine & 0.015 & 0.014 & 1.047 & 0.304 & 0.456 &
-1.468 & -1.385 & 4.405 \\
-Absent - Present & Plague & -0.018 & 0.004 & -4.586 & \textless0.001 &
-\textless0.001 & -1.815 & -2.616 & -1.009 \\
+Absent - Present & Other & 0.003 & 0.014 & 0.237 & 0.814 & 0.814 & 0.336
+& -2.526 & 3.282 \\
+Absent - Present & Famine & 0.015 & 0.014 & 1.082 & 0.289 & 0.433 &
+1.515 & -1.335 & 4.447 \\
+Absent - Present & Plague & -0.018 & 0.004 & -4.612 & \textless0.001 &
+\textless0.001 & -1.822 & -2.621 & -1.017 \\
 
 \end{longtable}
 
@@ -1771,7 +1888,7 @@ Based on the model:
   adjusted-\(p < 0.001\)).
 \end{itemize}
 
-\subsection{Effect of Short Femur}\label{effect-of-short-femur}
+\subsubsection{Effect of Short Femur}\label{effect-of-short-femur}
 
 Testing the effect of a short femur on each death type:
 
@@ -1838,12 +1955,12 @@ Upper CI
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Absent - Present & Other & -0.056 & 0.021 & -2.665 & 0.013 & 0.019 &
--5.479 & -9.485 & -1.295 \\
-Absent - Present & Famine & 0.063 & 0.021 & 3.024 & 0.005 & 0.016 &
-6.489 & 2.049 & 11.122 \\
-Absent - Present & Plague & -0.007 & 0.005 & -1.343 & 0.190 & 0.190 &
--0.650 & -1.634 & 0.343 \\
+Absent - Present & Other & -0.057 & 0.021 & -2.715 & 0.011 & 0.017 &
+-5.576 & -9.576 & -1.398 \\
+Absent - Present & Famine & 0.064 & 0.021 & 3.068 & 0.005 & 0.014 &
+6.581 & 2.140 & 11.216 \\
+Absent - Present & Plague & -0.006 & 0.005 & -1.317 & 0.198 & 0.198 &
+-0.635 & -1.614 & 0.354 \\
 
 \end{longtable}
 
@@ -1889,9 +2006,9 @@ regression} article. For our 10-fold CV we get this confusion matrix:
 \cmidrule(l{3pt}r{3pt}){2-4}
 Prediction & Other & Famine & Plague\\
 \midrule
-Other & 2970 & 1408 & 58\\
-Famine & 314 & 597 & 41\\
-Plague & 11 & 0 & 6\\
+Other & 2967 & 1421 & 57\\
+Famine & 318 & 584 & 43\\
+Plague & 10 & 0 & 5\\
 \bottomrule
 
 \end{longtable}
@@ -1960,12 +2077,12 @@ Balanced Accuracy
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Class: Other & 0.901 & 0.305 & 0.670 & 0.665 & 0.670 & 0.901 & 0.768 &
-0.610 & 0.549 & 0.821 & 0.603 \\
-Class: Famine & 0.298 & 0.896 & 0.627 & 0.684 & 0.627 & 0.298 & 0.404 &
-0.371 & 0.110 & 0.176 & 0.597 \\
-Class: Plague & 0.057 & 0.998 & 0.353 & 0.982 & 0.353 & 0.057 & 0.098 &
-0.019 & 0.001 & 0.003 & 0.528 \\
+Class: Other & 0.900 & 0.300 & 0.667 & 0.658 & 0.667 & 0.900 & 0.767 &
+0.610 & 0.549 & 0.822 & 0.600 \\
+Class: Famine & 0.291 & 0.894 & 0.618 & 0.681 & 0.618 & 0.291 & 0.396 &
+0.371 & 0.108 & 0.175 & 0.593 \\
+Class: Plague & 0.048 & 0.998 & 0.333 & 0.981 & 0.333 & 0.048 & 0.083 &
+0.019 & 0.001 & 0.003 & 0.523 \\
 
 \end{longtable}
 
@@ -1978,11 +2095,17 @@ A few things to note:
 \begin{itemize}
 \tightlist
 \item
-  The model is quite poor at correctly predicting a death from the
-  plague when that's the truth (37.5\%).
+  The model is poor at correctly predicting a death from the plague when
+  that's the truth (5.7\%).
 \item
-  The model is equally as good at discriminating other vs famine, as
-  both have a sensitivity between 60-70\%.
+  The model is also poor at correctly predicting a death from famine
+  when that's the truth (29.2\%).
+\item
+  The model does well at correctly predicting other when that's the
+  truth (90.0\%), though struggles to tell when it's not in the other
+  category (30.0\%).
+\item
+  All three classes have a similar balanced accuracy between 50-60\%.
 \end{itemize}
 
 \subsection{ROC}\label{roc}
@@ -2084,12 +2207,168 @@ lesser probability of being in the famine class
 
 The imbalance of the categories, particularly the very low amount of
 plague cases compared to the other classes is very notable when looking
-at the cross validation results (Table~\ref{tbl-caret}). The model leans
-heavily toward the other class, while comparatively struggling to
-predict f
+at the cross validation results (Table~\ref{tbl-conf_matrix}). The model
+leans heavily toward the other class, while comparatively struggling to
+predict famine or plague (Table~\ref{tbl-caret}). While the ROC and AUC
+measures are okay, and even appear quite strong for the plague class
+(Figure~\ref{fig-ROC}), the rest of the statistics tell a story of a
+quite limited prediction model, even if the inference about each
+predictor are promising.
 
 \section{Comparisons With the
 Article}\label{comparisons-with-the-article}
+
+As I said previously, the authors of this study employ a \emph{slightly}
+different model than the standard multinomial model I used. So unlike
+other articles where I try to replicate the analysis exactly, the
+comparison against the article here will be less strict and
+particularly.
+
+\subsection{Results}\label{results}
+
+Here's the general model summary provided by the authors in the article
+which we'll compare to my model summary
+(Table~\ref{tbl-model_sum_famine}; Table~\ref{tbl-model_sum_plague}):
+
+\begin{figure}[H]
+
+\caption{Paper Model Summary. Source: Godde et al.}
+
+{\centering \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{paper_model.png}
+
+}
+
+\end{figure}%
+
+The first thing I noticed was the addition of the ``Median date''
+predictor. I didn't think to add this into the model because the data
+needed isn't actually included in the data they provide in the article.
+Apparently the median date refers to the approximate date of the burials
+based on the cemeteries. I'm not sure why they didn't provide any
+reference to this metric, unless I'm missing something.
+
+The researchers also include a third model discriminating the plague
+against famine which I didn't include. I understand the additional
+benefit for interpretation, but I don't think the third model adds any
+extra extra statistical information that the first two models don't
+include, and if the third model is included in all the post-hoc analyses
+later, that's adding more \(p\)-value adjustments.
+
+For the model predicting famine against other we have the same
+significance evaluation for these predictors: Sex, Nitrogen, CO, LEH,
+Short Femur, Sex: 2nd Quartile Carbon, Sex: 3rd Quartile Carbon, and
+Sex: Nitrogen. We have different significance evaluations for: Death
+age, 2nd-4th Quartile Carbon, and Sex: 4th Quartile Carbon.
+
+For the model predicting the plague against other we have the same
+significance evaluation for these predictors: CO, LEH, Short Femur,
+Death Age, Nitrogen, 2nd-4th Quartile Carbon, Sex: 2nd-3rd Quartile
+Carbon, and Sex: Nitrogen. We have difference significance evaluations
+for: Sex \& Sex: 4th Quartile Carbon.
+
+These differences could be due to the different model types, difference
+in imputations, or the added effect of the date predictor in their
+model.
+
+A substantial difference I noticed was the opposite direction that the
+sex variable had in the two famine models. For the article, a female
+skeleton was predicted to be less likely to die from famine, whereas our
+model predicts the opposite (Figure~\ref{fig-emm_sex}). In our model,
+female skeletons have a 0.08 greater probability of dying from famine
+than male skeletons (Table~\ref{tbl-emm_sex}). This seems like a very
+different conclusion, so it's hard for me to imagine why the models
+would disagree that much.
+
+When the authors say:
+
+\begin{quote}
+``\ldots females who died of famine were more likely to have third
+quartile (51--75\% of the data) and second quartile (26--50\% of the
+data) \(δ^{13}C\) as opposed to first quartile\ldots{}''
+\end{quote}
+
+My model doesn't find a discernible difference between those contrasts
+(Table~\ref{tbl-emm_carbon_sex}).
+
+I also would like to note that generally, when the authors discuss the
+effect of nitrogen, like here:
+
+\begin{quote}
+``\ldots individuals who died of famine were\ldots{} more likely to have
+lower \(δ^{15}N\).''
+\end{quote}
+
+and here:
+
+\begin{quote}
+``\ldots females who died of famine were more likely to have\ldots{}
+higher \(δ^{15}N\).''
+\end{quote}
+
+I can't be certain that the authors observed the same non-linear pattern
+as I did (Figure~\ref{fig-emtrend_nitrogen};
+Figure~\ref{fig-emtrend_nitrogen_sex}), though if they did, I think
+pointing that out with a little more detail would be a more truthful
+analysis of the effect of nitrogen on the model.
+
+For the plague model, once again, the direction of the coefficient for
+sex is reversed. The authors note that women are less likely to die of
+the plague, whereas in our model women were discernibly \emph{more}
+likely to die of the plague (Table~\ref{tbl-emm_sex}).
+
+For the effect of carbon in the plague model, the authors say:
+
+\begin{quote}
+``\ldots{} individuals who died of plague were\ldots{} less likely to
+have \(δ^{13}C\) in the second and third quartiles as opposed to the
+first quartile, higher fourth quartile \(δ^{13}C\) values\ldots{}''
+\end{quote}
+
+This implies that the direction switches for the fourth quantile versus
+the second and third quantiles, which is not the case in our model,
+where the direction stays the same (Table~\ref{tbl-emm_carbon}).
+
+A small difference is that the authors note a significant difference in
+fourth quartile vs.~1st quartile carbon in females who died of the
+plague, which we don't see a discernible difference in our model
+(Table~\ref{tbl-emm_carbon_sex}). They note a similar significant
+difference between men and women in nitrogen levels for those who died
+of the plague, which is not a discernible difference we notice in our
+model (Table~\ref{tbl-emt_nitrogen_sex}).
+
+Surprisingly, the authors don't mention anything about the model's
+ability to predict and discriminate between classes. I don't know if
+their results were very similar to mine, but we're left to speculate
+about the reasons why these are left out. It could be true that
+displaying that the accuracy is in-fact lower than the
+no-information-rate would do a lot to invalidate some of the claims they
+make later in the discussion.
+
+\subsection{Discussion}\label{discussion}
+
+The first sentence in the discussion reads:
+
+\begin{quote}
+``The profiles of individuals who died of famine, plague of 1361, and
+other causes of death are very different.''
+\end{quote}
+
+I think this bold statement is directly related to the authors not
+showing any prediction results from the model. If their statement is
+true, then you'd expect the model to be able to more easily discriminate
+between the classes, which simply isn't true, at least in the case of
+our standard multinomial model. Earlier in the article, the authors
+mention using the specific version of multinomial regression because,
+partly, its ability to detect statistical significance. While I don't
+necessarily disagree with their findings of statistical significance, I
+do really wish those findings were put in context with the magnitude of
+the observed effects. Take a look at almost all of the plots I displayed
+earlier, and you will see almost entirely miniscule or neglible effects,
+which could be part of the reason the model struggles so much in
+predictions. It remains my conclusion that while the effects \emph{are}
+discernibly there, if they are so small that a model combining all of
+them struggles to tell each data point apart so much, as a researcher it
+behooves you to at least mention that.
 
 \section{Acknowledgement}\label{acknowledgement}
 
@@ -2120,6 +2399,8 @@ conversation}.
   \emph{ggthemes} for \emph{theme\_clean()} (Arnold 2024)
 \item
   \emph{patchwork} for combined plots (Pedersen 2025)
+\item
+  \emph{nnet} for multinomial model fitting (Venables and Ripley 2002)
 \item
   \emph{car} for the ANOVA test (Fox and Weisberg 2019)
 \item
@@ -2181,6 +2462,10 @@ Curves.''} \emph{BMC Bioinformatics} 12: 77.
 Schloerke, Barret, Di Cook, Joseph Larmarange, et al. 2025.
 \emph{GGally: Extension to 'Ggplot2'}.
 \url{https://CRAN.R-project.org/package=GGally}.
+
+\bibitem[\citeproctext]{ref-nnet}
+Venables, W. N., and B. D. Ripley. 2002. \emph{Modern Applied Statistics
+with s}. Fourth. Springer. \url{https://www.stats.ox.ac.uk/pub/MASS4/}.
 
 \bibitem[\citeproctext]{ref-ggplot2}
 Wickham, Hadley. 2016. \emph{Ggplot2: Elegant Graphics for Data
