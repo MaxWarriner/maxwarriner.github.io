@@ -223,6 +223,8 @@ For nominal prediction models this adapted to the loss for each class:
 
 Where $\mu{i}$ and $\mu_{ij}$ are the predicted probabilities of each data point belonging to different groups. 
 
+After determining the errors, the models use gradient descent style methods to point the model in the best direction when updating the weights and biases. 
+
 ### Connection To Other Models
 
 Neural networks share many characteristics with linear and generalized linear models. For example:
@@ -285,7 +287,7 @@ dat$nitrogen <- as.vector(scale(dat$nitrogen))
 For more comments on this imputation, see the [multinomial article](../multinomial/WriteUp.qmd). 
 
 ```{r}
-
+set.seed(13)
 dat <- missForest(as.data.frame(dat))
 dat <- dat$ximp
 
@@ -395,7 +397,7 @@ for (i in 1:k) {
 
   # Recipe is fit on the training fold only
   transform <- recipe(death_cause ~ ., data = train) %>%
-    step_normalize(all_numeric_predictors()) %>%         # mean 0, sd 1
+    step_normalize(all_numeric_predictors()) %>%  
     step_dummy(all_nominal_predictors(), one_hot = TRUE) %>%
     prep(training = train)
 
@@ -420,12 +422,13 @@ for (i in 1:k) {
   mod$compile(optimizer = optimizer_sgd(learning_rate = 0.1),
               loss = "categorical_crossentropy",
               metrics = list("accuracy"))
+  
+  counts <- table(train$death_cause)
+  w  <- sum(counts) / (length(counts) * counts)
+  sw <- np_array(as.numeric(w[as.integer(train$death_cause)]), dtype = "float32")
 
-  mod$fit(x = X_train,
-          y = y_train,
-          batch_size = as.integer(nrow(dat)),
-          epochs = 5000L,
-          verbose = 0L)
+  mod$fit(x = X_train, y = y_train, sample_weight = sw,
+        batch_size = as.integer(nrow(X_train)), epochs = 5000L, verbose = 0L)
   
   predictions[folds == i,] <- mod$predict(X_test, verbose = 0L)
   predictions_temp <- mod$predict(X_test, verbose = 0L)
@@ -434,8 +437,8 @@ for (i in 1:k) {
 
 predicted_class <- factor(predicted_class, levels = levels(dat$death_cause))
 
-saveRDS(predictions, file = "Data Analysis II/neural/one_layer_preds.RDS")
-save_model(mod, "Data Analysis II/neural/one_layer_mod.keras")
+saveRDS(predictions, file = "Data Analysis II/neural/two_layer_weighted_preds.RDS")
+save_model(mod, "Data Analysis II/neural/two_layer_weighted_mod.keras")
 
 ```
 
@@ -447,7 +450,7 @@ And, a diagram of the last fold of the model looks like this:
 #| fig-cap: "One Hidden Layer Diagram"
 #| warning: false
 #| message: false
-#| fig-width: 18
+#| fig-width: 20
 #| fig-height: 10
 
 #mod <- load_model("Data Analysis II/neural/one_layer_mod.keras")
@@ -511,6 +514,8 @@ stats <- caret::confusionMatrix(table(predicted_class, dat$death_cause))
 knitr::kable(stats$byClass, digits = 3, label = "mod1_classes", caption = "1 Hidden Layer Model Class Statistics", include.rownames = T)
 ```
 
+Compared to the multinomial results ([@tbl-multinomial_class]), the neural network improves the overall accuracy and the balanced accuracy for other and famine. Still, the model struggles to differentiate plague cases from the other cases, so much so that it just avoids predicting the plague at all. 
+
 
 ### 2 Hidden Layers
 
@@ -566,16 +571,21 @@ for (i in 1:k) {
               loss = "categorical_crossentropy",
               metrics = list("accuracy"))
 
-  mod$fit(x = X_train,
-          y = y_train,
-          batch_size = as.integer(nrow(dat)),
-          epochs = 5000L,
-          verbose = 0L)
+
+
+  counts <- table(train$death_cause)
+  w  <- sum(counts) / (length(counts) * counts)
+  sw <- np_array(as.numeric(w[as.integer(train$death_cause)]), dtype = "float32")
+
+  mod$fit(x = X_train, y = y_train, sample_weight = sw,
+        batch_size = as.integer(nrow(X_train)), epochs = 5000L, verbose = 0L)
   
   predictions[folds == i,] <- mod$predict(X_test, verbose = 0L)
   predictions_temp <- mod$predict(X_test, verbose = 0L)
   predicted_class[folds == i] <- levels(dat$death_cause)[max.col(predictions_temp)]
 }
+
+
 
 ```
 
@@ -587,7 +597,7 @@ And, a diagram of the last fold of the model looks like this:
 #| fig-cap: "Two Hidden Layers Diagram"
 #| warning: false
 #| message: false
-#| fig-width: 18
+#| fig-width: 20
 #| fig-height: 10
 
 #mod2 <- load_model("Data Analysis II/neural/two_layer_mod.keras")
@@ -604,6 +614,7 @@ b3 <- w[[6]]
 wts <- c(unlist(lapply(1:10, function(j) c(b1[j], W1[, j]))),
          unlist(lapply(1:6, function(l) c(b2[l], W2[, l]))),
          unlist(lapply(1:3, function(k) c(b3[k], W3[, k]))))
+
 
 
 plotnet(wts,
@@ -652,14 +663,145 @@ knitr::kable(stats$byClass, digits = 3, label = "mod2_classes", caption = "2 Hid
 ```
 
 
+Once again, the model does not predict that any of the data points are plague cases. Compared to the 1 hidden layer model, the accuracy is slightly higher, but not enough to really say that the extra hidden layer is necessary. 
+
+### Weighted Models
+
+To try and improve accuracy across the three classes, I added weights to the model so that the plague cases would be weighted more than the other classes. Both models performed similarly so I'll show the results for the 1 hidden layer model:
+
+
+```{r}
+#| label: tbl-mod_w_cm
+#| echo: false
+
+#mod_w_results <- readRDS('Data Analysis II/neural/one_layer_weighted_preds.RDS')
+mod_w_results <- readRDS('one_layer_weighted_preds.RDS')
+
+predicted_class <- levels(dat$death_cause)[max.col(mod_w_results)]
+predicted_class <- factor(predicted_class, levels = levels(dat$death_cause))
+
+cm <- table(Prediction = predicted_class, Truth = dat$death_cause)
+
+cm |>
+  as.data.frame.matrix() |>
+  tibble::rownames_to_column("Prediction") |>
+  kable(caption = "1 Hidden Layer & Weighted Confusion Matrix") |>
+  add_header_above(c(" " = 1, "Truth" = ncol(cm)))
+
+
+```
+
+::: {#mod_w_acc}
+This model had an overall accuracy of 67.68\%. 
+:::
+
+```{r}
+#| label: tbl-mod_w_classes
+#| echo: false
+
+
+stats <- caret::confusionMatrix(table(predicted_class, dat$death_cause))
+
+knitr::kable(stats$byClass, digits = 3, label = "mod_w_classes", caption = "1 Hidden Layer & Weighted Model Class Statistics", include.rownames = T)
+```
+
+Unsurprisingly, this model does a lot better at predicting the plague cases, however that is at a greater cost to the other classes and the overall accuracy of the model. 
+
+Because of this, we'll avoid weighting the models. 
+
 ## ROC
 
+We can directly plot the ROC curves of each model to see which performs best for each class:
+
+
+```{r}
+#| echo: false
+#| label: fig-ROC
+#| fig-cap: "Model ROC Curves Comparison"
+#| warning: false
+#| message: false
+#| fig-width: 10
+#| fig-height: 12
+
+#multinomial_results <- readRDS('Data Analysis II/neural/multinomial_resps.RDS')
+multinomial_results <- readRDS('multinomial_resps.RDS')
+
+#mod1_results <- as.data.frame(readRDS('Data Analysis II/neural/one_layer_preds.RDS'))
+mod1_results <- as.data.frame(readRDS('one_layer_preds.RDS'))
+
+#mod2_results <- as.data.frame(readRDS('Data Analysis II/neural/two_layer_preds.RDS'))
+mod2_results <- as.data.frame(readRDS('two_layer_preds.RDS'))
+
+multirocobj <- multiclass.roc(
+  response = as.numeric(dat$death_cause)-1,
+  predictor = as.data.frame(multinomial_results)
+)
+
+colnames(mod1_results) <- colnames(multinomial_results)
+
+one_layer_roc <-  multiclass.roc(
+  response = as.numeric(dat$death_cause)-1,
+  predictor = as.data.frame(mod1_results)
+)
+
+colnames(mod2_results) <- colnames(multinomial_results)
+
+two_layer_roc <-  multiclass.roc(
+  response = as.numeric(dat$death_cause)-1,
+  predictor = as.data.frame(mod2_results)
+)
+
+roc.plots <- list()
+n.regs <- 3L
+for (i in 1:n.regs) {
+  response <- ifelse(as.numeric(dat$death_cause)-1 == (i - 1), 1, 0)
+
+  multinomial_resps <- multinomial_results[[i]]
+  mod1_resps <- mod1_results[[i]]
+  mod2_resps <- mod2_results[[i]]
+
+  rocs <- list(
+    `Multinomial` = roc(response, multinomial_resps),
+    `One Layer NN` = roc(response, mod1_resps),
+    `Two Layer NN` = roc(response, mod2_resps)
+  )
+
+  roc.plots[[i]] <- ggroc(rocs) +
+    theme_bw() +
+    xlab("Specificity") +
+    ylab("Sensitivity") +
+    labs(colour = "Model") +  
+    geom_abline(
+      slope = 1,
+      intercept = 1, linetype = "dotted",
+      color = "red"
+    ) +
+    ggtitle(
+      paste("ROC Curve for ", c("Other", "Famine", "Plague")[i], " vs. Others", sep = ""),
+      paste("AUC: Multinomial = ", signif(rocs$Multinomial$auc, 3), ", One Layer NN = ", signif(rocs$`One Layer NN`$auc, 3), ", Two Layer NN = ", signif(rocs$`Two Layer NN`$auc,3))
+    )
+}
+
+
+patchwork::wrap_plots(roc.plots,
+  ncol = 1
+) + plot_annotation(title = paste("Multi-class AUC: Multinomial = ", signif(multirocobj$auc, 3), ", One Layer NN = ", signif(one_layer_roc$auc, 3), ", Two Layer NN = ", signif(two_layer_roc$auc,3)))
+
+```
+
+For the other and famine classes, both of the neural network models perform noticeably better than the original multinomial model. For the plague class, the models perform about the same. 
+
+
 ## Conclusions
+
+While adapting the original multinomial model to a neural network based model increased accuracy slightly, the bulk of the problems with the original model remain, and now the interpretability is completely lost. This concept is key to picking a model for a machine learning problem. While so-called 'black box' models like neural networks can often outperform more interpretable models like regression, the nature of the black box means that you have sacrificed that performance for understanding. For the dataset from this article, I'm leaning towards the conclusion that there simply isn't enough information to build a really robust and accurate prediction model. While I haven't exhausted all of the options, and I could try to test the data on other models like KNN, XGBoost, or Random Forest, I would guess that our results wouldn't change much (to be determined). In that case, the researchers of the article can at least take solace in the fact that they didn't actually have to sacrifice much in accuracy to obtain what they were really after, which was the interpretability of the predictor variables. 
+
+**Note: It's true that I didn't do a very thorough testing of different parameters, like testing out more combinations of node counts, activation functions, hidden layers, etc., but I would like to give my computer a break.**
 
 
 # AI Use
 
-All of the guidance given by generative AI for this article can be found in [this conversation](https://claude.ai/share/37007f99-2a10-4f4f-b939-b7124ed477a9). 
+All of the guidance given by generative AI for this article can be found in [this conversation](https://claude.ai/share/bd797abc-19cc-49ad-855a-b371ccb9a371). 
 
 # Statistical Packages Used
 
@@ -669,7 +811,7 @@ All of the guidance given by generative AI for this article can be found in [thi
 - *ggthemes* for *theme_clean()* [@ggthemes]
 - *caret* for cross-validation [@caret]
 - *pROC* for ROC curve and AUC analysis [@pROC]
-- *keras3* for Neural Network Model
-- *tidymodels* for neural network Python Environment
-- *tensorflow* for Python implementation
-- *NeuralNetTools* for plot of neural network diagrams
+- *keras3* for Neural Network Model [@keras3]
+- *tidymodels* for neural network environment [@tidymodels]
+- *tensorflow* for Python implementation [@tensorflow]
+- *NeuralNetTools* for plot of neural network diagrams [@NeuralNetTools]

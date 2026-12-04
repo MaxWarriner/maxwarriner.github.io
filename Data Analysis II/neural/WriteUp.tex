@@ -416,6 +416,10 @@ For nominal prediction models this adapted to the loss for each class:
 Where \(\mu{i}\) and \(\mu_{ij}\) are the predicted probabilities of
 each data point belonging to different groups.
 
+After determining the errors, the models use gradient descent style
+methods to point the model in the best direction when updating the
+weights and biases.
+
 \subsubsection{Connection To Other
 Models}\label{connection-to-other-models}
 
@@ -519,6 +523,7 @@ For more comments on this imputation, see the
 
 \begin{Shaded}
 \begin{Highlighting}[numbers=left,,]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{13}\NormalTok{)}
 \NormalTok{dat }\OtherTok{\textless{}{-}} \FunctionTok{missForest}\NormalTok{(}\FunctionTok{as.data.frame}\NormalTok{(dat))}
 \NormalTok{dat }\OtherTok{\textless{}{-}}\NormalTok{ dat}\SpecialCharTok{$}\NormalTok{ximp}
 \end{Highlighting}
@@ -560,7 +565,7 @@ the cross validation table:
 
 \begin{longtable}[t]{lrrr}
 
-\caption{\label{tbl-multinomial_cm}Cross Validation Confusion Matrix}
+\caption{\label{tbl-multinomial_cm}Multinomial Model Confusion Matrix}
 
 \tabularnewline
 
@@ -680,7 +685,7 @@ The structure of the one layer model follows as such:
 
   \CommentTok{\# Recipe is fit on the training fold only}
 \NormalTok{  transform }\OtherTok{\textless{}{-}} \FunctionTok{recipe}\NormalTok{(death\_cause }\SpecialCharTok{\textasciitilde{}}\NormalTok{ ., }\AttributeTok{data =}\NormalTok{ train) }\SpecialCharTok{\%\textgreater{}\%}
-    \FunctionTok{step\_normalize}\NormalTok{(}\FunctionTok{all\_numeric\_predictors}\NormalTok{()) }\SpecialCharTok{\%\textgreater{}\%}         \CommentTok{\# mean 0, sd 1}
+    \FunctionTok{step\_normalize}\NormalTok{(}\FunctionTok{all\_numeric\_predictors}\NormalTok{()) }\SpecialCharTok{\%\textgreater{}\%}  
     \FunctionTok{step\_dummy}\NormalTok{(}\FunctionTok{all\_nominal\_predictors}\NormalTok{(), }\AttributeTok{one\_hot =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
     \FunctionTok{prep}\NormalTok{(}\AttributeTok{training =}\NormalTok{ train)}
 
@@ -705,12 +710,13 @@ The structure of the one layer model follows as such:
 \NormalTok{  mod}\SpecialCharTok{$}\FunctionTok{compile}\NormalTok{(}\AttributeTok{optimizer =} \FunctionTok{optimizer\_sgd}\NormalTok{(}\AttributeTok{learning\_rate =} \FloatTok{0.1}\NormalTok{),}
               \AttributeTok{loss =} \StringTok{"categorical\_crossentropy"}\NormalTok{,}
               \AttributeTok{metrics =} \FunctionTok{list}\NormalTok{(}\StringTok{"accuracy"}\NormalTok{))}
+  
+\NormalTok{  counts }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(train}\SpecialCharTok{$}\NormalTok{death\_cause)}
+\NormalTok{  w  }\OtherTok{\textless{}{-}} \FunctionTok{sum}\NormalTok{(counts) }\SpecialCharTok{/}\NormalTok{ (}\FunctionTok{length}\NormalTok{(counts) }\SpecialCharTok{*}\NormalTok{ counts)}
+\NormalTok{  sw }\OtherTok{\textless{}{-}} \FunctionTok{np\_array}\NormalTok{(}\FunctionTok{as.numeric}\NormalTok{(w[}\FunctionTok{as.integer}\NormalTok{(train}\SpecialCharTok{$}\NormalTok{death\_cause)]), }\AttributeTok{dtype =} \StringTok{"float32"}\NormalTok{)}
 
-\NormalTok{  mod}\SpecialCharTok{$}\FunctionTok{fit}\NormalTok{(}\AttributeTok{x =}\NormalTok{ X\_train,}
-          \AttributeTok{y =}\NormalTok{ y\_train,}
-          \AttributeTok{batch\_size =} \FunctionTok{as.integer}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(dat)),}
-          \AttributeTok{epochs =} \DecValTok{5000}\NormalTok{L,}
-          \AttributeTok{verbose =} \DecValTok{0}\NormalTok{L)}
+\NormalTok{  mod}\SpecialCharTok{$}\FunctionTok{fit}\NormalTok{(}\AttributeTok{x =}\NormalTok{ X\_train, }\AttributeTok{y =}\NormalTok{ y\_train, }\AttributeTok{sample\_weight =}\NormalTok{ sw,}
+        \AttributeTok{batch\_size =} \FunctionTok{as.integer}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(X\_train)), }\AttributeTok{epochs =} \DecValTok{5000}\NormalTok{L, }\AttributeTok{verbose =} \DecValTok{0}\NormalTok{L)}
   
 \NormalTok{  predictions[folds }\SpecialCharTok{==}\NormalTok{ i,] }\OtherTok{\textless{}{-}}\NormalTok{ mod}\SpecialCharTok{$}\FunctionTok{predict}\NormalTok{(X\_test, }\AttributeTok{verbose =} \DecValTok{0}\NormalTok{L)}
 \NormalTok{  predictions\_temp }\OtherTok{\textless{}{-}}\NormalTok{ mod}\SpecialCharTok{$}\FunctionTok{predict}\NormalTok{(X\_test, }\AttributeTok{verbose =} \DecValTok{0}\NormalTok{L)}
@@ -719,8 +725,8 @@ The structure of the one layer model follows as such:
 
 \NormalTok{predicted\_class }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(predicted\_class, }\AttributeTok{levels =} \FunctionTok{levels}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{death\_cause))}
 
-\FunctionTok{saveRDS}\NormalTok{(predictions, }\AttributeTok{file =} \StringTok{"Data Analysis II/neural/one\_layer\_preds.RDS"}\NormalTok{)}
-\FunctionTok{save\_model}\NormalTok{(mod, }\StringTok{"Data Analysis II/neural/one\_layer\_mod.keras"}\NormalTok{)}
+\FunctionTok{saveRDS}\NormalTok{(predictions, }\AttributeTok{file =} \StringTok{"Data Analysis II/neural/two\_layer\_weighted\_preds.RDS"}\NormalTok{)}
+\FunctionTok{save\_model}\NormalTok{(mod, }\StringTok{"Data Analysis II/neural/two\_layer\_weighted\_mod.keras"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -754,7 +760,7 @@ The confusion matrix for this model gives us:
 
 \begin{longtable}[t]{lrrr}
 
-\caption{\label{tbl-mod1_cm}Cross Validation Confusion Matrix}
+\caption{\label{tbl-mod1_cm}1 Hidden Layer Model Confusion Matrix}
 
 \tabularnewline
 
@@ -840,6 +846,12 @@ Class: Plague & 0.000 & 1.000 & 0.000 & 0.981 & 0.000 & 0.000 & NaN &
 
 \normalsize
 
+Compared to the multinomial results (Table~\ref{tbl-multinomial_class}),
+the neural network improves the overall accuracy and the balanced
+accuracy for other and famine. Still, the model struggles to
+differentiate plague cases from the other cases, so much so that it just
+avoids predicting the plague at all.
+
 \subsubsection{2 Hidden Layers}\label{hidden-layers}
 
 To see if 2 hidden layers would improve model performance, I added an
@@ -897,21 +909,19 @@ of the last fold goes as such:
               \AttributeTok{loss =} \StringTok{"categorical\_crossentropy"}\NormalTok{,}
               \AttributeTok{metrics =} \FunctionTok{list}\NormalTok{(}\StringTok{"accuracy"}\NormalTok{))}
 
-\NormalTok{  mod}\SpecialCharTok{$}\FunctionTok{fit}\NormalTok{(}\AttributeTok{x =}\NormalTok{ X\_train,}
-          \AttributeTok{y =}\NormalTok{ y\_train,}
-          \AttributeTok{batch\_size =} \FunctionTok{as.integer}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(dat)),}
-          \AttributeTok{epochs =} \DecValTok{5000}\NormalTok{L,}
-          \AttributeTok{verbose =} \DecValTok{0}\NormalTok{L)}
+
+
+\NormalTok{  counts }\OtherTok{\textless{}{-}} \FunctionTok{table}\NormalTok{(train}\SpecialCharTok{$}\NormalTok{death\_cause)}
+\NormalTok{  w  }\OtherTok{\textless{}{-}} \FunctionTok{sum}\NormalTok{(counts) }\SpecialCharTok{/}\NormalTok{ (}\FunctionTok{length}\NormalTok{(counts) }\SpecialCharTok{*}\NormalTok{ counts)}
+\NormalTok{  sw }\OtherTok{\textless{}{-}} \FunctionTok{np\_array}\NormalTok{(}\FunctionTok{as.numeric}\NormalTok{(w[}\FunctionTok{as.integer}\NormalTok{(train}\SpecialCharTok{$}\NormalTok{death\_cause)]), }\AttributeTok{dtype =} \StringTok{"float32"}\NormalTok{)}
+
+\NormalTok{  mod}\SpecialCharTok{$}\FunctionTok{fit}\NormalTok{(}\AttributeTok{x =}\NormalTok{ X\_train, }\AttributeTok{y =}\NormalTok{ y\_train, }\AttributeTok{sample\_weight =}\NormalTok{ sw,}
+        \AttributeTok{batch\_size =} \FunctionTok{as.integer}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(X\_train)), }\AttributeTok{epochs =} \DecValTok{5000}\NormalTok{L, }\AttributeTok{verbose =} \DecValTok{0}\NormalTok{L)}
   
 \NormalTok{  predictions[folds }\SpecialCharTok{==}\NormalTok{ i,] }\OtherTok{\textless{}{-}}\NormalTok{ mod}\SpecialCharTok{$}\FunctionTok{predict}\NormalTok{(X\_test, }\AttributeTok{verbose =} \DecValTok{0}\NormalTok{L)}
 \NormalTok{  predictions\_temp }\OtherTok{\textless{}{-}}\NormalTok{ mod}\SpecialCharTok{$}\FunctionTok{predict}\NormalTok{(X\_test, }\AttributeTok{verbose =} \DecValTok{0}\NormalTok{L)}
 \NormalTok{  predicted\_class[folds }\SpecialCharTok{==}\NormalTok{ i] }\OtherTok{\textless{}{-}} \FunctionTok{levels}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{death\_cause)[}\FunctionTok{max.col}\NormalTok{(predictions\_temp)]}
 \NormalTok{\}}
-
-\NormalTok{predicted\_class }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(predicted\_class, }\AttributeTok{levels =} \FunctionTok{levels}\NormalTok{(dat}\SpecialCharTok{$}\NormalTok{death\_cause))}
-
-\FunctionTok{saveRDS}\NormalTok{(predictions, }\AttributeTok{file =} \StringTok{"Data Analysis II/neural/two\_layer\_preds.RDS"}\NormalTok{)}
-\FunctionTok{save\_model}\NormalTok{(mod, }\StringTok{"Data Analysis II/neural/two\_layer\_mod.keras"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -941,7 +951,7 @@ We can look at the confusion matrix for this model:
 
 \begin{longtable}[t]{lrrr}
 
-\caption{\label{tbl-mod2_cm}Cross Validation Confusion Matrix}
+\caption{\label{tbl-mod2_cm}2 Hidden Layers Confusion Matrix}
 
 \tabularnewline
 
@@ -1027,15 +1037,165 @@ Class: Plague & 0.000 & 1.000 & NaN & 0.981 & NA & 0.000 & NA & 0.019 &
 
 \normalsize
 
+Once again, the model does not predict that any of the data points are
+plague cases. Compared to the 1 hidden layer model, the accuracy is
+slightly higher, but not enough to really say that the extra hidden
+layer is necessary.
+
+\subsubsection{Weighted Models}\label{weighted-models}
+
+To try and improve accuracy across the three classes, I added weights to
+the model so that the plague cases would be weighted more than the other
+classes. Both models performed similarly so I'll show the results for
+the 1 hidden layer model:
+
+\normalsize
+
+\begin{longtable}[t]{lrrr}
+
+\caption{\label{tbl-mod_w_cm}1 Hidden Layer \& Weighted Confusion
+Matrix}
+
+\tabularnewline
+
+\\
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{3}{c}{Truth} \\
+\cmidrule(l{3pt}r{3pt}){2-4}
+Prediction & Other & Famine & Plague\\
+\midrule
+Other & 2426 & 576 & 16\\
+Famine & 608 & 1153 & 10\\
+Plague & 261 & 276 & 79\\
+\bottomrule
+
+\end{longtable}
+
+\normalsize
+
+\protect\phantomsection\label{mod_w_acc}
+This model had an overall accuracy of 67.68\%.
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0897}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0769}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0769}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0962}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0962}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0641}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0449}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0385}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0705}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.0962}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.1346}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 22\tabcolsep) * \real{0.1154}}@{}}
+
+\caption{\label{tbl-mod_w_classes}1 Hidden Layer \& Weighted Model Class
+Statistics}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Sensitivity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Specificity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pos Pred Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Neg Pred Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Precision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Recall
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Prevalence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Detection Rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Detection Prevalence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Balanced Accuracy
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Class: Other & 0.736 & 0.719 & 0.804 & 0.636 & 0.804 & 0.736 & 0.769 &
+0.610 & 0.449 & 0.558 & 0.728 \\
+Class: Famine & 0.575 & 0.818 & 0.651 & 0.766 & 0.651 & 0.575 & 0.611 &
+0.371 & 0.213 & 0.328 & 0.697 \\
+Class: Plague & 0.752 & 0.899 & 0.128 & 0.995 & 0.128 & 0.752 & 0.219 &
+0.019 & 0.015 & 0.114 & 0.826 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+Unsurprisingly, this model does a lot better at predicting the plague
+cases, however that is at a greater cost to the other classes and the
+overall accuracy of the model.
+
+Because of this, we'll avoid weighting the models.
+
 \subsection{ROC}\label{roc}
 
+We can directly plot the ROC curves of each model to see which performs
+best for each class:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-ROC}Model ROC Curves Comparison}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-ROC-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+For the other and famine classes, both of the neural network models
+perform noticeably better than the original multinomial model. For the
+plague class, the models perform about the same.
+
 \subsection{Conclusions}\label{conclusions}
+
+While adapting the original multinomial model to a neural network based
+model increased accuracy slightly, the bulk of the problems with the
+original model remain, and now the interpretability is completely lost.
+This concept is key to picking a model for a machine learning problem.
+While so-called `black box' models like neural networks can often
+outperform more interpretable models like regression, the nature of the
+black box means that you have sacrificed that performance for
+understanding. For the dataset from this article, I'm leaning towards
+the conclusion that there simply isn't enough information to build a
+really robust and accurate prediction model. While I haven't exhausted
+all of the options, and I could try to test the data on other models
+like KNN, XGBoost, or Random Forest, I would guess that our results
+wouldn't change much (to be determined). In that case, the researchers
+of the article can at least take solace in the fact that they didn't
+actually have to sacrifice much in accuracy to obtain what they were
+really after, which was the interpretability of the predictor variables.
 
 \section{AI Use}\label{ai-use}
 
 All of the guidance given by generative AI for this article can be found
 in
-\href{https://claude.ai/share/37007f99-2a10-4f4f-b939-b7124ed477a9}{this
+\href{https://claude.ai/share/bd797abc-19cc-49ad-855a-b371ccb9a371}{this
 conversation}.
 
 \section{Statistical Packages Used}\label{statistical-packages-used}
@@ -1056,13 +1216,14 @@ conversation}.
 \item
   \emph{pROC} for ROC curve and AUC analysis (Robin et al. 2011)
 \item
-  \emph{keras3} for Neural Network Model
+  \emph{keras3} for Neural Network Model (Kalinowski et al. 2026)
 \item
-  \emph{tidymodels} for neural network Python Environment
+  \emph{tidymodels} for neural network environment (Kuhn and Wickham
+  2020)
 \item
-  \emph{tensorflow} for Python implementation
+  \emph{tensorflow} for Python implementation (Allaire and Tang 2025)
 \item
-  \emph{NeuralNetTools} for plot of neural network diagrams
+  \emph{NeuralNetTools} for plot of neural network diagrams (Beck 2018)
 \end{itemize}
 
 \section*{References}\label{bibliography}
@@ -1070,9 +1231,28 @@ conversation}.
 
 \protect\phantomsection\label{refs}
 \begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-tensorflow}
+Allaire, JJ, and Yuan Tang. 2025. \emph{Tensorflow: R Interface to
+'TensorFlow'}. \url{https://CRAN.R-project.org/package=tensorflow}.
+
 \bibitem[\citeproctext]{ref-ggthemes}
 Arnold, Jeffrey B. 2024. \emph{Ggthemes: Extra Themes, Scales and Geoms
 for 'Ggplot2'}. \url{https://CRAN.R-project.org/package=ggthemes}.
+
+\bibitem[\citeproctext]{ref-NeuralNetTools}
+Beck, Marcus W. 2018. {``{NeuralNetTools}: Visualization and Analysis
+Tools for Neural Networks.''} \emph{Journal of Statistical Software} 85
+(11): 1--20. \url{https://doi.org/10.18637/jss.v085.i11}.
+
+\bibitem[\citeproctext]{ref-keras3}
+Kalinowski, Tomasz, JJ Allaire, and François Chollet. 2026.
+\emph{Keras3: R Interface to 'Keras'}.
+\url{https://CRAN.R-project.org/package=keras3}.
+
+\bibitem[\citeproctext]{ref-tidymodels}
+Kuhn, Max, and Hadley Wickham. 2020. \emph{Tidymodels: A Collection of
+Packages for Modeling and Machine Learning Using Tidyverse Principles.}
+\url{https://www.tidymodels.org}.
 
 \bibitem[\citeproctext]{ref-caret}
 Kuhn, and Max. 2008. {``Building Predictive Models in r Using the Caret
