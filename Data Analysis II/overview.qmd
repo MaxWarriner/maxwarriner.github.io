@@ -23,7 +23,7 @@ The premise of the portfolio is to take these specific topics:
 - [Zero-Inflated Models](zero_inflated/WriteUp.qmd)
 - [Logistic Regression (usual and mixed effects)](logistic/WriteUp.qmd)
 - [Multinomial Regression](multinomial/WriteUp.qmd)
-- Neural Networks
+- [Neural Networks](neural/WriteUp.qmd)
 - Random Forests
 
 and find recently published journal articles, with data available, that use these topics and I try to reproduce the goals of their statistical analysis as best I can to see if I come up with the same results and interpretations as the authors. 

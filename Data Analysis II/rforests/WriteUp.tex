@@ -1,0 +1,1615 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[top=0.75in,left=0.75in,bottom=0.75in,right=0.75in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[shortlabels]{enumitem}
+\usepackage{parskip}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{bm}
+\usepackage{float}
+\let\origfigure\figure
+\let\endorigfigure\endfigure
+\renewenvironment{figure}[1][2]{%
+  \expandafter\origfigure\expandafter[H]
+}{%
+  \endorigfigure
+}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Random Forests Article},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Random Forests Article}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+
+\normalsize
+
+\normalsize
+
+\section{Background}\label{background}
+
+\begin{figure}[H]
+
+\caption{Source: AI Singapore}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{forest.jpg}
+
+}
+
+\end{figure}%
+
+\subsection{Decision Trees}\label{decision-trees}
+
+Decision trees are similar to flow charts in that they use step-by-step
+individual decisions to help us come to a conclusion about an outcome.
+Here's an example where I'll guess your college major:
+
+\begin{itemize}
+\tightlist
+\item
+  Q1: Do you prefer exams or writing papers?
+\item
+  A1: Exams.
+\item
+  Q2: Got it, so you're STEM. Do you prefer memorization or
+  concept-based topics?
+\item
+  A2: Concept-based.
+\item
+  Q3: Got it, so you're not biology or chemistry. Is money the most
+  important thing to you?
+\item
+  A3: No.
+\item
+  Q4: Got it, so you're not economics. Do you like things that apply to
+  real life?
+\item
+  A4: Yes.
+\item
+  Q5: Got it, so you're not pure math. Do you like understanding the
+  things you learn?
+\item
+  A5: Yes.
+\item
+  Q6: Got it, so you're not physics. Do you go to a liberal arts
+  college?
+\item
+  A6: Yes.
+\item
+  Q7: Got it, so you're not engineering. Are you applied math?
+\item
+  A7: Yes.
+\end{itemize}
+
+That would be one continous path down a decision tree. We can apply this
+style of logic to statistical problems too, with the benefit of our
+models having very interpretable processes.
+
+To make the most efficient and accurate decision tree, we need to
+decide:
+
+\begin{itemize}
+\tightlist
+\item
+  What do we ask about, and how do we ask about it?
+\item
+  How many questions do we ask?
+\end{itemize}
+
+To illustrate some of the concepts, I'll be using the
+\emph{PimaIndiansDiabetes} dataset from the \emph{mlbench} package in R.
+This dataset contains clinical information from women of Pima Indian
+heritage meant to inform whether they have diabetes or not.
+
+Our measures are:
+
+\begin{itemize}
+\tightlist
+\item
+  pregnant: Number of times pregnant.
+\item
+  glucose: Plasma glucose concentration (glucose tolerance test).
+\item
+  pressure: Diastolic blood pressure (mm Hg).
+\item
+  triceps: Triceps skin fold thickness (mm).
+\item
+  insulin: 2-Hour serum insulin (\(\frac{\text{mu U}}{\text{ml}}\)).
+\item
+  mass: Body mass index
+  \(\left(\frac{\text{weight in kg}}{(\text{height in m})^2}\right)\).
+\item
+  pedigree: Diabetes pedigree function.
+\item
+  age: Age (years).
+\item
+  diabetes: Factor indicating the diabetes test result (neg/pos).
+\end{itemize}
+
+For our first problem, we can use a mathematical formula to decide which
+characteristic to ask about first. Ideally, we want a variable that when
+we divide the data by that variable, it perfectly separates our data
+into positive/negative. While this is unrealistic, we can judge each
+variable by how even/uneven our results are once we've split the data.
+
+\normalsize
+
+\normalsize
+
+If we split the dataset by those who have glucose levels \(<\) 128 and
+\(\geq\) 128:
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1918}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0548}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1507}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2740}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.3288}}@{}}
+
+\caption{\label{tbl-split_glucose}Data Split by Glucose Level}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+glucose \textless{} 128
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+proportion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Proportion Diabetic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Proportion Non-Diabetic
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+FALSE & 283 & 0.3684896 & 0.6148410 & 0.3851590 \\
+TRUE & 485 & 0.6315104 & 0.1938144 & 0.8061856 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+283 (36.8\%) people in our dataset have glucose greater than 128. Of
+those people, 61.5\% are diabetic. 485 people (63.2\%) have glucose less
+than or equal to 128. Of those people, only 19.4\% are diabetic. So if
+we decided to predict diabetes based only on this, how uncertain would
+our decision be.
+
+We can use the measure of Gini impurity to judge our uncertainty:
+
+\[\text{Gini}(t) = 1 - \sum_{i=1}^{C}(w_i(t))^2\]
+
+Where \(w_i(t)\) is the proportion of our data belonging to group \(i\),
+and \(C\) is the total number of groups. Basically, a 50/50 split would
+have a Gini of 1, the maximum, and 100/0 split would have a Gini of 0,
+the minimum.
+
+For our current split of data:
+
+\begin{align*}
+\text{Gini}(\text{Glucose} < 128) &= 1 - (P(\text{Diabetic})^2 + P(\text{Non-Diabetic})^2) \\
+&= 1 - ((0.194)^2 + (0.806)^2) \\
+&= 0.312728
+\end{align*}
+
+\begin{align*}
+\text{Gini}(\text{Glucose} \geq 128) &= 1 - (P(\text{Diabetic})^2 + P(\text{Non-Diabetic})^2) \\
+&= 1 - ((0.615)^2 + (0.385)^2) \\
+&= 0.47355
+\end{align*}
+
+\normalsize
+
+\normalsize
+
+Because both groups have a Gini \(<\) 0.5, the splitting reduces our
+uncertainty quite well. If we combined the Gini of both groups into one
+metric, weighted by how many observations are in each, we get a weighted
+Gini impurity of 0.372.
+
+How do we know to split by glucose at 128, well we can see which number
+would give us the lowest weighted Gini impurity if we split there:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-gini_search_glucose}Weighted Gini Impurity by
+Glucose Split}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-gini_search_glucose-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+Our function has a minimum at 127, so we know that 127 and below vs.~128
+and above is best place to split the data.
+
+How do know we should split by glucose first? We can find the optimal
+place to split our data by each variable, and then see which variable
+gives us the best weighted Gini.
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}lr@{}}
+
+\caption{\label{tbl-variable_gini}Weighted Gini Impurity by Variable}
+
+\tabularnewline
+
+\toprule\noalign{}
+Variable & Optimal Weighted Gini \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+glucose & 0.372 \\
+age & 0.410 \\
+mass & 0.412 \\
+pregnant & 0.429 \\
+insulin & 0.437 \\
+pedigree & 0.441 \\
+triceps & 0.443 \\
+pressure & 0.446 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+From this we see that glucose is the best variable to split by at first.
+
+The next steps in the process go similarly. Now that we've split the
+data, we then redo the same steps separately for those two groups. At
+what point we decide to stop depends on a few things. If we kept going
+until we were absolutely certain of whether each observation was
+positive/negative, we would likely be \textbf{overfitting} our model.
+This happens when our model essentially memorizes parts of the data that
+aren't likely to be trends that would work well in predicting future
+data. For our part, we can choose a maximum number of times we split the
+data, a minimum number of data points left over to finally stop, or the
+minimum decrease in Gini impurity that we're happy with.
+
+Once a data point reaches its final split (terminal node), we predict
+that it is the most abundant class left remaining.
+
+If we split a standard decision tree for our model:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-diabetes_tree}Diabetes Decision Tree}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-diabetes_tree-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+Using this decision tree we can obtain a prediction for each value and
+then compare it to the actual status of positive/negative. Shown below
+is a table summarizing those predictions:
+
+\normalsize
+
+\begin{longtable}[t]{lrr}
+
+\caption{\label{tbl-diabetes_conf_matrix}Confusion Matrix}
+
+\tabularnewline
+
+\\
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{2}{c}{Truth} \\
+\cmidrule(l{3pt}r{3pt}){2-3}
+Prediction & Positive & Negative\\
+\midrule
+Positive & 196 & 51\\
+Negative & 72 & 449\\
+\bottomrule
+
+\end{longtable}
+
+\normalsize
+
+Overall, the model predicts diabetes status with an accuracy of 83.98\%.
+
+And here's a table summarizing the accuracy by class
+(positive/negative):
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0845}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0845}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1056}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1056}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0704}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0493}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0423}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0775}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1056}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1479}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1268}}@{}}
+
+\caption{\label{tbl-diabetes_caret}Class Statistics}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Sensitivity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Specificity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pos Pred Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Neg Pred Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Precision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Recall
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Prevalence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Detection Rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Detection Prevalence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Balanced Accuracy
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.731 & 0.898 & 0.794 & 0.862 & 0.794 & 0.731 & 0.761 & 0.349 & 0.255 &
+0.322 & 0.815 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+While that's good, there's a few flaws that come up with this simple of
+a model. Firstly, We're testing the model on data that's been used to
+create it, that's known as \textbf{data leakage.} This often leads to
+overestimated accuracies. Hand-in-hand with that, is that we don't know
+if the model has been \textbf{overfit.} There are a few ways to fix
+this: we can use cross-validation or a train/test split to make sure
+we're not evaluating the models accuracy on data it's been trained on.
+
+\textbf{This can still be improved upon though.} Going forward, we'll
+look at more complex models that attempt to reduce bias and uncertainty
+in simple decision tree models.
+
+\subsection{Bagging}\label{bagging}
+
+Simple decision trees are highly dependent on small differences in the
+data. Small differences in impurity based on a few observations affect
+the variable the model decides to split on in that instance, changing
+the entire model downstream from that point. Ideally, the tree would be
+more robust to different training samples.
+
+One way to approximate repeated sampling from a population in statistics
+is a process called \textbf{bootstrapping.} This involves randomly
+drawing observations from your sample with replacement. Basically, if
+you had a sample of 100, you can keep randomly generating numbers from
+1-100, picking that observation each time, until you end up with the
+sample size that you want. This results in a different sample than your
+original because the bootstrapped sample allows for the same
+observations to appear more than once. Doing this repeatedly (hundreds
+or thousands of times), can give an approximation for population level
+uncertainty when calculating statistics.
+
+\textbf{Bagging} is a technique that uses bootstrapping to make more
+robust decision tree predictions. Before, where we made just one
+decision tree, for bagging, you make a new decision tree for every
+bootstrap sample. To avoid data leakage, we only only predict data that
+wasn't selected for the bootstrap sample for each tree (out-of-bag
+observations). After doing this many times, we have many trees that have
+made a prediction for each point, so we can average those many
+predictions for a more robust prediction for each point. It also gives
+us an approximate `probability' for each class for each point based on
+what proportion of times each point was predicted for each class, which
+can be useful for other things.
+
+If we attempt a bagging procedure on our data from earlier, we can look
+at the first tree the model builds based on the first bootstrap sample
+of the data:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-diabetes_bag_tree}Diabetes First Bagged Tree}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-diabetes_bag_tree-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+It's pretty much impossible to fully show this tree, but you can get the
+idea of how complex it is.
+
+Here's the confusion matrix for our bagged model:
+
+\normalsize
+
+\begin{longtable}[t]{lrr}
+
+\caption{\label{tbl-diabetes_conf_matrix_bag}Confusion Matrix}
+
+\tabularnewline
+
+\\
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{2}{c}{Truth} \\
+\cmidrule(l{3pt}r{3pt}){2-3}
+Prediction & Positive & Negative\\
+\midrule
+Positive & 267 & 0\\
+Negative & 1 & 500\\
+\bottomrule
+
+\end{longtable}
+
+\normalsize
+
+Overall, the model predicts diabetes status with an accuracy of
+\textbf{99.48\% !!}
+
+And here's a table summarizing the accuracy by class
+(positive/negative):
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0845}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0845}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1056}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1056}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0704}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0493}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0423}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0775}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1056}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1479}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1268}}@{}}
+
+\caption{\label{tbl-diabetes_bagged_caret}Bagged Class Statistics}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Sensitivity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Specificity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pos Pred Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Neg Pred Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Precision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Recall
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Prevalence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Detection Rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Detection Prevalence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Balanced Accuracy
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.996 & 1 & 1 & 0.998 & 1 & 0.996 & 0.998 & 0.349 & 0.348 & 0.348 &
+0.998 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+Overall, way better performance than the standard decision tree.
+However, this is most likely due to the model being overfit to the data.
+Looking at the model diagram, the over-complexity of the the tree and
+the almost perfect accuracy is a clear indication of overestimated
+accuracy due to overfitting.
+
+\subsection{Random Forests}\label{random-forests}
+
+\textbf{Random Forests} adds another element to bagging in an attempt to
+reduce the reliance of the model on specific variables. In the decision
+tree earlier where we calculated the weighted Gini impurity for each
+variable, we included every variable at every step in the tree. Random
+Forests take a random subset of the variables at each step, attempting
+to allow for a wider variety of decision trees overall. For
+classification models with \(p\) variables, usually the rounded-down
+square root of \(p\) (\(\lfloor \sqrt{p} \rfloor\)) is the amount of
+variables considered.
+
+Unfortunately, the plotting doesn't work as well for the random forest
+models, but our confusion matrix for the diabetes dataset looks like
+this:
+
+\normalsize
+
+\begin{longtable}[t]{lrr}
+
+\caption{\label{tbl-diabetes_conf_matrix_rf}Confusion Matrix}
+
+\tabularnewline
+
+\\
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{2}{c}{Truth} \\
+\cmidrule(l{3pt}r{3pt}){2-3}
+Prediction & Positive & Negative\\
+\midrule
+Positive & 161 & 77\\
+Negative & 107 & 423\\
+\bottomrule
+
+\end{longtable}
+
+\normalsize
+
+Overall the model predicts diabetes status with 76.04\% accuracy. Not as
+good as the bagged, but probably a more accurate estimate of
+performance.
+
+The by-class statistics look like this:
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0845}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0845}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1056}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1056}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0704}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0493}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0423}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0775}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1056}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1479}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1268}}@{}}
+
+\caption{\label{tbl-diabetes_rf_caret}Random Forest Class Statistics}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Sensitivity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Specificity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pos Pred Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Neg Pred Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Precision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Recall
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Prevalence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Detection Rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Detection Prevalence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Balanced Accuracy
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.601 & 0.846 & 0.676 & 0.798 & 0.676 & 0.601 & 0.636 & 0.349 & 0.21 &
+0.31 & 0.723 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+The random forest model is what we'll be using going forward.
+
+\subsection{The Study}\label{the-study}
+
+The process by which new drugs are developed, tested, and introduced (in
+the United States) is a fairly standardized process, often illustrated
+and thought of as a \emph{pipeline}. This is also an \textbf{extremely}
+expensive and time consuming process, with a new drug commonly costing
+\$1-2 billion dollars and taking over a decade to be developed (Sun et
+al. 2022). At each step in this process, the drug is constantly
+evaluated for its effectiveness and viability to be sold, and almost all
+drugs fail this process.
+
+(Cassidy et al. 2020)
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio,alt={Drug Discovery Filtering. Source: Cassidy et al.}]{pipeline.jpg}
+
+The main factors that cause a drug to fail are:
+
+\begin{quote}
+``\ldots lack of clinical efficacy (40\%--50\%), unmanageable toxicity
+(30\%), poor drug-like properties (10\%--15\%), and lack of commercial
+needs and poor strategic planning (10\%).'' (Sun et al. 2022)
+\end{quote}
+
+Still, once a drug has passed even the last phase of clinical trials and
+has entered the market, it does not stop being evaluated. If it's later
+found that the drug had unnoticed side effects, health hazards, is
+mislabeled, or there's issues in the manufacturing process, the drug can
+then be recalled (Marks 2026). Most drugs are voluntarily recalled by
+the manufacturer (the company producing it), although the Food and Drug
+Administration (FDA) can also recall a drug (American Society of
+Health-System Pharmacists 2023).
+
+\textbf{Note: Similar processes are carried out in other countries
+globally as well.}
+
+\begin{figure}[H]
+
+\caption{Article Title. Source: Nature.com}
+
+{\centering \includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{title.png}
+
+}
+
+\end{figure}%
+
+In this December 2026 article by Zatorski et al., the authors focus on
+drug recalls due to toxicity, or when a drug builds up in the body over
+time causing harm, and the potential ways that machine learning models
+can help predict those recalls. Drug toxicity affects many different
+areas of the body, though most are contained within three major organ
+systems: cardiovascular (heart), heptic (liver), and neuro/psychiatric
+(brain) (Zatorski et al. 2026).
+
+\begin{figure}[H]
+
+\caption{Toxicity by Organ Systems. Source: Zatorski et al.}
+
+{\centering \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{organs.jpg}
+
+}
+
+\end{figure}%
+
+Machine learning models are already in use during the drug development
+and testing process, but there's still room to improve models with
+updated algorithms and untested features. If a drug can be identified as
+being at risk for a recall, that can save patients and users of the
+drugs from the adverse effects before it's too late, and for the
+manufacturers, recalled drugs are a huge loss to revenue that is used to
+recoup research and development costs.
+
+In the article, the authors use four different feature types, each with
+their own unique models to predict whether a drug has been recalled due
+to toxicity. For the purposes of this reproduction of their results,
+I'll be focusing on the drug fingerprints which they tested with a
+random forest model.
+
+\subsection{Goal of Statistical
+Analysis}\label{goal-of-statistical-analysis}
+
+Put very simply, a molecule's fingerprint is a collection of binary
+features that indicate the presence of a certain molecular structure.
+All put together, a molecules whole fingerprint can be used as a way of
+approximating it's structure numerically in bits (1s and 0s). For this
+dataset, there are 512 binary values for each chemical compound, giving
+us 512 predictors.
+
+As we'll see later, for a dataset of 1,288 drugs, 512 predictors is a
+lot. Decision tree models like random forest are actually pretty good at
+handling high-dimensionality compared to other models, like KNN, because
+the model doesn't necessarily give each variable equal importance.
+Still, really high dimensionality, like here where there's only 2-3
+observations per feature variable, does tend to hinder the performance
+of random forest models. Because of this, I'll be attempting to follow a
+simplified version of the feature selection process the authors discuss
+in an attempt to reduce the dimensionality of the model. After that,
+we'll look to evaluate the models performance on predicting whether a
+drug will be withdrawn or not based off its most important fingerprint
+features.
+
+\section{Reproduction of the Study}\label{reproduction-of-the-study}
+
+\subsection{Data Cleaning}\label{data-cleaning}
+
+The data was a little mismatched between the labels and the features. I
+only kept the observations/drugs that were in both. Also, in the labels
+dataset, there were some rows that were duplicated, so I just kept the
+first instance of the drug and filtered the duplicates out.
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\CommentTok{\#prints \textless{}{-} as.data.frame(read.csv("Data Analysis II/rforests/fp.csv", header = FALSE))}
+\NormalTok{prints }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"fp.csv"}\NormalTok{, }\AttributeTok{header =} \ConstantTok{FALSE}\NormalTok{)}
+
+\FunctionTok{colnames}\NormalTok{(prints)[}\DecValTok{1}\NormalTok{] }\OtherTok{\textless{}{-}} \StringTok{"drug"}
+
+\CommentTok{\#labels \textless{}{-} read\_csv(\textquotesingle{}Data Analysis II/rforests/labels.csv\textquotesingle{})}
+\NormalTok{labels }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{\textquotesingle{}labels.csv\textquotesingle{}}\NormalTok{)}
+
+\NormalTok{prints}\SpecialCharTok{$}\NormalTok{drug }\OtherTok{\textless{}{-}} \FunctionTok{tolower}\NormalTok{(}\FunctionTok{trimws}\NormalTok{(prints}\SpecialCharTok{$}\NormalTok{drug))}
+
+\NormalTok{labels}\SpecialCharTok{$}\NormalTok{drug }\OtherTok{\textless{}{-}} \FunctionTok{tolower}\NormalTok{(}\FunctionTok{trimws}\NormalTok{(labels}\SpecialCharTok{$}\NormalTok{drug))}
+
+\NormalTok{same\_drugs }\OtherTok{\textless{}{-}} \FunctionTok{intersect}\NormalTok{(prints}\SpecialCharTok{$}\NormalTok{drug, labels}\SpecialCharTok{$}\NormalTok{drug)}
+
+\NormalTok{prints }\OtherTok{\textless{}{-}} \FunctionTok{as.data.frame}\NormalTok{(prints) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(drug }\SpecialCharTok{\%in\%}\NormalTok{ same\_drugs) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{distinct}\NormalTok{(drug, }\AttributeTok{.keep\_all =}\NormalTok{ T) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{arrange}\NormalTok{(drug) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{as.matrix}\NormalTok{()}
+
+\NormalTok{labels }\OtherTok{\textless{}{-}}\NormalTok{ labels }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{filter}\NormalTok{(drug }\SpecialCharTok{\%in\%}\NormalTok{ same\_drugs) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{distinct}\NormalTok{(drug, }\AttributeTok{.keep\_all =}\NormalTok{ T) }\SpecialCharTok{|\textgreater{}}
+  \FunctionTok{arrange}\NormalTok{(drug)}
+
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{13}\NormalTok{)}
+
+\NormalTok{X }\OtherTok{=}\NormalTok{ (prints[,}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{])}
+\FunctionTok{storage.mode}\NormalTok{(X) }\OtherTok{\textless{}{-}} \StringTok{"numeric"}
+
+\NormalTok{y }\OtherTok{=} \FunctionTok{factor}\NormalTok{(labels}\SpecialCharTok{$}\NormalTok{withdrawn, }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{1}\NormalTok{))}
+
+\NormalTok{train\_idx }\OtherTok{\textless{}{-}}\NormalTok{ caret}\SpecialCharTok{::}\FunctionTok{createDataPartition}\NormalTok{(}
+\NormalTok{  y,}
+  \AttributeTok{p =} \FloatTok{0.8}\NormalTok{,}
+  \AttributeTok{list =} \ConstantTok{FALSE}
+\NormalTok{)}
+
+\NormalTok{X\_train }\OtherTok{\textless{}{-}}\NormalTok{ X[train\_idx, , drop }\OtherTok{=} \ConstantTok{FALSE}\NormalTok{]}
+\NormalTok{X\_test  }\OtherTok{\textless{}{-}}\NormalTok{ X[}\SpecialCharTok{{-}}\NormalTok{train\_idx, , drop }\OtherTok{=} \ConstantTok{FALSE}\NormalTok{]}
+
+\NormalTok{y\_train }\OtherTok{\textless{}{-}}\NormalTok{ y[train\_idx]}
+\NormalTok{y\_test  }\OtherTok{\textless{}{-}}\NormalTok{ y[}\SpecialCharTok{{-}}\NormalTok{train\_idx]}
+\end{Highlighting}
+\end{Shaded}
+
+\normalsize
+
+\subsection{Feature Selection}\label{feature-selection}
+
+The method the authors use to conduct feature selection is known as
+Recursive Feature Elimination with Cross-Validation (RFECV). The basic
+idea is that you start with a machine learning model with all of the
+features you have available, and one-by-one, you remove the least
+important feature until you've hit a point where removing more features
+is hurting the model. You can choose basically any machine learning
+model to evaluate the importance of each feature, but the authors
+fittingly went with a Random Forest model. Starting with all 512
+fingerprint features, we evaluate how well those features predict drug
+withdrawal status through 5 fold cross validation (see my
+\href{../logistic/WriteUp.qmd}{logistic article} for more detail on CV),
+where for each fold we build 100 decision trees and take the overall
+accuracy to be the average of the 5 folds. After that, we can rank the
+importance of each feature in the dataset by decrease in Gini impurity
+across trees. Then we just repeat the process after removing the least
+important feature. For our model, we end up with 141 features at the end
+(\textasciitilde72\% reduction in features).
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\NormalTok{rfGini }\OtherTok{\textless{}{-}}\NormalTok{ rfFuncs}
+\NormalTok{rfGini}\SpecialCharTok{$}\NormalTok{rank }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(object, x, y) \{}
+\NormalTok{  imp }\OtherTok{\textless{}{-}}\NormalTok{ randomForest}\SpecialCharTok{::}\FunctionTok{importance}\NormalTok{(object, }\AttributeTok{type =} \DecValTok{2}\NormalTok{)   }\CommentTok{\# MeanDecreaseGini}
+\NormalTok{  out }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{Overall =}\NormalTok{ imp[, }\DecValTok{1}\NormalTok{],}
+                    \AttributeTok{var =} \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{ncol}\NormalTok{(x) }\SpecialCharTok{==} \DecValTok{1}\NormalTok{) }\FunctionTok{colnames}\NormalTok{(x) }\ControlFlowTok{else} \FunctionTok{rownames}\NormalTok{(imp))}
+\NormalTok{  out[}\FunctionTok{order}\NormalTok{(out}\SpecialCharTok{$}\NormalTok{Overall, }\AttributeTok{decreasing =} \ConstantTok{TRUE}\NormalTok{), ]}
+\NormalTok{\}}
+
+
+\NormalTok{feature\_select }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(seed, X, y) \{}
+  \FunctionTok{set.seed}\NormalTok{(seed)}
+\NormalTok{  idx }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(X))}
+\NormalTok{  Xs }\OtherTok{\textless{}{-}}\NormalTok{ X[idx, , drop }\OtherTok{=} \ConstantTok{FALSE}\NormalTok{]}
+\NormalTok{  ys }\OtherTok{\textless{}{-}}\NormalTok{ y[idx]}
+
+  \CommentTok{\# RFECV: 5{-}fold CV, step = 1, random forest}
+\NormalTok{  ctrl }\OtherTok{\textless{}{-}} \FunctionTok{rfeControl}\NormalTok{(}\AttributeTok{functions =}\NormalTok{ rfGini, }\AttributeTok{method =} \StringTok{"cv"}\NormalTok{, }\AttributeTok{number =} \DecValTok{5}\NormalTok{, }\AttributeTok{rerank =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{allowParallel =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{  rf }\OtherTok{\textless{}{-}} \FunctionTok{rfe}\NormalTok{(Xs, ys, }\AttributeTok{sizes =} \FunctionTok{seq}\NormalTok{(}\DecValTok{1}\NormalTok{, }\FunctionTok{ncol}\NormalTok{(X), }\AttributeTok{by =} \DecValTok{1}\NormalTok{), }\AttributeTok{rfeControl =}\NormalTok{ ctrl,}
+            \AttributeTok{metric =} \StringTok{"Accuracy"}\NormalTok{, }\AttributeTok{ntree =} \DecValTok{100}\NormalTok{)   }\CommentTok{\# sklearn\textquotesingle{}s default is 100 trees}
+
+\NormalTok{  rf}
+
+\NormalTok{\}}
+
+\NormalTok{rf    }\OtherTok{\textless{}{-}} \FunctionTok{feature\_select}\NormalTok{(}\DecValTok{13}\NormalTok{, X\_train, y\_train)}
+
+\FunctionTok{saveRDS}\NormalTok{(rf, }\StringTok{"Data Analysis II/rforests/feature\_selection\_object.RDS"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\normalsize
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-feature_selection}Recursive Feature Selection
+Progress}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-feature_selection-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+As we can see, the model has its highest performance at 141 variables,
+though the accuracy is pretty consistent until we get to between 40-50
+variables, at which the accuracy starts really dropping.
+
+\subsection{Random Forest Model}\label{random-forest-model}
+
+After we've found a set of features we're happy with, then we can find
+the best possible random forest model for predicting drug-withdrawal
+status. There are several `hyper-parameters' that the random forest
+model can take, such as the size of the subset of features, the size at
+each node, max depth, etc. For the purposes of simplicity and time on
+development, I'll be testing the ROC (see my
+\href{../logistic/WriteUp.qmd}{logistic article} for more detail) of the
+model over a simple grid of parameters:
+
+\begin{itemize}
+\tightlist
+\item
+  the size of the subset of features: \(p = 141\)
+  vs.~\(\lfloor \sqrt{p} \rfloor = 11\)
+  vs.~\(\lfloor \log_{2}p \rfloor = 7\)
+\item
+  Minimum node size: \(5, 6, 7, \dots, 15\)
+\item
+  Number of trees: 300
+\item
+  Minimum bucket size: 5
+\item
+  Maximum depth: none
+\end{itemize}
+
+So, for each set of parameters, the model does a 5-fold cross
+validation, then does that two more times, and takes the average of the
+AUC values over those 15 runs as the score for that set of parameters.
+
+\textbf{Remark: Technically, the feature selection and hyperparameter
+tuning steps being done separately is not the best practice, as to 100\%
+avoid leakage in every stage, you should complete feature selection for
+each set of parameters, not just once like we've done beforehand. The
+nice part is, this doesn't affect the results on our held-out dataset,
+since that data is completely unused in model training. The slight
+downside is a potential bias from the features selected on the
+hyperparameter tuning. I chose to split this up because if the steps
+were combined, that would exponentially increase the number of models my
+computer would have to generate, to the point of unfeasability.}
+
+\normalsize
+
+\begin{Shaded}
+\begin{Highlighting}[numbers=left,,]
+\CommentTok{\#selected\_features \textless{}{-} readRDS(\textquotesingle{}Data Analysis II/rforests/selected\_features.RDS\textquotesingle{})}
+\NormalTok{selected\_features }\OtherTok{\textless{}{-}} \FunctionTok{readRDS}\NormalTok{(}\StringTok{\textquotesingle{}selected\_features.RDS\textquotesingle{}}\NormalTok{)}
+
+\NormalTok{X\_train\_selected }\OtherTok{\textless{}{-}}\NormalTok{ X\_train[, selected\_features, drop }\OtherTok{=} \ConstantTok{FALSE}\NormalTok{]}
+\NormalTok{X\_test\_selected  }\OtherTok{\textless{}{-}}\NormalTok{ X\_test[, selected\_features, drop }\OtherTok{=} \ConstantTok{FALSE}\NormalTok{]}
+
+
+\NormalTok{p }\OtherTok{\textless{}{-}} \FunctionTok{ncol}\NormalTok{(X\_train\_selected)}
+
+\NormalTok{mtry\_values }\OtherTok{\textless{}{-}} \FunctionTok{unique}\NormalTok{(}\FunctionTok{pmax}\NormalTok{(}
+  \DecValTok{1}\NormalTok{L,}
+  \FunctionTok{pmin}\NormalTok{(p, }\FunctionTok{c}\NormalTok{(}
+    \FunctionTok{floor}\NormalTok{(}\FunctionTok{sqrt}\NormalTok{(p)),}
+    \FunctionTok{floor}\NormalTok{(}\FunctionTok{log2}\NormalTok{(p)),}
+\NormalTok{    p}
+\NormalTok{  ))}
+\NormalTok{))}
+
+\NormalTok{grid }\OtherTok{\textless{}{-}} \FunctionTok{expand.grid}\NormalTok{(}
+  \AttributeTok{mtry =}\NormalTok{ mtry\_values,}
+  \AttributeTok{splitrule =} \StringTok{"gini"}\NormalTok{,}
+  \AttributeTok{min.node.size =} \DecValTok{5}\SpecialCharTok{:}\DecValTok{15}
+\NormalTok{)}
+
+
+\NormalTok{train\_ctrl }\OtherTok{\textless{}{-}}\NormalTok{ caret}\SpecialCharTok{::}\FunctionTok{trainControl}\NormalTok{(}
+  \AttributeTok{method =} \StringTok{"repeatedcv"}\NormalTok{,}
+  \AttributeTok{number =} \DecValTok{5}\NormalTok{,}
+  \AttributeTok{repeats =} \DecValTok{3}\NormalTok{,}
+  \AttributeTok{classProbs =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{summaryFunction =}\NormalTok{ caret}\SpecialCharTok{::}\NormalTok{twoClassSummary,}
+  \AttributeTok{savePredictions =} \StringTok{"final"}\NormalTok{,}
+  \AttributeTok{allowParallel =} \ConstantTok{TRUE}
+\NormalTok{)}
+
+
+
+\NormalTok{y\_train\_factor }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(}\FunctionTok{ifelse}\NormalTok{(y\_train }\SpecialCharTok{==} \StringTok{"0"}\NormalTok{, }\StringTok{"not\_withdrawn"}\NormalTok{, }\StringTok{"withdrawn"}\NormalTok{), }\AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"not\_withdrawn"}\NormalTok{, }\StringTok{"withdrawn"}\NormalTok{))}
+
+\NormalTok{rf\_tuned }\OtherTok{\textless{}{-}}\NormalTok{ caret}\SpecialCharTok{::}\FunctionTok{train}\NormalTok{(}
+  \AttributeTok{x =} \FunctionTok{as.data.frame}\NormalTok{(X\_train\_selected),}
+  \AttributeTok{y =}\NormalTok{ y\_train\_factor,}
+  \AttributeTok{method =} \StringTok{"ranger"}\NormalTok{,}
+  \AttributeTok{metric =} \StringTok{"ROC"}\NormalTok{,}
+  \AttributeTok{maximize =} \ConstantTok{TRUE}\NormalTok{,}
+  \AttributeTok{trControl =}\NormalTok{ train\_ctrl,}
+  \AttributeTok{tuneGrid =}\NormalTok{ grid,}
+  \AttributeTok{num.trees =} \DecValTok{300}\NormalTok{,}
+  \AttributeTok{min.bucket =} \DecValTok{5}\NormalTok{,}
+  \AttributeTok{max.depth =} \DecValTok{0}\NormalTok{,}
+  \AttributeTok{num.threads =} \DecValTok{1}
+\NormalTok{)}
+
+\CommentTok{\#saveRDS(rf\_tuned, file = "Data Analysis II/rforests/tuned\_model.RDS")}
+\end{Highlighting}
+\end{Shaded}
+
+\normalsize
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-mod_tuned}Tuning Performance}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-mod_tuned-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+The best performing overall model was the model with minimum 8 node size
+and a subset size of 7 predictors. As we can see from the plot, the 7
+and 11 predictor models did noticeably better than the 141 predictor
+model. Also there's little difference at most minimum node sizes between
+the 7 and 11 predictor models. Lastly, the AUC values are all actually
+pretty close, so the choice of parameters doesn't seem to have a huge
+effect on model performance.
+
+If we use a prediction threshold of 0.5, we get a confusion matrix on
+our held-out test dataset like this:
+
+\normalsize
+
+\begin{longtable}[t]{lrr}
+
+\caption{\label{tbl-conf_matrix}Cross Validation Confusion Matrix}
+
+\tabularnewline
+
+\\
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{2}{c}{Truth} \\
+\cmidrule(l{3pt}r{3pt}){2-3}
+Prediction & Non-Withdrawn & Withdrawn\\
+\midrule
+Non-Withdrawn & 215 & 41\\
+Withdrawn & 1 & 0\\
+\bottomrule
+
+\end{longtable}
+
+\normalsize
+
+As we can see, the class imbalance is most likely causing the model to
+not have a high enough probability of drug-withdrawal for any point, so
+we don't see it predicting any drug-withdrawals in our test dataset. We
+get an accuracy of 83.7\%, but that's driven purely by the class
+imbalance.
+
+If we adjust our prediction threshold to be 0.2, we obtain these
+predictions instead:
+
+\normalsize
+
+\begin{longtable}[t]{lrr}
+
+\caption{\label{tbl-conf_matrix_adjusted}Cross Validation Confusion
+Matrix (Adjusted)}
+
+\tabularnewline
+
+\\
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{2}{c}{Truth} \\
+\cmidrule(l{3pt}r{3pt}){2-3}
+Prediction & Non-Withdrawn & Withdrawn\\
+\midrule
+Non-Withdrawn & 181 & 13\\
+Withdrawn & 35 & 28\\
+\bottomrule
+
+\end{longtable}
+
+\normalsize
+
+And we get by-class statistics like this:
+
+\normalsize
+
+{
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0845}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0845}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1056}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1056}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0704}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0493}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0423}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0775}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1056}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1479}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1268}}@{}}
+
+\caption{\label{tbl-caret}Class Statistics}
+
+\tabularnewline
+
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Sensitivity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Specificity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pos Pred Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Neg Pred Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Precision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Recall
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Prevalence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Detection Rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Detection Prevalence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Balanced Accuracy
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.683 & 0.838 & 0.444 & 0.933 & 0.444 & 0.683 & 0.538 & 0.16 & 0.109 &
+0.245 & 0.76 \\
+
+\end{longtable}
+
+}
+
+\normalsize
+
+Sort of arbitrarily setting the cut-off at 0.2, I think our model is
+much more helpful now. Our overall accuracy is a tad lower (81.3\%), but
+I think the trade-off is worth it. We're still able to detect a drug
+that is withdrawn with around 68\% accuracy, while detecting
+non-withdrawn drugs with about 84\% accuracy.
+
+\subsection{ROC}\label{roc}
+
+As alluded to before, AUC values are usually a better indication of
+model performance when there are very imbalanced class sizes. For our
+best performing model, we get an ROC curve that looks like this:
+
+\normalsize
+
+\begin{figure}[H]
+
+\caption{\label{fig-ROC}Model ROC Curve}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{WriteUp_files/figure-pdf/fig-ROC-1.pdf}}
+
+}
+
+\end{figure}%
+
+\normalsize
+
+\subsection{Conclusions}\label{conclusions}
+
+For a feature set of entirely binary feautures, the AUC of the random
+forest model generated from those features is quite impressive
+(Figure~\ref{fig-ROC}). I think for the purposes of the problem of drug
+withdrawals, it makes sense to lower the probability threshold to be on
+the safer side anyway, and when done, we get some pretty good results
+(Table~\ref{tbl-conf_matrix_adjusted}). Someone who knows a lot more
+about chemistry could probably explain more about the scientific
+significance of the connection between drug fingerprints and toxicity,
+but as more of a statistics guy, there's a lot to be happy with here.
+We've taken a highly dimensional dataset that actually doesn't seem to
+be at much risk of overdimensionality due to noise, probably due to the
+merits of a random forest model, and we've managed to find enough
+important features to create a model that discriminates fairly well.
+
+\section{Comparisons With the
+Article}\label{comparisons-with-the-article}
+
+\subsection{Results}\label{results}
+
+We can take a look at the reported results of their random forests
+model:
+
+\begin{figure}[H]
+
+\caption{Paper Model Results. Source: Cassidy et al.}
+
+{\centering \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{paper_results.png}
+
+}
+
+\end{figure}%
+
+Comparing to our results (Table~\ref{tbl-caret}; Figure~\ref{fig-ROC}),
+I was surprised by how low their accuracy was compared to our model. And
+while accuracy can be sensitive to prediction thresholds, their AUC
+value is also a lot lower. I'm not super sure how this big of a
+difference could come about, as it seems too large to just be due to
+random train-test split luck. I did notice that they only reserved 10\%
+of their data for a testing split compared to our 20\%, so maybe halving
+that data set added some extra variance.
+
+I don't doubt there were many differences in how they trained their
+fingerprint model versus how I trained mine, but I think those
+differences would only serve to help their accuracy and AUC compared to
+mine. As previously discussed, usually feature selection is done in
+parallel with hyperparameter tuning to avoid bias/overfitting, which
+usually results in a better testing accuracy, but maybe that wasn't the
+case this time. Looking back through my procedure, I can't find any
+place that would indicate leakage of the testing set, so it's a bit of a
+mystery to me why there's such a difference in performance.
+
+\section{Acknowledgement}\label{acknowledgement}
+
+I would like to thank the researchers who published this paper: Nicole
+Zatorski, Yifan Wang \& Avner Schlessinger. Transparency in data
+availability is hugely important for research ethics, and it makes my
+project possible.
+
+\section{AI Use}\label{ai-use}
+
+All of the guidance given by generative AI for this article can be found
+in
+\href{https://claude.ai/share/bd331657-ed5a-4ee3-889f-508ed5467f32}{this
+conversation} and
+\href{https://chatgpt.com/share/6b1eed11-e2b8-83ea-8672-004567c502a0}{this
+conversation}.
+
+\section{Statistical Packages Used}\label{statistical-packages-used}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{tidyverse} for\ldots{} everything it's \emph{tidyverse} (Wickham
+  et al. 2019)
+\item
+  \emph{ggplot2} for plotting (Wickham 2016)
+\item
+  \emph{mlbench} for the \emph{PimaIndiansDiabetes} Dataset (Leisch and
+  Dimitriadou 2024)
+\item
+  \emph{rpart} for standard decision tree model (Therneau and Atkinson
+  2023)
+\item
+  \emph{rpart.plot} for plotting decision trees (Milborrow 2026)
+\item
+  \emph{ipred} for bagging model (Peters and Hothorn 2024)
+\item
+  \emph{ranger} for random forests models (Wright and Ziegler 2017)
+\item
+  \emph{randomForest} for importance metric (Liaw and Wiener 2002)
+\item
+  \emph{caret} for model feature selection, model training, and
+  cross-validation (Kuhn and Max 2008)
+\item
+  \emph{pROC} for ROC curve and AUC analysis (Robin et al. 2011)
+\end{itemize}
+
+\section*{References}\label{bibliography}
+\addcontentsline{toc}{section}{References}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-ashp}
+American Society of Health-System Pharmacists. 2023. \emph{Guidance on
+Medication Recalls}.
+\href{https://www.ashp.org/-/media/assets/pharmacy-practice/resource-centers/patient-safety/doc/Guidance-on-Drug-Recall-Management.pdf}{Https://www.ashp.org/-/media/assets/pharmacy-practice/resource-centers/patient-safety/doc/Guidance-on-Drug-Recall-Management.pdf}.
+
+\bibitem[\citeproctext]{ref-cassidy}
+Cassidy, Christine, Danielle Dever, Laura Stanbery, Gerald Edelman,
+Lance Dworkin, and John Nemunaitis. 2020. {``{FDA} Efficiency for
+Approval Process of {COVID-19} Therapeutics.''} \emph{Infectious Agents
+and Cancer} 15 (1): 73.
+\url{https://doi.org/10.1186/s13027-020-00338-z}.
+
+\bibitem[\citeproctext]{ref-caret}
+Kuhn, and Max. 2008. {``Building Predictive Models in r Using the Caret
+Package.''} \emph{Journal of Statistical Software} 28 (5): 1--26.
+\url{https://doi.org/10.18637/jss.v028.i05}.
+
+\bibitem[\citeproctext]{ref-mlbench}
+Leisch, Friedrich, and Evgenia Dimitriadou. 2024. \emph{Mlbench: Machine
+Learning Benchmark Problems}.
+\url{https://CRAN.R-project.org/package=mlbench}.
+
+\bibitem[\citeproctext]{ref-randomForest}
+Liaw, Andy, and Matthew Wiener. 2002. {``Classification and Regression
+by randomForest.''} \emph{R News} 2 (3): 18--22.
+\url{https://CRAN.R-project.org/doc/Rnews/}.
+
+\bibitem[\citeproctext]{ref-marks}
+Marks, Hedy. 2026. \emph{What Is a Drug Recall?} WebMD;
+\url{https://www.webmd.com/a-to-z-guides/what-is-a-drug-recall}.
+
+\bibitem[\citeproctext]{ref-rpart.plot}
+Milborrow, Stephen. 2026. \emph{Rpart.plot: Plot 'Rpart' Models: An
+Enhanced Version of 'Plot.rpart'}.
+\url{https://CRAN.R-project.org/package=rpart.plot}.
+
+\bibitem[\citeproctext]{ref-ipred}
+Peters, Andrea, and Torsten Hothorn. 2024. \emph{Ipred: Improved
+Predictors}. \url{https://CRAN.R-project.org/package=ipred}.
+
+\bibitem[\citeproctext]{ref-pROC}
+Robin, Xavier, Natacha Turck, Alexandre Hainard, et al. 2011. {``pROC:
+An Open-Source Package for r and s+ to Analyze and Compare ROC
+Curves.''} \emph{BMC Bioinformatics} 12: 77.
+
+\bibitem[\citeproctext]{ref-sun}
+Sun, Duxin, Wei Gao, Hongxiang Hu, and Simon Zhou. 2022. {``Why 90\% of
+Clinical Drug Development Fails and How to Improve It?''} \emph{Acta
+Pharmaceutica Sinica B} 12 (7): 3049--62.
+\url{https://doi.org/10.1016/j.apsb.2022.02.002}.
+
+\bibitem[\citeproctext]{ref-rpart}
+Therneau, Terry, and Beth Atkinson. 2023. \emph{Rpart: Recursive
+Partitioning and Regression Trees}.
+\url{https://CRAN.R-project.org/package=rpart}.
+
+\bibitem[\citeproctext]{ref-ggplot2}
+Wickham, Hadley. 2016. \emph{Ggplot2: Elegant Graphics for Data
+Analysis}. Springer-Verlag New York.
+\url{https://ggplot2.tidyverse.org}.
+
+\bibitem[\citeproctext]{ref-tidyverse}
+Wickham, Hadley, Mara Averick, Jennifer Bryan, et al. 2019. {``Welcome
+to the {tidyverse}.''} \emph{Journal of Open Source Software} 4 (43):
+1686. \url{https://doi.org/10.21105/joss.01686}.
+
+\bibitem[\citeproctext]{ref-ranger}
+Wright, Marvin N., and Andreas Ziegler. 2017. {``{ranger}: A Fast
+Implementation of Random Forests for High Dimensional Data in {C++} and
+{R}.''} \emph{Journal of Statistical Software} 77 (1): 1--17.
+\url{https://doi.org/10.18637/jss.v077.i01}.
+
+\bibitem[\citeproctext]{ref-zatorski}
+Zatorski, N., Y. Wang, and A. Schlessinger. 2026. {``Capturing
+Unanticipated Drug Toxicities Using a Machine Learning Approach.''}
+\emph{Npj Drug Discovery} 3 (December): 59.
+\url{https://doi.org/10.1038/s44386-026-00093-y}.
+
+\end{CSLReferences}
+
+
+
+
+\end{document}

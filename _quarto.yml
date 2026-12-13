@@ -70,7 +70,11 @@ website:
               - href: Data Analysis II\logistic\WriteUp.qmd
                 text: "Logistic Regression Article"
               - href: Data Analysis II\multinomial\WriteUp.qmd
-                text: "Multinomial Regression Article"                 
+                text: "Multinomial Regression Article"
+              - href: Data Analysis II\neural\WriteUp.qmd
+                text: "Neural Networks Article" 
+              - href: Data Analysis II\rforests\WriteUp.qmd
+                text: "Random Forests Article"              
         # Geoinformatics
           - section: "Geoinformatics"
             contents:

@@ -210,7 +210,7 @@ dat$nitrogen <- as.vector(scale(dat$nitrogen))
 I believe the authors of the paper have already imputed much of the data using the *missForest()* package. This package uses random forest machine learning models to make predictions on continuous and categorical variables based on the other variables available in the dataset. The authors say that this imputation is due to many of the skeletons examined being too damaged or incomplete to be usable. Still, much of the data for nitrogen and carbon is missing in the dataset I was able to download, presumably due to the inability to measure those isotopes for specific cemeteries. Because the class imbalance is very large, and there are very few samples for skeletons indicating death by plague, I decided to impute the data again, also using the *missForest()* package, so I didn't have to filter off nearly half of the plague samples. It's not ideal, but I think the benefits of imputing those two variables outweigh the cons of missing information. 
 
 ```{r}
-
+set.seed(13)
 dat <- missForest(as.data.frame(dat))
 dat <- dat$ximp
 
@@ -261,7 +261,7 @@ The class imbalance is very noticeable here, as the 'other' and 'famine' categor
 #| fig-cap: "Randomized Quantile Residuals of Logistic Model"
 #| warning: false
 #| message: false
-#| fig-width: 10
+#| fig-width: 8
 #| fig-height: 6
 
 #source('Data Analysis II/logistic/histoqq.R')
@@ -609,7 +609,7 @@ knitr::kable(anova, digits = 3, align = c("c", "r", "r", "r", "r", "r"), label =
 
 Each of the predictor variables has a noticeable effect on the likelihood of the model, including the interaction terms. 
 
-Testing the coefficients:
+Testing the coefficients for the model predicting the famine:
 
 ```{r}
 #| echo: false
@@ -649,8 +649,11 @@ sum$`Odds % Change`[1] <- ""
 ```
 
 
+
+
 ```{r}
 #| label: tbl-model_sum_famine
+#| echo: false
 
 knitr::kable(sum[1:14, -1], digits = 3, align = c("c", "r", "r", "r", "r", "r", "r", "r"), label = "model_sum_famine", caption = "Famine Model Summary", include.rownames = F)
 
@@ -663,10 +666,13 @@ Comparing the likelihood of dying to famine against another type of death:
 - Having LEH present was associated with a 3.5\% decrease in the odds of dying of famine (non-statistically-significant)
 - Having a short femur was associated with a 24\% decrease in the odds of dying of famine ($Z = -2.906, p = 0.004$)
 
+Testing the coefficients of the model predicting the plague:
+
 ```{r}
 #| label: tbl-model_sum_plague
+#| echo: false
 
-knitr::kable(sum[115:28, -1], digits = 3, align = c("c", "r", "r", "r", "r", "r", "r", "r"), label = "model_sum_plague", caption = "Plague Model Summary", include.rownames = F)
+knitr::kable(sum[15:28, -1], digits = 3, align = c("c", "r", "r", "r", "r", "r", "r", "r"), label = "model_sum_plague", caption = "Plague Model Summary", include.rownames = F)
 
 ```
 

@@ -55,6 +55,7 @@ library(knitr)
 library(GGally)
 library(caret)
 library(pROC)
+library(kableExtra)
 ```
 ```{r}
 #| echo: false
@@ -691,7 +692,7 @@ for (i in 1:nrow(dat)) {
 
 #saveRDS(logit.resps, file = "cv.rds")
 
-readRDS('Data Analysis II/logistic/cv.rds')
+logit.resps <- readRDS('Data Analysis II/logistic/cv.rds')
 
 ####################################
 # Optimize for Probability Threshold
@@ -707,7 +708,7 @@ for(i in 1:length(thresholds)){
 
 results <- tibble(
   Truth = dat[["HSE"]],
-  Prediction = ifelse(logit.resps > thresholds[i], "1", "0")
+  Prediction = ifelse(logit.resps > 0.001, "1", "0")
 ) %>%
   mutate(Outcome = ifelse(Truth == Prediction, "Correct",
     "Incorrect"
@@ -741,13 +742,55 @@ cv_optim_dat <- tibble(threshold = thresholds,
 
 ```
 
-I found that the optimal probability threshold for combined sensitivity and specificity was 0.001. So if a point had a predicted probability greater than 0.001, it was classified as a positive case. For that threshold, the model has an:
+I found that the optimal probability threshold for combined sensitivity and specificity was 0.001. So if a point had a predicted probability greater than 0.001, it was classified as a positive case. 
 
-::: {#acc}
-- Overall accuracy of 84.36\%
-- Sensitivity of 89.29\%
-- Specificity of 84.35\%
-:::
+The confusion matrix for that threshold is given here:
+
+```{r}
+#| label: tbl-conf_matrix
+#| echo: false
+
+logit.resps <- readRDS('cv.rds')
+
+results <- tibble(
+  Truth = dat[["HSE"]],
+  Prediction = ifelse(logit.resps > 0.001, "1", "0")
+) %>%
+  mutate(Outcome = ifelse(Truth == Prediction, "Correct",
+    "Incorrect"
+  ))
+
+results$Prediction <- factor(results$Prediction, levels = levels(results$Truth))
+
+
+cm <- table(Prediction = results$Prediction, Truth = results$Truth)
+
+rownames(cm) <- c("Non-Outbreak", "Outbreak")
+colnames(cm) <- c("Non-Outbreak", "Outbreak")
+
+
+cm |>
+  as.data.frame.matrix() |>
+  tibble::rownames_to_column("Prediction") |>
+  kable(caption = "Cross Validation Confusion Matrix") |>
+  add_header_above(c(" " = 1, "Truth" = ncol(cm)))
+
+```
+
+
+For that threshold, the model has the by-class statistics:
+
+```{r}
+#| label: tbl-caret
+#| echo: false
+
+
+stats <- caret::confusionMatrix(table(results$Prediction, results$Truth), positive = "1")
+stats <- t(stats$byClass)
+
+knitr::kable(stats, digits = 3, label = "tab_classes", caption = "Class Statistics", include.rownames = F)
+```
+
 
 **It should be noted that parameter optimization like we've done here is usually done without using data that the model is using for predictions, because doing so is a form of data leakage. To perform a completely unbiased, complete-grid hyperparameter optimization, my computer would have to generate 67,095,000 models of the data, which would likely complete soon after I graduate in 6 months.**
 
@@ -788,7 +831,7 @@ An AUC of 0.895 is an incredibly strong result, indicating very good classificat
 
 ## Conclusions
 
-The overall logistic regression nmodel has a some strong evidence for its ability to classify whether a host-shift event has occured. I would take the [overall accuracy, sensitivity, and sensitivity numbers](#acc) with a grain of salt, as the tweaking of the probability threshold is not ideal. However, I think the promising ROC analysis gives us an indication that, were the class imbalance not so ridiculous, the model should still be viewed highly regardless ([@fig-ROC]). 
+The overall logistic regression nmodel has a some strong evidence for its ability to classify whether a host-shift event has occured. I would take the overall accuracy, sensitivity, and sensitivity numbers ([@tbl-caret]) with a grain of salt, as the tweaking of the probability threshold is not ideal. However, I think the promising ROC analysis gives us an indication that, were the class imbalance not so ridiculous, the model should still be viewed highly regardless ([@fig-ROC]). 
 
 Our model gives strong indication that more genetic dissimilarity decreases the likelihood of a host-shift event for the rabies virus ([@tbl-model_sum]; [@fig-emtrend_related]). This supports the authors hypothesis that the rabies virus would have an easier time taking hold in a more similar species. 
 
@@ -808,7 +851,7 @@ The authors give the accuracy numbers for their model:
 
 > "The sensitivity analysis showed the highest average sensitivity and specificity using a risk cut-off of 0.002. At this threshold, the model identified known HSEs with 90% accuracy (sensitivity 90%, specificity 82%). R-squared value was 0.33 and leave-one-out cross validation resulted in an average accuracy of 90%. "
 
-So while I calculated the optimal probability threshold based on the cross-validation results, I believe the authors of the paper did so based on the standard model. Either way, their value of 0.002 is pretty close to mine of 0.001. Compared to [my results](#acc) of the cross-validation, their overall accuracy was higher, sensitivity around the same, and their specificity a little lower. This could be due to a difference in strategy, where they might've been optimizing off of overall accuracy, whereas I optimized based on the average of the sensitivity and specificity. 
+So while I calculated the optimal probability threshold based on the cross-validation results, I believe the authors of the paper did so based on the standard model. Either way, their value of 0.002 is pretty close to mine of 0.001. Compared to my results ([@tbl-caret]) of the cross-validation, their overall accuracy was higher, sensitivity around the same, and their specificity a little lower. This could be due to a difference in strategy, where they might've been optimizing off of overall accuracy, whereas I optimized based on the average of the sensitivity and specificity. 
 
 Later, the authors also calculated a 'risk ratio' for each point, based on the predicted probabilities, testing if the calculated risk ratios were greater for the actual HSEs versus the non-HSEs. By 'risk ratio', they mean the predicted probabilities divided by their probability threshold of 0.002. To compare, I'll attempt to calculate the same numbers and compare to their figure:
 
@@ -863,7 +906,7 @@ Apart from a few things I have to comment on in the results and discussion, I tr
 
 # Acknowledgement
 
-I would like to thank the researchers who published this paper:Cassandra Boutelle, Nardus Mollentze, Crystal Gigante, Felipe Rocha, Marco A. N. Vigilato, Daniel G. Streicker & Ryan Wallace. Transparency in data availability is hugely important for research ethics, and it makes my project possible. 
+I would like to thank the researchers who published this paper: Cassandra Boutelle, Nardus Mollentze, Crystal Gigante, Felipe Rocha, Marco A. N. Vigilato, Daniel G. Streicker & Ryan Wallace. Transparency in data availability is hugely important for research ethics, and it makes my project possible. 
 
 # AI Use
 

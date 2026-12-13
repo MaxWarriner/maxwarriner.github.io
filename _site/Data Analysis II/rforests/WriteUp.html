@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Random Forests Article – Max Warriner</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-6622afbb6a93371a7f6aaa1c40799739.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="../../site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="../../site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../transcript.html">Coursework</a></li><li class="breadcrumb-item"><a href="../../Data Analysis II/overview.html">Data Analysis II</a></li><li class="breadcrumb-item"><a href="../../Data Analysis II/rforests/WriteUp.html">Random Forests Article</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Max Warriner</a> 
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link"><i class="bi bi-person" role="img">
+</i> 
+ <span class="menu-text">About Me</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../resume.html" class="sidebar-item-text sidebar-link"><i class="bi bi-filetype-pdf" role="img">
+</i> 
+ <span class="menu-text">CV</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true"><i class="bi bi-book" role="img">
+</i> 
+ <span class="menu-text">Coursework</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../transcript.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Transcript</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Biostatistics</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Biostatistics/overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Biostatistics/hypothesis_tests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hypothesis Tests</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Data Analysis I</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis I/overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis I/HW1/HW1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis I/HW2/HW2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis I/HW3/HW3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis I/HW4/HW4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 4</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis I/HW5/HW5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 5</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis I/HW6/HW6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 6</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis I/HW7/HW7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 7</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Data Analysis II</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/HW1/HW1WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/HW2/HW2WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/HW3/HW3WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/mixed_effects/WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Linear Mixed Effects Regression Article</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/poisson/WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Poisson Regression Article</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/negative_binomial/WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Negative Binomial Regression Article</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/zero_inflated/WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Zero Inflated Count Regression Article</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/logistic/WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Logistic Regression Article</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/multinomial/WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Multinomial Regression Article</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/neural/WriteUp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Neural Networks Article</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Data Analysis II/rforests/WriteUp.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Random Forests Article</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Geoinformatics</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Geoinformatics/overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Geoinformatics/Practical 1/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Practical 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Geoinformatics/Practical 2/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Practical 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Geoinformatics/Practical 3/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Practical 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Geoinformatics/Practical 4/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Practical 4</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Bioinformatics</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Bioinformatics/overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Bioinformatics/report.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gene Locus Report</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">Multivariate Data Analysis</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Multivariate Data Analysis/overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Multivariate Data Analysis/Assignment1/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Assignment 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Multivariate Data Analysis/Assignment2/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Assignment 2</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Statement on AI Use</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false"><i class="bi bi-bar-chart" role="img">
+</i> 
+ <span class="menu-text">Research</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../dog_research.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dog Mitochondria (Published)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Taye_Lab/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Socioeconomic Factor Effects on Gut Microbiome Composition of Ethiopian Schoolchildren</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../MATH481_Max_Alta/quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dietary Factor Machine Learning on Gut Microbiome/Metabolome Composition of Ethiopian Schoolchildren</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../sleep_study.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Circadian Rhythym Model/Sleep Deprivation Research</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false"><i class="bi bi-briefcase" role="img">
+</i> 
+ <span class="menu-text">Internships</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../ionia.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Public Health Report on Ionia County, MI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../dsc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Colgate Data Science Collaboratory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../voting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">County Voting Data for Michigan</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#background" id="toc-background" class="nav-link active" data-scroll-target="#background"><span class="header-section-number">1</span> Background</a>
+  <ul class="collapse">
+  <li><a href="#decision-trees" id="toc-decision-trees" class="nav-link" data-scroll-target="#decision-trees"><span class="header-section-number">1.1</span> Decision Trees</a></li>
+  <li><a href="#bagging" id="toc-bagging" class="nav-link" data-scroll-target="#bagging"><span class="header-section-number">1.2</span> Bagging</a></li>
+  <li><a href="#random-forests" id="toc-random-forests" class="nav-link" data-scroll-target="#random-forests"><span class="header-section-number">1.3</span> Random Forests</a></li>
+  <li><a href="#the-study" id="toc-the-study" class="nav-link" data-scroll-target="#the-study"><span class="header-section-number">1.4</span> The Study</a></li>
+  <li><a href="#goal-of-statistical-analysis" id="toc-goal-of-statistical-analysis" class="nav-link" data-scroll-target="#goal-of-statistical-analysis"><span class="header-section-number">1.5</span> Goal of Statistical Analysis</a></li>
+  </ul></li>
+  <li><a href="#reproduction-of-the-study" id="toc-reproduction-of-the-study" class="nav-link" data-scroll-target="#reproduction-of-the-study"><span class="header-section-number">2</span> Reproduction of the Study</a>
+  <ul class="collapse">
+  <li><a href="#data-cleaning" id="toc-data-cleaning" class="nav-link" data-scroll-target="#data-cleaning"><span class="header-section-number">2.1</span> Data Cleaning</a></li>
+  <li><a href="#feature-selection" id="toc-feature-selection" class="nav-link" data-scroll-target="#feature-selection"><span class="header-section-number">2.2</span> Feature Selection</a></li>
+  <li><a href="#random-forest-model" id="toc-random-forest-model" class="nav-link" data-scroll-target="#random-forest-model"><span class="header-section-number">2.3</span> Random Forest Model</a></li>
+  <li><a href="#roc" id="toc-roc" class="nav-link" data-scroll-target="#roc"><span class="header-section-number">2.4</span> ROC</a></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions"><span class="header-section-number">2.5</span> Conclusions</a></li>
+  </ul></li>
+  <li><a href="#comparisons-with-the-article" id="toc-comparisons-with-the-article" class="nav-link" data-scroll-target="#comparisons-with-the-article"><span class="header-section-number">3</span> Comparisons With the Article</a>
+  <ul class="collapse">
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results"><span class="header-section-number">3.1</span> Results</a></li>
+  </ul></li>
+  <li><a href="#acknowledgement" id="toc-acknowledgement" class="nav-link" data-scroll-target="#acknowledgement"><span class="header-section-number">4</span> Acknowledgement</a></li>
+  <li><a href="#ai-use" id="toc-ai-use" class="nav-link" data-scroll-target="#ai-use"><span class="header-section-number">5</span> AI Use</a></li>
+  <li><a href="#statistical-packages-used" id="toc-statistical-packages-used" class="nav-link" data-scroll-target="#statistical-packages-used"><span class="header-section-number">6</span> Statistical Packages Used</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="WriteUp.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../transcript.html">Coursework</a></li><li class="breadcrumb-item"><a href="../../Data Analysis II/overview.html">Data Analysis II</a></li><li class="breadcrumb-item"><a href="../../Data Analysis II/rforests/WriteUp.html">Random Forests Article</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Random Forests Article</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p></p>
+<p></p>
+<section id="background" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Background</h1>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Source: AI Singapore</figcaption>
+<p><img src="forest.jpg" class="img-fluid figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+<section id="decision-trees" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="decision-trees"><span class="header-section-number">1.1</span> Decision Trees</h2>
+<p>Decision trees are similar to flow charts in that they use step-by-step individual decisions to help us come to a conclusion about an outcome. Here’s an example where I’ll guess your college major:</p>
+<ul>
+<li>Q1: Do you prefer exams or writing papers?</li>
+<li>A1: Exams.</li>
+<li>Q2: Got it, so you’re STEM. Do you prefer memorization or concept-based topics?</li>
+<li>A2: Concept-based.</li>
+<li>Q3: Got it, so you’re not biology or chemistry. Is money the most important thing to you?</li>
+<li>A3: No.</li>
+<li>Q4: Got it, so you’re not economics. Do you like things that apply to real life?</li>
+<li>A4: Yes.</li>
+<li>Q5: Got it, so you’re not pure math. Do you like understanding the things you learn?</li>
+<li>A5: Yes.</li>
+<li>Q6: Got it, so you’re not physics. Do you go to a liberal arts college?</li>
+<li>A6: Yes.</li>
+<li>Q7: Got it, so you’re not engineering. Are you applied math?</li>
+<li>A7: Yes.</li>
+</ul>
+<p>That would be one continous path down a decision tree. We can apply this style of logic to statistical problems too, with the benefit of our models having very interpretable processes.</p>
+<p>To make the most efficient and accurate decision tree, we need to decide:</p>
+<ul>
+<li>What do we ask about, and how do we ask about it?</li>
+<li>How many questions do we ask?</li>
+</ul>
+<p>To illustrate some of the concepts, I’ll be using the <em>PimaIndiansDiabetes</em> dataset from the <em>mlbench</em> package in R. This dataset contains clinical information from women of Pima Indian heritage meant to inform whether they have diabetes or not.</p>
+<p>Our measures are:</p>
+<ul>
+<li>pregnant: Number of times pregnant.</li>
+<li>glucose: Plasma glucose concentration (glucose tolerance test).</li>
+<li>pressure: Diastolic blood pressure (mm Hg).</li>
+<li>triceps: Triceps skin fold thickness (mm).</li>
+<li>insulin: 2-Hour serum insulin (<span class="math inline">\(\frac{\text{mu U}}{\text{ml}}\)</span>).</li>
+<li>mass: Body mass index <span class="math inline">\(\left(\frac{\text{weight in kg}}{(\text{height in m})^2}\right)\)</span>.</li>
+<li>pedigree: Diabetes pedigree function.</li>
+<li>age: Age (years).</li>
+<li>diabetes: Factor indicating the diabetes test result (neg/pos).</li>
+</ul>
+<p>For our first problem, we can use a mathematical formula to decide which characteristic to ask about first. Ideally, we want a variable that when we divide the data by that variable, it perfectly separates our data into positive/negative. While this is unrealistic, we can judge each variable by how even/uneven our results are once we’ve split the data.</p>
+<p></p>
+<p></p>
+<p>If we split the dataset by those who have glucose levels <span class="math inline">\(&lt;\)</span> 128 and <span class="math inline">\(\geq\)</span> 128:</p>
+<p></p>
+<div class="cell">
+<div id="tbl-split_glucose" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-split_glucose-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Data Split by Glucose Level
+</figcaption>
+<div aria-describedby="tbl-split_glucose-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 5%">
+<col style="width: 15%">
+<col style="width: 27%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">glucose &lt; 128</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">proportion</th>
+<th style="text-align: right;">Proportion Diabetic</th>
+<th style="text-align: right;">Proportion Non-Diabetic</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: right;">283</td>
+<td style="text-align: right;">0.3684896</td>
+<td style="text-align: right;">0.6148410</td>
+<td style="text-align: right;">0.3851590</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TRUE</td>
+<td style="text-align: right;">485</td>
+<td style="text-align: right;">0.6315104</td>
+<td style="text-align: right;">0.1938144</td>
+<td style="text-align: right;">0.8061856</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+<p>283 (36.8%) people in our dataset have glucose greater than 128. Of those people, 61.5% are diabetic. 485 people (63.2%) have glucose less than or equal to 128. Of those people, only 19.4% are diabetic. So if we decided to predict diabetes based only on this, how uncertain would our decision be.</p>
+<p>We can use the measure of Gini impurity to judge our uncertainty:</p>
+<p><span class="math display">\[\text{Gini}(t) = 1 - \sum_{i=1}^{C}(w_i(t))^2\]</span></p>
+<p>Where <span class="math inline">\(w_i(t)\)</span> is the proportion of our data belonging to group <span class="math inline">\(i\)</span>, and <span class="math inline">\(C\)</span> is the total number of groups. Basically, a 50/50 split would have a Gini of 1, the maximum, and 100/0 split would have a Gini of 0, the minimum.</p>
+<p>For our current split of data:</p>
+<p><span class="math display">\[\begin{align*}
+\text{Gini}(\text{Glucose} &lt; 128) &amp;= 1 - (P(\text{Diabetic})^2 + P(\text{Non-Diabetic})^2) \\
+&amp;= 1 - ((0.194)^2 + (0.806)^2) \\
+&amp;= 0.312728
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+\text{Gini}(\text{Glucose} \geq 128) &amp;= 1 - (P(\text{Diabetic})^2 + P(\text{Non-Diabetic})^2) \\
+&amp;= 1 - ((0.615)^2 + (0.385)^2) \\
+&amp;= 0.47355
+\end{align*}\]</span></p>
+<p></p>
+<p></p>
+<p>Because both groups have a Gini <span class="math inline">\(&lt;\)</span> 0.5, the splitting reduces our uncertainty quite well. If we combined the Gini of both groups into one metric, weighted by how many observations are in each, we get a weighted Gini impurity of 0.372.</p>
+<p>How do we know to split by glucose at 128, well we can see which number would give us the lowest weighted Gini impurity if we split there:</p>
+<p></p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-gini_search_glucose" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gini_search_glucose-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Weighted Gini Impurity by Glucose Split
+</figcaption>
+<div aria-describedby="fig-gini_search_glucose-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="WriteUp_files/figure-html/fig-gini_search_glucose-1.png" class="img-fluid figure-img" width="960">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p></p>
+<p>Our function has a minimum at 127, so we know that 127 and below vs.&nbsp;128 and above is best place to split the data.</p>
+<p>How do know we should split by glucose first? We can find the optimal place to split our data by each variable, and then see which variable gives us the best weighted Gini.</p>
+<p></p>
+<div class="cell">
+<div id="tbl-variable_gini" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-variable_gini-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Weighted Gini Impurity by Variable
+</figcaption>
+<div aria-describedby="tbl-variable_gini-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: right;">Optimal Weighted Gini</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">glucose</td>
+<td style="text-align: right;">0.372</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">age</td>
+<td style="text-align: right;">0.410</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mass</td>
+<td style="text-align: right;">0.412</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pregnant</td>
+<td style="text-align: right;">0.429</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">insulin</td>
+<td style="text-align: right;">0.437</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pedigree</td>
+<td style="text-align: right;">0.441</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">triceps</td>
+<td style="text-align: right;">0.443</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pressure</td>
+<td style="text-align: right;">0.446</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+<p>From this we see that glucose is the best variable to split by at first.</p>
+<p>The next steps in the process go similarly. Now that we’ve split the data, we then redo the same steps separately for those two groups. At what point we decide to stop depends on a few things. If we kept going until we were absolutely certain of whether each observation was positive/negative, we would likely be <strong>overfitting</strong> our model. This happens when our model essentially memorizes parts of the data that aren’t likely to be trends that would work well in predicting future data. For our part, we can choose a maximum number of times we split the data, a minimum number of data points left over to finally stop, or the minimum decrease in Gini impurity that we’re happy with.</p>
+<p>Once a data point reaches its final split (terminal node), we predict that it is the most abundant class left remaining.</p>
+<p>If we split a standard decision tree for our model:</p>
+<p></p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-diabetes_tree" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-diabetes_tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Diabetes Decision Tree
+</figcaption>
+<div aria-describedby="fig-diabetes_tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="WriteUp_files/figure-html/fig-diabetes_tree-1.png" class="img-fluid figure-img" width="960">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p></p>
+<p>Using this decision tree we can obtain a prediction for each value and then compare it to the actual status of positive/negative. Shown below is a table summarizing those predictions:</p>
+<p></p>
+<div class="cell">
+<div id="tbl-diabetes_conf_matrix" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-diabetes_conf_matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Confusion Matrix
+</figcaption>
+<div aria-describedby="tbl-diabetes_conf_matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Truth
+</div></th>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Prediction</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Positive</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Negative</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Positive</td>
+<td style="text-align: right;">196</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Negative</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">449</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+<p>Overall, the model predicts diabetes status with an accuracy of 83.98%.</p>
+<p>And here’s a table summarizing the accuracy by class (positive/negative):</p>
+<p></p>
+<div class="cell">
+<div id="tbl-diabetes_caret" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-diabetes_caret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Class Statistics
+</figcaption>
+<div aria-describedby="tbl-diabetes_caret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 7%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 7%">
+<col style="width: 10%">
+<col style="width: 14%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Sensitivity</th>
+<th style="text-align: right;">Specificity</th>
+<th style="text-align: right;">Pos Pred Value</th>
+<th style="text-align: right;">Neg Pred Value</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">Prevalence</th>
+<th style="text-align: right;">Detection Rate</th>
+<th style="text-align: right;">Detection Prevalence</th>
+<th style="text-align: right;">Balanced Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.731</td>
+<td style="text-align: right;">0.898</td>
+<td style="text-align: right;">0.794</td>
+<td style="text-align: right;">0.862</td>
+<td style="text-align: right;">0.794</td>
+<td style="text-align: right;">0.731</td>
+<td style="text-align: right;">0.761</td>
+<td style="text-align: right;">0.349</td>
+<td style="text-align: right;">0.255</td>
+<td style="text-align: right;">0.322</td>
+<td style="text-align: right;">0.815</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+<p>While that’s good, there’s a few flaws that come up with this simple of a model. Firstly, We’re testing the model on data that’s been used to create it, that’s known as <strong>data leakage.</strong> This often leads to overestimated accuracies. Hand-in-hand with that, is that we don’t know if the model has been <strong>overfit.</strong> There are a few ways to fix this: we can use cross-validation or a train/test split to make sure we’re not evaluating the models accuracy on data it’s been trained on.</p>
+<p><strong>This can still be improved upon though.</strong> Going forward, we’ll look at more complex models that attempt to reduce bias and uncertainty in simple decision tree models.</p>
+</section>
+<section id="bagging" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="bagging"><span class="header-section-number">1.2</span> Bagging</h2>
+<p>Simple decision trees are highly dependent on small differences in the data. Small differences in impurity based on a few observations affect the variable the model decides to split on in that instance, changing the entire model downstream from that point. Ideally, the tree would be more robust to different training samples.</p>
+<p>One way to approximate repeated sampling from a population in statistics is a process called <strong>bootstrapping.</strong> This involves randomly drawing observations from your sample with replacement. Basically, if you had a sample of 100, you can keep randomly generating numbers from 1-100, picking that observation each time, until you end up with the sample size that you want. This results in a different sample than your original because the bootstrapped sample allows for the same observations to appear more than once. Doing this repeatedly (hundreds or thousands of times), can give an approximation for population level uncertainty when calculating statistics.</p>
+<p><strong>Bagging</strong> is a technique that uses bootstrapping to make more robust decision tree predictions. Before, where we made just one decision tree, for bagging, you make a new decision tree for every bootstrap sample. To avoid data leakage, we only only predict data that wasn’t selected for the bootstrap sample for each tree (out-of-bag observations). After doing this many times, we have many trees that have made a prediction for each point, so we can average those many predictions for a more robust prediction for each point. It also gives us an approximate ‘probability’ for each class for each point based on what proportion of times each point was predicted for each class, which can be useful for other things.</p>
+<p>If we attempt a bagging procedure on our data from earlier, we can look at the first tree the model builds based on the first bootstrap sample of the data:</p>
+<p></p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-diabetes_bag_tree" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-diabetes_bag_tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Diabetes First Bagged Tree
+</figcaption>
+<div aria-describedby="fig-diabetes_bag_tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="WriteUp_files/figure-html/fig-diabetes_bag_tree-1.png" class="img-fluid figure-img" width="1536">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p></p>
+<p>It’s pretty much impossible to fully show this tree, but you can get the idea of how complex it is.</p>
+<p>Here’s the confusion matrix for our bagged model:</p>
+<p></p>
+<div class="cell">
+<div id="tbl-diabetes_conf_matrix_bag" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-diabetes_conf_matrix_bag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Confusion Matrix
+</figcaption>
+<div aria-describedby="tbl-diabetes_conf_matrix_bag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Truth
+</div></th>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Prediction</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Positive</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Negative</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Positive</td>
+<td style="text-align: right;">267</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Negative</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">500</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+<p>Overall, the model predicts diabetes status with an accuracy of <strong>99.48% !!</strong></p>
+<p>And here’s a table summarizing the accuracy by class (positive/negative):</p>
+<p></p>
+<div class="cell">
+<div id="tbl-diabetes_bagged_caret" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-diabetes_bagged_caret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: Bagged Class Statistics
+</figcaption>
+<div aria-describedby="tbl-diabetes_bagged_caret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 7%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 7%">
+<col style="width: 10%">
+<col style="width: 14%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Sensitivity</th>
+<th style="text-align: right;">Specificity</th>
+<th style="text-align: right;">Pos Pred Value</th>
+<th style="text-align: right;">Neg Pred Value</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">Prevalence</th>
+<th style="text-align: right;">Detection Rate</th>
+<th style="text-align: right;">Detection Prevalence</th>
+<th style="text-align: right;">Balanced Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.996</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.998</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.996</td>
+<td style="text-align: right;">0.998</td>
+<td style="text-align: right;">0.349</td>
+<td style="text-align: right;">0.348</td>
+<td style="text-align: right;">0.348</td>
+<td style="text-align: right;">0.998</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+<p>Overall, way better performance than the standard decision tree. However, this is most likely due to the model being overfit to the data. Looking at the model diagram, the over-complexity of the the tree and the almost perfect accuracy is a clear indication of overestimated accuracy due to overfitting.</p>
+</section>
+<section id="random-forests" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="random-forests"><span class="header-section-number">1.3</span> Random Forests</h2>
+<p><strong>Random Forests</strong> adds another element to bagging in an attempt to reduce the reliance of the model on specific variables. In the decision tree earlier where we calculated the weighted Gini impurity for each variable, we included every variable at every step in the tree. Random Forests take a random subset of the variables at each step, attempting to allow for a wider variety of decision trees overall. For classification models with <span class="math inline">\(p\)</span> variables, usually the rounded-down square root of <span class="math inline">\(p\)</span> (<span class="math inline">\(\lfloor \sqrt{p} \rfloor\)</span>) is the amount of variables considered.</p>
+<p>Unfortunately, the plotting doesn’t work as well for the random forest models, but our confusion matrix for the diabetes dataset looks like this:</p>
+<p></p>
+<div class="cell">
+<div id="tbl-diabetes_conf_matrix_rf" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-diabetes_conf_matrix_rf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7: Confusion Matrix
+</figcaption>
+<div aria-describedby="tbl-diabetes_conf_matrix_rf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Truth
+</div></th>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Prediction</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Positive</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Negative</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Positive</td>
+<td style="text-align: right;">161</td>
+<td style="text-align: right;">77</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Negative</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">423</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+<p>Overall the model predicts diabetes status with 76.04% accuracy. Not as good as the bagged, but probably a more accurate estimate of performance.</p>
+<p>The by-class statistics look like this:</p>
+<p></p>
+<div class="cell">
+<div id="tbl-diabetes_rf_caret" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-diabetes_rf_caret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8: Random Forest Class Statistics
+</figcaption>
+<div aria-describedby="tbl-diabetes_rf_caret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 7%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 7%">
+<col style="width: 10%">
+<col style="width: 14%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Sensitivity</th>
+<th style="text-align: right;">Specificity</th>
+<th style="text-align: right;">Pos Pred Value</th>
+<th style="text-align: right;">Neg Pred Value</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">Prevalence</th>
+<th style="text-align: right;">Detection Rate</th>
+<th style="text-align: right;">Detection Prevalence</th>
+<th style="text-align: right;">Balanced Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.601</td>
+<td style="text-align: right;">0.846</td>
+<td style="text-align: right;">0.676</td>
+<td style="text-align: right;">0.798</td>
+<td style="text-align: right;">0.676</td>
+<td style="text-align: right;">0.601</td>
+<td style="text-align: right;">0.636</td>
+<td style="text-align: right;">0.349</td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">0.723</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+<p>The random forest model is what we’ll be using going forward.</p>
+</section>
+<section id="the-study" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="the-study"><span class="header-section-number">1.4</span> The Study</h2>
+<p>The process by which new drugs are developed, tested, and introduced (in the United States) is a fairly standardized process, often illustrated and thought of as a <em>pipeline</em>. This is also an <strong>extremely</strong> expensive and time consuming process, with a new drug commonly costing $1-2 billion dollars and taking over a decade to be developed <span class="citation" data-cites="sun">(<a href="#ref-sun" role="doc-biblioref">Sun et al. 2022</a>)</span>. At each step in this process, the drug is constantly evaluated for its effectiveness and viability to be sold, and almost all drugs fail this process.</p>
+<p><span class="citation" data-cites="cassidy">(<a href="#ref-cassidy" role="doc-biblioref">Cassidy et al. 2020</a>)</span> <img src="pipeline.jpg" class="img-fluid" style="width:80.0%" alt="Drug Discovery Filtering. Source: Cassidy et al."></p>
+<p>The main factors that cause a drug to fail are:</p>
+<blockquote class="blockquote">
+<p>“…lack of clinical efficacy (40%–50%), unmanageable toxicity (30%), poor drug-like properties (10%–15%), and lack of commercial needs and poor strategic planning (10%).” <span class="citation" data-cites="sun">(<a href="#ref-sun" role="doc-biblioref">Sun et al. 2022</a>)</span></p>
+</blockquote>
+<p>Still, once a drug has passed even the last phase of clinical trials and has entered the market, it does not stop being evaluated. If it’s later found that the drug had unnoticed side effects, health hazards, is mislabeled, or there’s issues in the manufacturing process, the drug can then be recalled <span class="citation" data-cites="marks">(<a href="#ref-marks" role="doc-biblioref">Marks 2026</a>)</span>. Most drugs are voluntarily recalled by the manufacturer (the company producing it), although the Food and Drug Administration (FDA) can also recall a drug <span class="citation" data-cites="ashp">(<a href="#ref-ashp" role="doc-biblioref">American Society of Health-System Pharmacists 2023</a>)</span>.</p>
+<p><strong>Note: Similar processes are carried out in other countries globally as well.</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Article Title. Source: Nature.com</figcaption>
+<p><img src="title.png" class="img-fluid figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+<p>In this December 2026 article by Zatorski et al., the authors focus on drug recalls due to toxicity, or when a drug builds up in the body over time causing harm, and the potential ways that machine learning models can help predict those recalls. Drug toxicity affects many different areas of the body, though most are contained within three major organ systems: cardiovascular (heart), heptic (liver), and neuro/psychiatric (brain) <span class="citation" data-cites="zatorski">(<a href="#ref-zatorski" role="doc-biblioref">Zatorski et al. 2026</a>)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Toxicity by Organ Systems. Source: Zatorski et al.</figcaption>
+<p><img src="organs.jpg" class="img-fluid figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p>Machine learning models are already in use during the drug development and testing process, but there’s still room to improve models with updated algorithms and untested features. If a drug can be identified as being at risk for a recall, that can save patients and users of the drugs from the adverse effects before it’s too late, and for the manufacturers, recalled drugs are a huge loss to revenue that is used to recoup research and development costs.</p>
+<p>In the article, the authors use four different feature types, each with their own unique models to predict whether a drug has been recalled due to toxicity. For the purposes of this reproduction of their results, I’ll be focusing on the drug fingerprints which they tested with a random forest model.</p>
+</section>
+<section id="goal-of-statistical-analysis" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="goal-of-statistical-analysis"><span class="header-section-number">1.5</span> Goal of Statistical Analysis</h2>
+<p>Put very simply, a molecule’s fingerprint is a collection of binary features that indicate the presence of a certain molecular structure. All put together, a molecules whole fingerprint can be used as a way of approximating it’s structure numerically in bits (1s and 0s). For this dataset, there are 512 binary values for each chemical compound, giving us 512 predictors.</p>
+<p>As we’ll see later, for a dataset of 1,288 drugs, 512 predictors is a lot. Decision tree models like random forest are actually pretty good at handling high-dimensionality compared to other models, like KNN, because the model doesn’t necessarily give each variable equal importance. Still, really high dimensionality, like here where there’s only 2-3 observations per feature variable, does tend to hinder the performance of random forest models. Because of this, I’ll be attempting to follow a simplified version of the feature selection process the authors discuss in an attempt to reduce the dimensionality of the model. After that, we’ll look to evaluate the models performance on predicting whether a drug will be withdrawn or not based off its most important fingerprint features.</p>
+</section>
+</section>
+<section id="reproduction-of-the-study" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Reproduction of the Study</h1>
+<section id="data-cleaning" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="data-cleaning"><span class="header-section-number">2.1</span> Data Cleaning</h2>
+<p>The data was a little mismatched between the labels and the features. I only kept the observations/drugs that were in both. Also, in the labels dataset, there were some rows that were duplicated, so I just kept the first instance of the drug and filtered the duplicates out.</p>
+<p></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co">#prints &lt;- as.data.frame(read.csv("Data Analysis II/rforests/fp.csv", header = FALSE))</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a>prints <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"fp.csv"</span>, <span class="at">header =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a><span class="fu">colnames</span>(prints)[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="st">"drug"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a><span class="co">#labels &lt;- read_csv('Data Analysis II/rforests/labels.csv')</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a>labels <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">'labels.csv'</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a>prints<span class="sc">$</span>drug <span class="ot">&lt;-</span> <span class="fu">tolower</span>(<span class="fu">trimws</span>(prints<span class="sc">$</span>drug))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a>labels<span class="sc">$</span>drug <span class="ot">&lt;-</span> <span class="fu">tolower</span>(<span class="fu">trimws</span>(labels<span class="sc">$</span>drug))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a>same_drugs <span class="ot">&lt;-</span> <span class="fu">intersect</span>(prints<span class="sc">$</span>drug, labels<span class="sc">$</span>drug)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-label="15"></a>prints <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(prints) <span class="sc">|&gt;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-label="16"></a>  <span class="fu">filter</span>(drug <span class="sc">%in%</span> same_drugs) <span class="sc">|&gt;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-label="17"></a>  <span class="fu">distinct</span>(drug, <span class="at">.keep_all =</span> T) <span class="sc">|&gt;</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-label="18"></a>  <span class="fu">arrange</span>(drug) <span class="sc">|&gt;</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-label="19"></a>  <span class="fu">as.matrix</span>()</span>
+<span id="cb1-20"><a href="#cb1-20" aria-label="20"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-label="21"></a>labels <span class="ot">&lt;-</span> labels <span class="sc">|&gt;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-label="22"></a>  <span class="fu">filter</span>(drug <span class="sc">%in%</span> same_drugs) <span class="sc">|&gt;</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-label="23"></a>  <span class="fu">distinct</span>(drug, <span class="at">.keep_all =</span> T) <span class="sc">|&gt;</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-label="24"></a>  <span class="fu">arrange</span>(drug)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-label="25"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-label="26"></a><span class="fu">set.seed</span>(<span class="dv">13</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-label="27"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-label="28"></a>X <span class="ot">=</span> (prints[,<span class="sc">-</span><span class="dv">1</span>])</span>
+<span id="cb1-29"><a href="#cb1-29" aria-label="29"></a><span class="fu">storage.mode</span>(X) <span class="ot">&lt;-</span> <span class="st">"numeric"</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-label="30"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-label="31"></a>y <span class="ot">=</span> <span class="fu">factor</span>(labels<span class="sc">$</span>withdrawn, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>))</span>
+<span id="cb1-32"><a href="#cb1-32" aria-label="32"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-label="33"></a>train_idx <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">createDataPartition</span>(</span>
+<span id="cb1-34"><a href="#cb1-34" aria-label="34"></a>  y,</span>
+<span id="cb1-35"><a href="#cb1-35" aria-label="35"></a>  <span class="at">p =</span> <span class="fl">0.8</span>,</span>
+<span id="cb1-36"><a href="#cb1-36" aria-label="36"></a>  <span class="at">list =</span> <span class="cn">FALSE</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-label="37"></a>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-label="38"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-label="39"></a>X_train <span class="ot">&lt;-</span> X[train_idx, , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb1-40"><a href="#cb1-40" aria-label="40"></a>X_test  <span class="ot">&lt;-</span> X[<span class="sc">-</span>train_idx, , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb1-41"><a href="#cb1-41" aria-label="41"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-label="42"></a>y_train <span class="ot">&lt;-</span> y[train_idx]</span>
+<span id="cb1-43"><a href="#cb1-43" aria-label="43"></a>y_test  <span class="ot">&lt;-</span> y[<span class="sc">-</span>train_idx]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p></p>
+</section>
+<section id="feature-selection" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="feature-selection"><span class="header-section-number">2.2</span> Feature Selection</h2>
+<p>The method the authors use to conduct feature selection is known as Recursive Feature Elimination with Cross-Validation (RFECV). The basic idea is that you start with a machine learning model with all of the features you have available, and one-by-one, you remove the least important feature until you’ve hit a point where removing more features is hurting the model. You can choose basically any machine learning model to evaluate the importance of each feature, but the authors fittingly went with a Random Forest model. Starting with all 512 fingerprint features, we evaluate how well those features predict drug withdrawal status through 5 fold cross validation (see my <a href="../../Data Analysis II/logistic/WriteUp.html">logistic article</a> for more detail on CV), where for each fold we build 100 decision trees and take the overall accuracy to be the average of the 5 folds. After that, we can rank the importance of each feature in the dataset by decrease in Gini impurity across trees. Then we just repeat the process after removing the least important feature. For our model, we end up with 141 features at the end (~72% reduction in features).</p>
+<p></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a>rfGini <span class="ot">&lt;-</span> rfFuncs</span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>rfGini<span class="sc">$</span>rank <span class="ot">&lt;-</span> <span class="cf">function</span>(object, x, y) {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>  imp <span class="ot">&lt;-</span> randomForest<span class="sc">::</span><span class="fu">importance</span>(object, <span class="at">type =</span> <span class="dv">2</span>)   <span class="co"># MeanDecreaseGini</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>  out <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Overall =</span> imp[, <span class="dv">1</span>],</span>
+<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a>                    <span class="at">var =</span> <span class="cf">if</span> (<span class="fu">ncol</span>(x) <span class="sc">==</span> <span class="dv">1</span>) <span class="fu">colnames</span>(x) <span class="cf">else</span> <span class="fu">rownames</span>(imp))</span>
+<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a>  out[<span class="fu">order</span>(out<span class="sc">$</span>Overall, <span class="at">decreasing =</span> <span class="cn">TRUE</span>), ]</span>
+<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a>}</span>
+<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-label="9"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a>feature_select <span class="ot">&lt;-</span> <span class="cf">function</span>(seed, X, y) {</span>
+<span id="cb2-11"><a href="#cb2-11" aria-label="11"></a>  <span class="fu">set.seed</span>(seed)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-label="12"></a>  idx <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">nrow</span>(X))</span>
+<span id="cb2-13"><a href="#cb2-13" aria-label="13"></a>  Xs <span class="ot">&lt;-</span> X[idx, , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb2-14"><a href="#cb2-14" aria-label="14"></a>  ys <span class="ot">&lt;-</span> y[idx]</span>
+<span id="cb2-15"><a href="#cb2-15" aria-label="15"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-label="16"></a>  <span class="co"># RFECV: 5-fold CV, step = 1, random forest</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-label="17"></a>  ctrl <span class="ot">&lt;-</span> <span class="fu">rfeControl</span>(<span class="at">functions =</span> rfGini, <span class="at">method =</span> <span class="st">"cv"</span>, <span class="at">number =</span> <span class="dv">5</span>, <span class="at">rerank =</span> <span class="cn">TRUE</span>, <span class="at">allowParallel =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-label="18"></a>  rf <span class="ot">&lt;-</span> <span class="fu">rfe</span>(Xs, ys, <span class="at">sizes =</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="fu">ncol</span>(X), <span class="at">by =</span> <span class="dv">1</span>), <span class="at">rfeControl =</span> ctrl,</span>
+<span id="cb2-19"><a href="#cb2-19" aria-label="19"></a>            <span class="at">metric =</span> <span class="st">"Accuracy"</span>, <span class="at">ntree =</span> <span class="dv">100</span>)   <span class="co"># sklearn's default is 100 trees</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-label="20"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-label="21"></a>  rf</span>
+<span id="cb2-22"><a href="#cb2-22" aria-label="22"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-label="23"></a>}</span>
+<span id="cb2-24"><a href="#cb2-24" aria-label="24"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-label="25"></a>rf    <span class="ot">&lt;-</span> <span class="fu">feature_select</span>(<span class="dv">13</span>, X_train, y_train)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-label="26"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-label="27"></a><span class="fu">saveRDS</span>(rf, <span class="st">"Data Analysis II/rforests/feature_selection_object.RDS"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p></p>
+<p></p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-feature_selection" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-feature_selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Recursive Feature Selection Progress
+</figcaption>
+<div aria-describedby="fig-feature_selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="WriteUp_files/figure-html/fig-feature_selection-1.png" class="img-fluid figure-img" width="960">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p></p>
+<p>As we can see, the model has its highest performance at 141 variables, though the accuracy is pretty consistent until we get to between 40-50 variables, at which the accuracy starts really dropping.</p>
+</section>
+<section id="random-forest-model" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="random-forest-model"><span class="header-section-number">2.3</span> Random Forest Model</h2>
+<p>After we’ve found a set of features we’re happy with, then we can find the best possible random forest model for predicting drug-withdrawal status. There are several ‘hyper-parameters’ that the random forest model can take, such as the size of the subset of features, the size at each node, max depth, etc. For the purposes of simplicity and time on development, I’ll be testing the ROC (see my <a href="../../Data Analysis II/logistic/WriteUp.html">logistic article</a> for more detail) of the model over a simple grid of parameters:</p>
+<ul>
+<li>the size of the subset of features: <span class="math inline">\(p = 141\)</span> vs.&nbsp;<span class="math inline">\(\lfloor \sqrt{p} \rfloor = 11\)</span> vs.&nbsp;<span class="math inline">\(\lfloor \log_{2}p \rfloor = 7\)</span></li>
+<li>Minimum node size: <span class="math inline">\(5, 6, 7, \dots, 15\)</span></li>
+<li>Number of trees: 300</li>
+<li>Minimum bucket size: 5</li>
+<li>Maximum depth: none</li>
+</ul>
+<p>So, for each set of parameters, the model does a 5-fold cross validation, then does that two more times, and takes the average of the AUC values over those 15 runs as the score for that set of parameters.</p>
+<p><strong>Remark: Technically, the feature selection and hyperparameter tuning steps being done separately is not the best practice, as to 100% avoid leakage in every stage, you should complete feature selection for each set of parameters, not just once like we’ve done beforehand. The nice part is, this doesn’t affect the results on our held-out dataset, since that data is completely unused in model training. The slight downside is a potential bias from the features selected on the hyperparameter tuning. I chose to split this up because if the steps were combined, that would exponentially increase the number of models my computer would have to generate, to the point of unfeasability.</strong></p>
+<p></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="co">#selected_features &lt;- readRDS('Data Analysis II/rforests/selected_features.RDS')</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>selected_features <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">'selected_features.RDS'</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a>X_train_selected <span class="ot">&lt;-</span> X_train[, selected_features, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a>X_test_selected  <span class="ot">&lt;-</span> X_test[, selected_features, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a>p <span class="ot">&lt;-</span> <span class="fu">ncol</span>(X_train_selected)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a>mtry_values <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">pmax</span>(</span>
+<span id="cb3-11"><a href="#cb3-11" aria-label="11"></a>  <span class="dv">1</span>L,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-label="12"></a>  <span class="fu">pmin</span>(p, <span class="fu">c</span>(</span>
+<span id="cb3-13"><a href="#cb3-13" aria-label="13"></a>    <span class="fu">floor</span>(<span class="fu">sqrt</span>(p)),</span>
+<span id="cb3-14"><a href="#cb3-14" aria-label="14"></a>    <span class="fu">floor</span>(<span class="fu">log2</span>(p)),</span>
+<span id="cb3-15"><a href="#cb3-15" aria-label="15"></a>    p</span>
+<span id="cb3-16"><a href="#cb3-16" aria-label="16"></a>  ))</span>
+<span id="cb3-17"><a href="#cb3-17" aria-label="17"></a>))</span>
+<span id="cb3-18"><a href="#cb3-18" aria-label="18"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-label="19"></a>grid <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
+<span id="cb3-20"><a href="#cb3-20" aria-label="20"></a>  <span class="at">mtry =</span> mtry_values,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-label="21"></a>  <span class="at">splitrule =</span> <span class="st">"gini"</span>,</span>
+<span id="cb3-22"><a href="#cb3-22" aria-label="22"></a>  <span class="at">min.node.size =</span> <span class="dv">5</span><span class="sc">:</span><span class="dv">15</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-label="23"></a>)</span>
+<span id="cb3-24"><a href="#cb3-24" aria-label="24"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-label="25"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-label="26"></a>train_ctrl <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">trainControl</span>(</span>
+<span id="cb3-27"><a href="#cb3-27" aria-label="27"></a>  <span class="at">method =</span> <span class="st">"repeatedcv"</span>,</span>
+<span id="cb3-28"><a href="#cb3-28" aria-label="28"></a>  <span class="at">number =</span> <span class="dv">5</span>,</span>
+<span id="cb3-29"><a href="#cb3-29" aria-label="29"></a>  <span class="at">repeats =</span> <span class="dv">3</span>,</span>
+<span id="cb3-30"><a href="#cb3-30" aria-label="30"></a>  <span class="at">classProbs =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-31"><a href="#cb3-31" aria-label="31"></a>  <span class="at">summaryFunction =</span> caret<span class="sc">::</span>twoClassSummary,</span>
+<span id="cb3-32"><a href="#cb3-32" aria-label="32"></a>  <span class="at">savePredictions =</span> <span class="st">"final"</span>,</span>
+<span id="cb3-33"><a href="#cb3-33" aria-label="33"></a>  <span class="at">allowParallel =</span> <span class="cn">TRUE</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-label="34"></a>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-label="35"></a></span>
+<span id="cb3-36"><a href="#cb3-36" aria-label="36"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-label="37"></a></span>
+<span id="cb3-38"><a href="#cb3-38" aria-label="38"></a>y_train_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">ifelse</span>(y_train <span class="sc">==</span> <span class="st">"0"</span>, <span class="st">"not_withdrawn"</span>, <span class="st">"withdrawn"</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"not_withdrawn"</span>, <span class="st">"withdrawn"</span>))</span>
+<span id="cb3-39"><a href="#cb3-39" aria-label="39"></a></span>
+<span id="cb3-40"><a href="#cb3-40" aria-label="40"></a>rf_tuned <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">train</span>(</span>
+<span id="cb3-41"><a href="#cb3-41" aria-label="41"></a>  <span class="at">x =</span> <span class="fu">as.data.frame</span>(X_train_selected),</span>
+<span id="cb3-42"><a href="#cb3-42" aria-label="42"></a>  <span class="at">y =</span> y_train_factor,</span>
+<span id="cb3-43"><a href="#cb3-43" aria-label="43"></a>  <span class="at">method =</span> <span class="st">"ranger"</span>,</span>
+<span id="cb3-44"><a href="#cb3-44" aria-label="44"></a>  <span class="at">metric =</span> <span class="st">"ROC"</span>,</span>
+<span id="cb3-45"><a href="#cb3-45" aria-label="45"></a>  <span class="at">maximize =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-46"><a href="#cb3-46" aria-label="46"></a>  <span class="at">trControl =</span> train_ctrl,</span>
+<span id="cb3-47"><a href="#cb3-47" aria-label="47"></a>  <span class="at">tuneGrid =</span> grid,</span>
+<span id="cb3-48"><a href="#cb3-48" aria-label="48"></a>  <span class="at">num.trees =</span> <span class="dv">300</span>,</span>
+<span id="cb3-49"><a href="#cb3-49" aria-label="49"></a>  <span class="at">min.bucket =</span> <span class="dv">5</span>,</span>
+<span id="cb3-50"><a href="#cb3-50" aria-label="50"></a>  <span class="at">max.depth =</span> <span class="dv">0</span>,</span>
+<span id="cb3-51"><a href="#cb3-51" aria-label="51"></a>  <span class="at">num.threads =</span> <span class="dv">1</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-label="52"></a>)</span>
+<span id="cb3-53"><a href="#cb3-53" aria-label="53"></a></span>
+<span id="cb3-54"><a href="#cb3-54" aria-label="54"></a><span class="co">#saveRDS(rf_tuned, file = "Data Analysis II/rforests/tuned_model.RDS")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p></p>
+<p></p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-mod_tuned" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-mod_tuned-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Tuning Performance
+</figcaption>
+<div aria-describedby="fig-mod_tuned-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="WriteUp_files/figure-html/fig-mod_tuned-1.png" class="img-fluid figure-img" width="960">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p></p>
+<p>The best performing overall model was the model with minimum 8 node size and a subset size of 7 predictors. As we can see from the plot, the 7 and 11 predictor models did noticeably better than the 141 predictor model. Also there’s little difference at most minimum node sizes between the 7 and 11 predictor models. Lastly, the AUC values are all actually pretty close, so the choice of parameters doesn’t seem to have a huge effect on model performance.</p>
+<p>If we use a prediction threshold of 0.5, we get a confusion matrix on our held-out test dataset like this:</p>
+<p></p>
+<div class="cell">
+<div id="tbl-conf_matrix" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-conf_matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9: Cross Validation Confusion Matrix
+</figcaption>
+<div aria-describedby="tbl-conf_matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Truth
+</div></th>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Prediction</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Non-Withdrawn</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Withdrawn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Non-Withdrawn</td>
+<td style="text-align: right;">215</td>
+<td style="text-align: right;">41</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Withdrawn</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+<p>As we can see, the class imbalance is most likely causing the model to not have a high enough probability of drug-withdrawal for any point, so we don’t see it predicting any drug-withdrawals in our test dataset. We get an accuracy of 83.7%, but that’s driven purely by the class imbalance.</p>
+<p>If we adjust our prediction threshold to be 0.2, we obtain these predictions instead:</p>
+<p></p>
+<div class="cell">
+<div id="tbl-conf_matrix_adjusted" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-conf_matrix_adjusted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10: Cross Validation Confusion Matrix (Adjusted)
+</figcaption>
+<div aria-describedby="tbl-conf_matrix_adjusted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Truth
+</div></th>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Prediction</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Non-Withdrawn</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Withdrawn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Non-Withdrawn</td>
+<td style="text-align: right;">181</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Withdrawn</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">28</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+<p>And we get by-class statistics like this:</p>
+<p></p>
+<div class="cell">
+<div id="tbl-caret" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-caret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11: Class Statistics
+</figcaption>
+<div aria-describedby="tbl-caret-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 7%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 7%">
+<col style="width: 10%">
+<col style="width: 14%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Sensitivity</th>
+<th style="text-align: right;">Specificity</th>
+<th style="text-align: right;">Pos Pred Value</th>
+<th style="text-align: right;">Neg Pred Value</th>
+<th style="text-align: right;">Precision</th>
+<th style="text-align: right;">Recall</th>
+<th style="text-align: right;">F1</th>
+<th style="text-align: right;">Prevalence</th>
+<th style="text-align: right;">Detection Rate</th>
+<th style="text-align: right;">Detection Prevalence</th>
+<th style="text-align: right;">Balanced Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.683</td>
+<td style="text-align: right;">0.838</td>
+<td style="text-align: right;">0.444</td>
+<td style="text-align: right;">0.933</td>
+<td style="text-align: right;">0.444</td>
+<td style="text-align: right;">0.683</td>
+<td style="text-align: right;">0.538</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.109</td>
+<td style="text-align: right;">0.245</td>
+<td style="text-align: right;">0.76</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p></p>
+<p>Sort of arbitrarily setting the cut-off at 0.2, I think our model is much more helpful now. Our overall accuracy is a tad lower (81.3%), but I think the trade-off is worth it. We’re still able to detect a drug that is withdrawn with around 68% accuracy, while detecting non-withdrawn drugs with about 84% accuracy.</p>
+</section>
+<section id="roc" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="roc"><span class="header-section-number">2.4</span> ROC</h2>
+<p>As alluded to before, AUC values are usually a better indication of model performance when there are very imbalanced class sizes. For our best performing model, we get an ROC curve that looks like this:</p>
+<p></p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ROC" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ROC-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Model ROC Curve
+</figcaption>
+<div aria-describedby="fig-ROC-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="WriteUp_files/figure-html/fig-ROC-1.png" class="img-fluid figure-img" width="960">
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p></p>
+</section>
+<section id="conclusions" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="conclusions"><span class="header-section-number">2.5</span> Conclusions</h2>
+<p>For a feature set of entirely binary feautures, the AUC of the random forest model generated from those features is quite impressive (<a href="#fig-ROC" class="quarto-xref">Figure&nbsp;6</a>). I think for the purposes of the problem of drug withdrawals, it makes sense to lower the probability threshold to be on the safer side anyway, and when done, we get some pretty good results (<a href="#tbl-conf_matrix_adjusted" class="quarto-xref">Table&nbsp;10</a>). Someone who knows a lot more about chemistry could probably explain more about the scientific significance of the connection between drug fingerprints and toxicity, but as more of a statistics guy, there’s a lot to be happy with here. We’ve taken a highly dimensional dataset that actually doesn’t seem to be at much risk of overdimensionality due to noise, probably due to the merits of a random forest model, and we’ve managed to find enough important features to create a model that discriminates fairly well.</p>
+</section>
+</section>
+<section id="comparisons-with-the-article" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Comparisons With the Article</h1>
+<section id="results" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="results"><span class="header-section-number">3.1</span> Results</h2>
+<p>We can take a look at the reported results of their random forests model:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Paper Model Results. Source: Cassidy et al.</figcaption>
+<p><img src="paper_results.png" class="img-fluid figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p>Comparing to our results (<a href="#tbl-caret" class="quarto-xref">Table&nbsp;11</a>; <a href="#fig-ROC" class="quarto-xref">Figure&nbsp;6</a>), I was surprised by how low their accuracy was compared to our model. And while accuracy can be sensitive to prediction thresholds, their AUC value is also a lot lower. I’m not super sure how this big of a difference could come about, as it seems too large to just be due to random train-test split luck. I did notice that they only reserved 10% of their data for a testing split compared to our 20%, so maybe halving that data set added some extra variance.</p>
+<p>I don’t doubt there were many differences in how they trained their fingerprint model versus how I trained mine, but I think those differences would only serve to help their accuracy and AUC compared to mine. As previously discussed, usually feature selection is done in parallel with hyperparameter tuning to avoid bias/overfitting, which usually results in a better testing accuracy, but maybe that wasn’t the case this time. Looking back through my procedure, I can’t find any place that would indicate leakage of the testing set, so it’s a bit of a mystery to me why there’s such a difference in performance.</p>
+</section>
+</section>
+<section id="acknowledgement" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Acknowledgement</h1>
+<p>I would like to thank the researchers who published this paper: Nicole Zatorski, Yifan Wang &amp; Avner Schlessinger. Transparency in data availability is hugely important for research ethics, and it makes my project possible.</p>
+</section>
+<section id="ai-use" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> AI Use</h1>
+<p>All of the guidance given by generative AI for this article can be found in <a href="https://claude.ai/share/bd331657-ed5a-4ee3-889f-508ed5467f32">this conversation</a> and <a href="https://chatgpt.com/share/6b1eed11-e2b8-83ea-8672-004567c502a0">this conversation</a>.</p>
+</section>
+<section id="statistical-packages-used" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Statistical Packages Used</h1>
+<ul>
+<li><em>tidyverse</em> for… everything it’s <em>tidyverse</em> <span class="citation" data-cites="tidyverse">(<a href="#ref-tidyverse" role="doc-biblioref">Wickham et al. 2019</a>)</span></li>
+<li><em>ggplot2</em> for plotting <span class="citation" data-cites="ggplot2">(<a href="#ref-ggplot2" role="doc-biblioref">Wickham 2016</a>)</span></li>
+<li><em>mlbench</em> for the <em>PimaIndiansDiabetes</em> Dataset <span class="citation" data-cites="mlbench">(<a href="#ref-mlbench" role="doc-biblioref">Leisch and Dimitriadou 2024</a>)</span></li>
+<li><em>rpart</em> for standard decision tree model <span class="citation" data-cites="rpart">(<a href="#ref-rpart" role="doc-biblioref">Therneau and Atkinson 2023</a>)</span></li>
+<li><em>rpart.plot</em> for plotting decision trees <span class="citation" data-cites="rpart.plot">(<a href="#ref-rpart.plot" role="doc-biblioref">Milborrow 2026</a>)</span></li>
+<li><em>ipred</em> for bagging model <span class="citation" data-cites="ipred">(<a href="#ref-ipred" role="doc-biblioref">Peters and Hothorn 2024</a>)</span></li>
+<li><em>ranger</em> for random forests models <span class="citation" data-cites="ranger">(<a href="#ref-ranger" role="doc-biblioref">Wright and Ziegler 2017</a>)</span></li>
+<li><em>randomForest</em> for importance metric <span class="citation" data-cites="randomForest">(<a href="#ref-randomForest" role="doc-biblioref">Liaw and Wiener 2002</a>)</span></li>
+<li><em>caret</em> for model feature selection, model training, and cross-validation <span class="citation" data-cites="caret">(<a href="#ref-caret" role="doc-biblioref">Kuhn and Max 2008</a>)</span></li>
+<li><em>pROC</em> for ROC curve and AUC analysis <span class="citation" data-cites="pROC">(<a href="#ref-pROC" role="doc-biblioref">Robin et al. 2011</a>)</span></li>
+</ul>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-ashp" class="csl-entry" role="listitem">
+American Society of Health-System Pharmacists. 2023. <em>Guidance on Medication Recalls</em>. <a href="https://www.ashp.org/-/media/assets/pharmacy-practice/resource-centers/patient-safety/doc/Guidance-on-Drug-Recall-Management.pdf" class="uri">Https://www.ashp.org/-/media/assets/pharmacy-practice/resource-centers/patient-safety/doc/Guidance-on-Drug-Recall-Management.pdf</a>.
+</div>
+<div id="ref-cassidy" class="csl-entry" role="listitem">
+Cassidy, Christine, Danielle Dever, Laura Stanbery, Gerald Edelman, Lance Dworkin, and John Nemunaitis. 2020. <span>“<span>FDA</span> Efficiency for Approval Process of <span>COVID-19</span> Therapeutics.”</span> <em>Infectious Agents and Cancer</em> 15 (1): 73. <a href="https://doi.org/10.1186/s13027-020-00338-z">https://doi.org/10.1186/s13027-020-00338-z</a>.
+</div>
+<div id="ref-caret" class="csl-entry" role="listitem">
+Kuhn, and Max. 2008. <span>“Building Predictive Models in r Using the Caret Package.”</span> <em>Journal of Statistical Software</em> 28 (5): 1–26. <a href="https://doi.org/10.18637/jss.v028.i05">https://doi.org/10.18637/jss.v028.i05</a>.
+</div>
+<div id="ref-mlbench" class="csl-entry" role="listitem">
+Leisch, Friedrich, and Evgenia Dimitriadou. 2024. <em>Mlbench: Machine Learning Benchmark Problems</em>. <a href="https://CRAN.R-project.org/package=mlbench">https://CRAN.R-project.org/package=mlbench</a>.
+</div>
+<div id="ref-randomForest" class="csl-entry" role="listitem">
+Liaw, Andy, and Matthew Wiener. 2002. <span>“Classification and Regression by randomForest.”</span> <em>R News</em> 2 (3): 18–22. <a href="https://CRAN.R-project.org/doc/Rnews/">https://CRAN.R-project.org/doc/Rnews/</a>.
+</div>
+<div id="ref-marks" class="csl-entry" role="listitem">
+Marks, Hedy. 2026. <em>What Is a Drug Recall?</em> WebMD; <a href="https://www.webmd.com/a-to-z-guides/what-is-a-drug-recall" class="uri">https://www.webmd.com/a-to-z-guides/what-is-a-drug-recall</a>.
+</div>
+<div id="ref-rpart.plot" class="csl-entry" role="listitem">
+Milborrow, Stephen. 2026. <em>Rpart.plot: Plot ’Rpart’ Models: An Enhanced Version of ’Plot.rpart’</em>. <a href="https://CRAN.R-project.org/package=rpart.plot">https://CRAN.R-project.org/package=rpart.plot</a>.
+</div>
+<div id="ref-ipred" class="csl-entry" role="listitem">
+Peters, Andrea, and Torsten Hothorn. 2024. <em>Ipred: Improved Predictors</em>. <a href="https://CRAN.R-project.org/package=ipred">https://CRAN.R-project.org/package=ipred</a>.
+</div>
+<div id="ref-pROC" class="csl-entry" role="listitem">
+Robin, Xavier, Natacha Turck, Alexandre Hainard, et al. 2011. <span>“pROC: An Open-Source Package for r and s+ to Analyze and Compare ROC Curves.”</span> <em>BMC Bioinformatics</em> 12: 77.
+</div>
+<div id="ref-sun" class="csl-entry" role="listitem">
+Sun, Duxin, Wei Gao, Hongxiang Hu, and Simon Zhou. 2022. <span>“Why 90% of Clinical Drug Development Fails and How to Improve It?”</span> <em>Acta Pharmaceutica Sinica B</em> 12 (7): 3049–62. <a href="https://doi.org/10.1016/j.apsb.2022.02.002">https://doi.org/10.1016/j.apsb.2022.02.002</a>.
+</div>
+<div id="ref-rpart" class="csl-entry" role="listitem">
+Therneau, Terry, and Beth Atkinson. 2023. <em>Rpart: Recursive Partitioning and Regression Trees</em>. <a href="https://CRAN.R-project.org/package=rpart">https://CRAN.R-project.org/package=rpart</a>.
+</div>
+<div id="ref-ggplot2" class="csl-entry" role="listitem">
+Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. Springer-Verlag New York. <a href="https://ggplot2.tidyverse.org">https://ggplot2.tidyverse.org</a>.
+</div>
+<div id="ref-tidyverse" class="csl-entry" role="listitem">
+Wickham, Hadley, Mara Averick, Jennifer Bryan, et al. 2019. <span>“Welcome to the <span class="nocase">tidyverse</span>.”</span> <em>Journal of Open Source Software</em> 4 (43): 1686. <a href="https://doi.org/10.21105/joss.01686">https://doi.org/10.21105/joss.01686</a>.
+</div>
+<div id="ref-ranger" class="csl-entry" role="listitem">
+Wright, Marvin N., and Andreas Ziegler. 2017. <span>“<span class="nocase">ranger</span>: A Fast Implementation of Random Forests for High Dimensional Data in <span>C++</span> and <span>R</span>.”</span> <em>Journal of Statistical Software</em> 77 (1): 1–17. <a href="https://doi.org/10.18637/jss.v077.i01">https://doi.org/10.18637/jss.v077.i01</a>.
+</div>
+<div id="ref-zatorski" class="csl-entry" role="listitem">
+Zatorski, N., Y. Wang, and A. Schlessinger. 2026. <span>“Capturing Unanticipated Drug Toxicities Using a Machine Learning Approach.”</span> <em>Npj Drug Discovery</em> 3 (December): 59. <a href="https://doi.org/10.1038/s44386-026-00093-y">https://doi.org/10.1038/s44386-026-00093-y</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/MaxWarriner\.github\.io\/maxwarriner\.github\.io\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Colgate University Student Portfolio</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/MaxWarriner">GitHub Source</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
