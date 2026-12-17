@@ -223,7 +223,17 @@ For nominal prediction models this adapted to the loss for each class:
 
 Where $\mu{i}$ and $\mu_{ij}$ are the predicted probabilities of each data point belonging to different groups. 
 
-After determining the errors, the models use gradient descent style methods to point the model in the best direction when updating the weights and biases. 
+
+### Back Propagation
+
+![Back Propagation. Source: 3Blue1Brown](back_prop.jpg){width=80%}
+
+
+After determining the errors, the models use gradient descent style methods to point the model in the best direction when updating the weights and biases. This process, known as **back propagation** happens first at the output layer, then back one-by-one through each layer. 
+
+Basically, we can take partial derivatives of our loss function with respect to our weights and biases so we know the mathematically optimal direction to nudge those weights and biases before we try again. 
+
+
 
 ### Connection To Other Models
 
@@ -798,6 +808,11 @@ While adapting the original multinomial model to a neural network based model in
 
 **Note: It's true that I didn't do a very thorough testing of different parameters, like testing out more combinations of node counts, activation functions, hidden layers, etc., but I would like to give my computer a break.**
 
+# Further Reading
+
+For an incredibly well-done video series about Neural Networks I highly recommend 3Blue1Brown's [YouTube series](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) on the topic. It features some really nice examples and visualizations. 
+
+Also very helpful for understanding Neural Networks is this [web app](https://playground.tensorflow.org/#activation=tanh&batchSize=10&dataset=circle&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=4,2&seed=0.67748&showTestData=false&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false) by TensorFlow that acts as a Neural Network playground. Thank you to Professor Zichen Ma at Colgate University for first introducing me to this. 
 
 # AI Use
 

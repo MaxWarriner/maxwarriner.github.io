@@ -128,7 +128,27 @@ website:
         - href: dsc.qmd
           text: "Colgate Data Science Collaboratory"
         - href: voting.qmd
-          text: "County Voting Data for Michigan"                
+          text: "County Voting Data for Michigan"
+       # Portfolio
+      - section: "Statistics Reproducibility Portfolio"
+        icon: code-square
+        contents:
+        - href: Data Analysis II\mixed_effects\WriteUp.qmd
+          text: "Linear Mixed Effects Regression Article"
+        - href: Data Analysis II\poisson\WriteUp.qmd
+          text: "Poisson Regression Article"
+        - href: Data Analysis II\negative_binomial\WriteUp.qmd
+          text: "Negative Binomial Regression Article"
+        - href: Data Analysis II\zero_inflated\WriteUp.qmd
+          text: "Zero Inflated Count Regression Article"
+        - href: Data Analysis II\logistic\WriteUp.qmd
+          text: "Logistic Regression Article"
+        - href: Data Analysis II\multinomial\WriteUp.qmd
+          text: "Multinomial Regression Article"
+        - href: Data Analysis II\neural\WriteUp.qmd
+          text: "Neural Networks Article" 
+        - href: Data Analysis II\rforests\WriteUp.qmd
+          text: "Random Forests Article"          
 
 
   page-footer:

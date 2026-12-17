@@ -41,5 +41,5 @@ I now live in Kalamazoo, MI, home of the broncos of WMU. This is my cat/roommate
 
 If you want to see more of what I've done, feel free to click through the menu at the top left of the screen! 
 
-For examples of my work in statistics, check out my [Data Analysis II portfolio!](Data%20Analysis%20II/overview.qmd)
+For examples of my work in statistics, check out my [Statistics Reproducibility Portfolio!](Data%20Analysis%20II/overview.qmd)
 
