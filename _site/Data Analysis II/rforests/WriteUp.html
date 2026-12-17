@@ -693,16 +693,16 @@ Table&nbsp;1: Data Split by Glucose Level
 <tr class="odd">
 <td style="text-align: left;">FALSE</td>
 <td style="text-align: right;">283</td>
-<td style="text-align: right;">0.3684896</td>
-<td style="text-align: right;">0.6148410</td>
-<td style="text-align: right;">0.3851590</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">0.61</td>
+<td style="text-align: right;">0.39</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">TRUE</td>
 <td style="text-align: right;">485</td>
-<td style="text-align: right;">0.6315104</td>
-<td style="text-align: right;">0.1938144</td>
-<td style="text-align: right;">0.8061856</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">0.81</td>
 </tr>
 </tbody>
 </table>
@@ -730,7 +730,7 @@ Table&nbsp;1: Data Split by Glucose Level
 <p></p>
 <p></p>
 <p>Because both groups have a Gini <span class="math inline">\(&lt;\)</span> 0.5, the splitting reduces our uncertainty quite well. If we combined the Gini of both groups into one metric, weighted by how many observations are in each, we get a weighted Gini impurity of 0.372.</p>
-<p>How do we know to split by glucose at 128, well we can see which number would give us the lowest weighted Gini impurity if we split there:</p>
+<p>How do we know to split by glucose at 128? Well, we can see which number would give us the lowest weighted Gini impurity if we split there:</p>
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
@@ -809,7 +809,7 @@ Table&nbsp;2: Weighted Gini Impurity by Variable
 <p>From this we see that glucose is the best variable to split by at first.</p>
 <p>The next steps in the process go similarly. Now that we’ve split the data, we then redo the same steps separately for those two groups. At what point we decide to stop depends on a few things. If we kept going until we were absolutely certain of whether each observation was positive/negative, we would likely be <strong>overfitting</strong> our model. This happens when our model essentially memorizes parts of the data that aren’t likely to be trends that would work well in predicting future data. For our part, we can choose a maximum number of times we split the data, a minimum number of data points left over to finally stop, or the minimum decrease in Gini impurity that we’re happy with.</p>
 <p>Once a data point reaches its final split (terminal node), we predict that it is the most abundant class left remaining.</p>
-<p>If we split a standard decision tree for our model:</p>
+<p>If we fit a standard decision tree for our model:</p>
 <p></p>
 <div class="cell">
 <div class="cell-output-display">
@@ -1769,7 +1769,7 @@ Zatorski, N., Y. Wang, and A. Schlessinger. 2026. <span>“Capturing Unanticipat
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/MaxWarriner\.github\.io\/maxwarriner\.github\.io\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

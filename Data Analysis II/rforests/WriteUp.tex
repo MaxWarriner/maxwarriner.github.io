@@ -422,8 +422,8 @@ Proportion Non-Diabetic
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-FALSE & 283 & 0.3684896 & 0.6148410 & 0.3851590 \\
-TRUE & 485 & 0.6315104 & 0.1938144 & 0.8061856 \\
+FALSE & 283 & 0.37 & 0.61 & 0.39 \\
+TRUE & 485 & 0.63 & 0.19 & 0.81 \\
 
 \end{longtable}
 
@@ -469,7 +469,7 @@ uncertainty quite well. If we combined the Gini of both groups into one
 metric, weighted by how many observations are in each, we get a weighted
 Gini impurity of 0.372.
 
-How do we know to split by glucose at 128, well we can see which number
+How do we know to split by glucose at 128? Well, we can see which number
 would give us the lowest weighted Gini impurity if we split there:
 
 \normalsize
@@ -543,7 +543,7 @@ minimum decrease in Gini impurity that we're happy with.
 Once a data point reaches its final split (terminal node), we predict
 that it is the most abundant class left remaining.
 
-If we split a standard decision tree for our model:
+If we fit a standard decision tree for our model:
 
 \normalsize
 
